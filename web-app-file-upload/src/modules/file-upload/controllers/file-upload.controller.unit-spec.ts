@@ -77,19 +77,20 @@ describe("FileUploadInterceptor controller", () => {
       method: "POST",
       url: Router.parseURI("/", headers)
     };
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    const injector = createServerInjectorMock((request: IncomingMessage, response: ServerResponse) => {
+    const injector = createServerInjectorMock((request: IncomingMessage, _response: ServerResponse) => {
       request.url = route.path;
       request.method = route.method;
       request.headers = headers;
-      setTimeout(() => request.emit("end"), 100);
+      setTimeout(() => {
+        request.emit("data", Buffer.from(`--${boundary}--\r\n`));
+        request.emit("end");
+      }, 100);
     });
     const result = await route.handler(injector, route);
     expect(result).toEqual("UPLOADED");
   });
 
 
-  // eslint-disable-next-line no-shadow
   function createServerInjectorMock(transform: (request: IncomingMessage, response: ServerResponse) => void): Injector {
     const injector = new Injector();
     const request = new IncomingMessage(new Socket());

@@ -1,8 +1,6 @@
 import {CreateProvider, Injectable} from "@typeix/resty";
-import {DataSource, DataSourceOptions, MongoEntityManager} from "typeorm";
+import {DataSource, DataSourceOptions, EntityTarget, MongoEntityManager, MongoRepository} from "typeorm";
 import * as pgConfig from "~/ormconfig.json";
-import {EntityTarget} from "typeorm/common/EntityTarget";
-import {MongoRepository} from "typeorm/repository/MongoRepository";
 
 @Injectable()
 export class MongoDataSource {
@@ -12,7 +10,6 @@ export class MongoDataSource {
     useFactory: async () => {
       return await new DataSource(<DataSourceOptions>{
         ...pgConfig,
-        name: "default",
         logging: process.env.NODE_ENV !== "prod"
       }).initialize();
     },

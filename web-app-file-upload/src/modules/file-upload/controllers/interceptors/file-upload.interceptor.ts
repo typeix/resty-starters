@@ -1,9 +1,9 @@
 import {CreateProvider, Inject, Injectable, InterceptedRequest, Logger, RequestInterceptor} from "@typeix/resty";
-import * as Busboy from "busboy";
+import Busboy = require("busboy");
 import * as fs from "fs";
 import * as path from "path";
 import * as fse from "fs-extra";
-import {IncomingMessage} from "http";
+import {IncomingMessage, ServerResponse} from "http";
 
 /**
  * @constructor
@@ -20,7 +20,7 @@ export class FileUploadInterceptor implements RequestInterceptor {
     provide: Busboy,
     useFactory: (request) => {
       if (request.method === "POST") {
-        return new Busboy({headers: request.headers});
+        return Busboy({headers: request.headers});
       }
     },
     providers: [IncomingMessage]
@@ -32,17 +32,18 @@ export class FileUploadInterceptor implements RequestInterceptor {
       const saveDir = process.cwd() + method.args.uploadPath;
       await fse.ensureDir(saveDir);
       return new Promise(resolve => {
-        this.parser.on("file", (fieldName, file, fileName, encoding, mimeType) => {
-          this.logger.debug(`File [${fieldName}, ${fileName}, ${encoding}, ${mimeType}] stream in process`);
-          const savePath = path.join(saveDir, path.basename(fileName));
+        this.parser.on("file", (fieldName, file, info) => {
+          this.logger.debug(`File [${fieldName}, ${info.filename}, ${info.encoding}, ${info.mimeType}] stream in process`);
+          const savePath = path.join(saveDir, path.basename(info.filename));
           file.pipe(fs.createWriteStream(savePath));
         });
-        this.parser.on("finish", () => {
-          method.response.writeHead(303, {
+        this.parser.on("close", () => {
+          const response = <ServerResponse>method.response;
+          response.writeHead(303, {
             "Connection": "close",
             "Location": method.route.path + "?isUploaded=true"
           });
-          method.response.end();
+          response.end();
           resolve("UPLOADED");
         });
         request.pipe(this.parser);

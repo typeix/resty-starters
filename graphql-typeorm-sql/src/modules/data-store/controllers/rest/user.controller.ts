@@ -1,7 +1,7 @@
 import {Controller, GET, Inject, POST} from "@typeix/resty";
 import {Transactional} from "~/modules/data-store/transactional.interceptor";
 import {User} from "~/modules/data-store/entity/user.entity";
-import {Repository} from "typeorm/repository/Repository";
+import {Repository} from "typeorm";
 import {UserService} from "~/modules/data-store/services/user.service";
 
 @Controller({

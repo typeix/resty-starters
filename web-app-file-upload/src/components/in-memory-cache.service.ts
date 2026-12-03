@@ -63,7 +63,12 @@ export class InMemoryCacheService {
      */
   set(key: string, value: any, timeoutInSec = 0): this {
     if (timeoutInSec > 0) {
-      this._timers.set(key, setTimeout(() => this.delete(key), 1000 * timeoutInSec));
+      const timer = setTimeout(() => this.delete(key), 1000 * timeoutInSec);
+      // expiration is housekeeping only, it must not keep the process alive (graceful shutdown, test runners)
+      if (typeof timer === "object" && typeof timer.unref === "function") {
+        timer.unref();
+      }
+      this._timers.set(key, timer);
     }
     this._cache.set(key, value);
     return this;

@@ -7,10 +7,6 @@ const highlight = require("cli-highlight").highlight;
 export class PgDataSourceLogger implements TypeOrmLogger {
   @Inject() logger: Logger;
 
-  protected getRunnerInfo(queryRunner?: QueryRunner) {
-    return queryRunner && queryRunner.data["request"] ? "(" + queryRunner.data["request"].url + ") " : "";
-  }
-
   log(level: "log" | "info" | "warn", message: any, queryRunner?: QueryRunner): any {
     const info = this.getRunnerInfo(queryRunner);
     if (level === "warn") {
@@ -46,4 +42,8 @@ export class PgDataSourceLogger implements TypeOrmLogger {
     this.logger.warn(info + "Schema Build: " + chalk.white(highlight(message, {language: "sql", ignoreIllegals: true})));
   }
 
+
+  protected getRunnerInfo(queryRunner?: QueryRunner) {
+    return queryRunner && queryRunner.data["request"] ? "(" + queryRunner.data["request"].url + ") " : "";
+  }
 }

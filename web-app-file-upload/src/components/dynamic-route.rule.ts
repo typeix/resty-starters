@@ -32,7 +32,6 @@ export class DynamicRouteRule implements IRoute {
    * @param headers
    * @returns {Promise<{method: string, params: {}, route: string}>}
    */
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   async parseRequest(uri: URL, method: string, headers: { [key: string]: any }): Promise<IResolvedRoute> {
     if (await this.datastore.isValid(uri.pathname) && this.config.method === method) {
       return {

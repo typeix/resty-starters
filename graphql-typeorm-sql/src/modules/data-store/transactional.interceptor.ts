@@ -8,7 +8,6 @@ import {
 } from "@typeix/resty";
 import {PgDataSource} from "~/modules/data-store/configs/pgdatasource.config";
 import {Repository} from "typeorm";
-import {EntityManager} from "typeorm/entity-manager/EntityManager";
 
 
 @Injectable()
@@ -27,7 +26,7 @@ class TransactionalInterceptor implements RequestInterceptor {
       this.injector.set(Repository, repository);
       await request.handler();
       await queryRunner.commitTransaction();
-    } catch (err) {
+    } catch {
       await queryRunner.rollbackTransaction();
     } finally {
       await queryRunner.release();

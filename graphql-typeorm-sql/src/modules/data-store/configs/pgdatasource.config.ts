@@ -3,11 +3,10 @@ import {
   DataSource,
   Logger,
   EntityManager,
-  DataSourceOptions, EntityTarget
+  DataSourceOptions, EntityTarget, Repository
 } from "typeorm";
 import * as pgConfig from "~/ormconfig.json";
 import {PgDataSourceLogger} from "~/modules/data-store/configs/pgdatasource.logger.config";
-import {Repository} from "typeorm/repository/Repository";
 
 @Injectable()
 export class PgDataSource {
@@ -17,7 +16,6 @@ export class PgDataSource {
     useFactory: async (logger: Logger) => {
       return await new DataSource(<DataSourceOptions>{
         ...pgConfig,
-        name: "default",
         logging: process.env.NODE_ENV !== "prod",
         logger
       }).initialize();

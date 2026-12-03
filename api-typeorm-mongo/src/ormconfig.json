@@ -5,8 +5,6 @@
   "username": null,
   "password": null,
   "database": "typeix",
-  "useUnifiedTopology": true,
-  "useNewUrlParser": true,
   "synchronize": false,
   "entities": [
     "dist/modules/data-store/entity/**/*.js"

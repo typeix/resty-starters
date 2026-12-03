@@ -5,3 +5,5 @@ package-lock.json
 *.iml
 .nyc_output
 dist
+.qwen
+*.tsbuildinfo

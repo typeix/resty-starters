@@ -1,7 +1,7 @@
 import {Inject, Injectable} from "@typeix/resty";
 import {User} from "~/modules/data-store/entity/user.entity";
 import {MongoDataSource} from "~/modules/data-store/configs/mongo-data-source.service";
-import {MongoRepository} from "typeorm/repository/MongoRepository";
+import {MongoRepository} from "typeorm";
 
 @Injectable()
 export class UserService {

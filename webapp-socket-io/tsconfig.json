@@ -5,15 +5,19 @@
     "removeComments": true,
     "emitDecoratorMetadata": true,
     "experimentalDecorators": true,
+    "strict": false,
+    "types": [
+      "node",
+      "jest"
+    ],
     "allowSyntheticDefaultImports": true,
     "target": "es2019",
     "sourceMap": true,
     "outDir": "./dist",
-    "baseUrl": "./",
     "incremental": true,
     "paths": {
       "~/*": [
-        "src/*"
+        "./src/*"
       ]
     },
     "plugins": [
@@ -21,12 +25,13 @@
         "transform": "typescript-transform-paths"
       },
       {
-        "transform": "typescript-transform-paths", "afterDeclarations": true
+        "transform": "typescript-transform-paths",
+        "afterDeclarations": true
       }
-    ]
+    ],
+    "rootDir": "./src"
   },
   "include": [
-    "src",
-    "test"
+    "src"
   ]
 }

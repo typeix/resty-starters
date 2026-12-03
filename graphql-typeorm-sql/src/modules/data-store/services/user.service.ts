@@ -1,7 +1,7 @@
 import {Inject, Injectable} from "@typeix/resty";
 import {User} from "~/modules/data-store/entity/user.entity";
 import {PgDataSource} from "~/modules/data-store/configs/pgdatasource.config";
-import {Repository} from "typeorm/repository/Repository";
+import {Repository} from "typeorm";
 
 @Injectable()
 export class UserService {

@@ -27,7 +27,7 @@ class TransactionalInterceptor implements RequestInterceptor {
       this.injector.set(Repository, repository);
       await request.handler();
       await queryRunner.commitTransaction();
-    } catch (err) {
+    } catch {
       await queryRunner.rollbackTransaction();
     } finally {
       await queryRunner.release();

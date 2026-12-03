@@ -26,7 +26,7 @@ export class GraphQLConfig {
   public parseBody(body: Buffer): any {
     try {
       return JSON.parse(body.toString());
-    } catch (e) {
+    } catch {
       throw new RouterError("GraphQL syntax error, cannot parse json request", 400);
     }
   }

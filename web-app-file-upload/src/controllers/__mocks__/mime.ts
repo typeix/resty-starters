@@ -1,1 +1,1 @@
-export const getType = data => "application/icon";
+export const getType = () => "application/icon";

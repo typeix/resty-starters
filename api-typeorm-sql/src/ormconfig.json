@@ -8,9 +8,6 @@
   "synchronize": false,
   "migrationsRun": true,
   "logging": true,
-  "cli": {
-    "migrationsDir": "src/modules/data-store/migration"
-  },
   "entities": [
     "dist/modules/data-store/entity/**/*.js"
   ],

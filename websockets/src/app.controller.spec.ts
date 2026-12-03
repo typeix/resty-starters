@@ -7,7 +7,7 @@ describe('AppController', () => {
 
   beforeEach(async () => {
     const injector = await Injector.createAndResolve(AppController, [
-      AppService,
+      AppService
     ]);
     appController = injector.get(AppController);
   });

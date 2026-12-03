@@ -7,7 +7,7 @@ describe("AppController", () => {
 
   it("should return Hello World!", async () => {
     const userServiceMock = {
-      find: () => {}
+      find: () => undefined
     };
     const injector = await Injector.createAndResolve(AppController, [
       AppService,

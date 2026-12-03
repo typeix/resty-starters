@@ -1,16 +1,16 @@
 {
   "compilerOptions": {
     "module": "commonjs",
-    "moduleResolution": "node",
     "declaration": true,
     "removeComments": true,
     "emitDecoratorMetadata": true,
     "experimentalDecorators": true,
+    "strict": false,
     "allowSyntheticDefaultImports": true,
     "target": "es2019",
     "sourceMap": true,
     "outDir": "./dist",
-    "baseUrl": "./src",
+    "rootDir": "./src",
     "incremental": true,
     "types": [
       "node",
@@ -21,7 +21,7 @@
     ],
     "paths": {
       "~/*": [
-        "*"
+        "./src/*"
       ]
     },
     "plugins": [
@@ -29,7 +29,8 @@
         "transform": "typescript-transform-paths"
       },
       {
-        "transform": "typescript-transform-paths", "afterDeclarations": true
+        "transform": "typescript-transform-paths",
+        "afterDeclarations": true
       }
     ]
   },
