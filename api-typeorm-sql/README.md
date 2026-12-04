@@ -20,8 +20,18 @@ Implementation example with typeorm and postgres.
 The OpenAPI document is generated from the registered routes by `@typeix/resty-swagger`.
 
 ## Installation
-You need to install docker in your development environment. <br />
-Starting Postgres in Docker:
+You need Docker in your development environment.
+
+Start Postgres from the repository root — the compose file starts every service the starters
+need, already configured with the credentials in `src/ormconfig.json`:
+
+```shell
+cd ..
+docker compose up -d postgres
+```
+
+Without Docker Compose:
+
 ```shell
 docker run -p 5432:5432 --name typeorm-pg -e POSTGRES_DB=typeix -e POSTGRES_PASSWORD=admin -e POSTGRES_USER=postgres -d postgres
 ```

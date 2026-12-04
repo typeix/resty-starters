@@ -1,0 +1,80 @@
+# Infrastructure required by the resty starters.
+#
+# Only three starters talk to a service, and they all use it on localhost with
+# the credentials already committed in their `src/ormconfig.json`:
+#
+#   api-typeorm-sql      → postgres, database "typeix", postgres/admin
+#   graphql-typeorm-sql  → postgres, database "typeix", postgres/admin
+#   api-typeorm-mongo    → mongo,    database "typeix", no auth
+#
+# The other four starters (ts-graphql, web-app-file-upload, websockets,
+# webapp-socket-io) need no infrastructure and are not covered here.
+#
+# Both postgres starters ship the same migration (1621192879101-User), so they
+# intentionally share one database: the migration is recorded once in the
+# `migrations` table and the second application sees it as already applied.
+# That gives both starters the same local dataset, which is convenient while
+# comparing the REST and GraphQL implementations.
+#
+# Usage:
+#   docker compose up -d --wait     # start, wait until healthy
+#   docker compose ps               # check status
+#   docker compose logs -f postgres
+#   docker compose down             # stop, keep data
+#   docker compose down -v          # stop and delete the data volumes
+#
+# Host ports are overridable if something already listens on 5432/27017:
+#   POSTGRES_PORT=55432 MONGO_PORT=27018 docker compose up -d
+#
+# Node runs on the host, so the containers publish their ports rather than
+# joining a network the application would have to use.
+
+name: resty-starters
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: resty-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: admin
+      POSTGRES_DB: typeix
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      # pg_isready succeeds only once the server accepts connections, which is
+      # the same condition `migrationsRun: true` needs at application boot.
+      test: ["CMD-SHELL", "pg_isready -U postgres -d typeix"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
+    restart: unless-stopped
+
+  mongo:
+    image: mongo:7
+    container_name: resty-mongo
+    environment:
+      # The starter connects without credentials, so no auth is enabled here.
+      # MONGO_INITDB_DATABASE only makes the database exist before the first
+      # insert; TypeORM would create it on first write anyway.
+      MONGO_INITDB_DATABASE: typeix
+    ports:
+      - "${MONGO_PORT:-27017}:27017"
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      # CMD form rather than CMD-SHELL: no shell means no quoting differences
+      # between the alpine and the debian mongosh builds.
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
+    restart: unless-stopped
+
+volumes:
+  postgres-data:
+  mongo-data:

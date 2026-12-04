@@ -21,8 +21,18 @@ tools for building efficient and scalable applications.
 The OpenAPI document is generated from the registered routes by `@typeix/resty-swagger`.
 
 ## Installation
-You need to install docker in your development environment. <br />
-Starting Postgres in Docker:
+You need Docker in your development environment.
+
+Start MongoDB from the repository root — the compose file starts every service the starters
+need, already configured with the credentials in `src/ormconfig.json`:
+
+```shell
+cd ..
+docker compose up -d mongo
+```
+
+Without Docker Compose:
+
 ```shell
 docker run -p 27017:27017 -d --name typeorm-mongo mongo
 ```

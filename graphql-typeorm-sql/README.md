@@ -54,8 +54,21 @@ export class User {
 ```
 
 ## Installation
-You need to install docker in your development environment. <br />
-Starting Postgres in Docker:
+You need Docker in your development environment.
+
+Start Postgres from the repository root — the compose file starts every service the starters
+need, already configured with the credentials in `src/ormconfig.json`:
+
+```shell
+cd ..
+docker compose up -d postgres
+```
+
+`api-typeorm-sql` uses the same `typeix` database and the same migration, so both starters can run
+against this one instance and share the local dataset.
+
+Without Docker Compose:
+
 ```shell
 docker run -p 5432:5432 --name typeorm-pg -e POSTGRES_DB=typeix -e POSTGRES_PASSWORD=admin -e POSTGRES_USER=postgres -d postgres
 ```

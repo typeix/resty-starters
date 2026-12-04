@@ -26,6 +26,43 @@ framework for building scalable applications.
 * [Socket.io starter](webapp-socket-io) -> socket.io application via `@typeix/resty-socket-io`, http routes documented with `@typeix/resty-swagger`
 * [File Upload starter](web-app-file-upload) -> file upload application with busboy and handlebars templating engine, documented with `@typeix/resty-swagger`
 
+# Infrastructure
+
+Three starters need a database. `docker-compose.yml` starts every service they need with the
+credentials already committed in each `src/ormconfig.json`, so no configuration is required:
+
+```shell
+docker compose up -d --wait     # postgres on 5432, mongo on 27017, wait until healthy
+docker compose ps               # both should report (healthy)
+docker compose down             # stop, keep the data volumes
+docker compose down -v          # stop and delete the data
+```
+
+| Service | Image | Credentials | Used by |
+|---|---|---|---|
+| `postgres` | `postgres:16-alpine` | `postgres` / `admin`, database `typeix` | `api-typeorm-sql`, `graphql-typeorm-sql` |
+| `mongo` | `mongo:7` | no auth, database `typeix` | `api-typeorm-mongo` |
+
+`ts-graphql`, `web-app-file-upload`, `websockets` and `webapp-socket-io` need no infrastructure.
+
+Only the services you need can be started individually:
+
+```shell
+docker compose up -d postgres   # for the REST or GraphQL starter on Postgres
+docker compose up -d mongo      # for the Mongo starter
+```
+
+Host ports are overridable when something already listens on the defaults:
+
+```shell
+POSTGRES_PORT=55432 MONGO_PORT=27018 docker compose up -d
+```
+
+Both Postgres starters ship the same migration and therefore intentionally share the `typeix`
+database. The migration is recorded once in the `migrations` table, the second application sees it
+as applied, and both starters read the same rows — useful when comparing the REST and GraphQL
+implementations against identical data. Use `docker compose down -v` to start from an empty schema.
+
 
 [travis-url]: https://travis-ci.com/typeix/resty-webapp-starter.svg?branch=master
 [travis-img]: https://travis-ci.com/typeix/resty-webapp-starter
