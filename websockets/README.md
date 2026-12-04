@@ -18,6 +18,21 @@ tools for building efficient and scalable applications.
 
 [Typeix](https://github.com/typeix/typeix) framework TypeScript starter repository.
 
+The websocket endpoint listens on `/ws` and answers every text frame with `RECEIVED: <payload>`.
+
+## Swagger
+
+`pipeSwagger` is called in `src/bootstrap.ts` after `pipeServer` and `pipeWebSocket`:
+
+| Route | Content |
+|---|---|
+| `/docs` | documentation page |
+| `/docs/openapi.json` | OpenAPI document |
+| `/docs/openapi.yaml` | same document as YAML |
+
+The document covers the http routes only: OpenAPI has no vocabulary for socket frames, so the
+websocket endpoint is described in the document `info.description` instead of as a path.
+
 ## Installation
 
 ```bash

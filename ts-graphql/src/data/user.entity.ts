@@ -1,18 +1,30 @@
-import {Field, ID, ObjectType} from "type-graphql";
+import {Field, ObjectType} from "@typeix/resty-graphql";
+import {ApiProperty, ApiSchema} from "@typeix/resty-swagger";
 import {Permission} from "~/data/permission.entity";
 
 @ObjectType()
+@ApiSchema({name: "User"})
 export class User {
 
-  @Field(() => ID) id: number;
+  @Field()
+  @ApiProperty({example: 1})
+  id: number;
 
-  @Field() firstName: string;
+  @Field()
+  @ApiProperty({example: "John"})
+  firstName: string;
 
-  @Field() lastName: string;
+  @Field()
+  @ApiProperty({example: "Doe"})
+  lastName: string;
 
-  @Field() age: number;
+  @Field()
+  @ApiProperty({example: 30})
+  age: number;
 
-  @Field(() => [Permission]) permissions: Array<Permission> = [];
+  @Field(() => [Permission])
+  @ApiProperty({type: () => [Permission]})
+  permissions: Array<Permission> = [];
 
   static new(id: number, firstName: string, lastName: string, age: number): User {
     let obj = new User();

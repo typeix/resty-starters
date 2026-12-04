@@ -1,4 +1,5 @@
 import {Inject, Controller, GET, PathParam, ResolvedRoute, IResolvedRoute} from "@typeix/resty";
+import {ApiOperation, ApiParam, ApiResponse, ApiTags} from "@typeix/resty-swagger";
 import {TemplateEngineService} from "~/components/templating-engine.service";
 import {CacheInterceptor} from "~/components/interceptors/request/cache.interceptor";
 import {Render} from "~/components/interceptors/method/render.interceptor";
@@ -17,6 +18,7 @@ import {Render} from "~/components/interceptors/method/render.interceptor";
  *
  * Controllers can be Inherited by thy don't necessary need's to be inherited
  */
+@ApiTags("pages")
 @Controller({
   path: "/",
   interceptors: [CacheInterceptor]
@@ -29,6 +31,10 @@ export class HomeController {
 
   @Render("home_id")
   @GET("/params/<id:(\\d+)>/<name>")
+  @ApiOperation({summary: "Render the home template with route parameters", operationId: "getHomeWithParams"})
+  @ApiParam({name: "id", type: Number, description: "numeric id", example: 1})
+  @ApiParam({name: "name", type: String, description: "name rendered into the template", example: "typeix"})
+  @ApiResponse({status: 200, description: "rendered html page", contentType: "text/html", schema: {type: "string"}})
   async actionId(@PathParam("id") id: number, @PathParam("name") name: string): Promise<any> {
     return {
       id,
@@ -42,6 +48,8 @@ export class HomeController {
    * Rendering Template
    */
   @GET()
+  @ApiOperation({summary: "Render the home page", operationId: "getHome"})
+  @ApiResponse({status: 200, description: "rendered html page", contentType: "text/html", schema: {type: "string"}})
   async actionIndex(): Promise<Buffer> {
     return await this.engine.compileAndRender("home_id", {
       id: "NO_ID",

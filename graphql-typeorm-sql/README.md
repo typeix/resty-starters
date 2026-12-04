@@ -17,6 +17,42 @@ tools for building efficient and scalable applications.
 ## Description
 Implementation example with typeorm and postgres.
 
+The graphql endpoint is provided by `@typeix/resty-graphql` and mounted with `pipeGraphQL` in
+`src/bootstrap.ts` after `pipeServer`. The entity is decorated with `@ObjectType` / `@Field`, the
+resolver is declared in `providers` of `PgModule`, so the schema is generated from the live module
+graph.
+
+| Route | Content |
+|---|---|
+| `POST /graphql` | queries and mutations |
+| `GET /graphql` with `Accept: text/html` | playground |
+| `GET /graphql/schema.graphql` | SDL |
+| `/users` | rest endpoints of the same service |
+
+The rest routes are also documented by `@typeix/resty-swagger`, mounted in `src/bootstrap.ts`
+after `pipeServer`:
+
+| Route | Content |
+|---|---|
+| `/docs` | documentation page |
+| `/docs/openapi.json` | OpenAPI document |
+| `/docs/openapi.yaml` | same document as YAML |
+
+The `User` entity carries decorators for both libraries, so one class feeds the graphql schema
+and the OpenAPI components:
+
+```ts
+@Entity()
+@ObjectType()
+@ApiSchema({name: "User"})
+export class User {
+  @PrimaryGeneratedColumn()
+  @Field()
+  @ApiProperty({example: 1, readOnly: true})
+  id: number;
+}
+```
+
 ## Installation
 You need to install docker in your development environment. <br />
 Starting Postgres in Docker:

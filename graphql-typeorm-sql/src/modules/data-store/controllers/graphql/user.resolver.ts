@@ -1,10 +1,10 @@
-import {Query, Resolver} from "type-graphql";
-import {User} from "~/modules/data-store/entity/user.entity";
 import {Inject, Injectable} from "@typeix/resty";
+import {Query, Resolver} from "@typeix/resty-graphql";
+import {User} from "~/modules/data-store/entity/user.entity";
 import {UserService} from "~/modules/data-store/services/user.service";
 
 @Injectable()
-@Resolver(User)
+@Resolver()
 export class UserResolver {
   @Inject() userService: UserService;
 

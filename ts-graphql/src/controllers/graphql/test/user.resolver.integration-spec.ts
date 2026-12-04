@@ -1,46 +1,72 @@
-import {fakeHttpServer, FakeServerApi} from "@typeix/resty";
-import {AppModule} from "~/app.module";
-
+import {Server} from "http";
+import {postGraphQL, startTestServer, stopTestServer} from "~/controllers/graphql/test/graphql-test-server";
 
 describe("UserResolver", () => {
-  let fakeServer: FakeServerApi;
+  let server: Server;
+  let port: number;
 
   beforeEach(async () => {
-    fakeServer = await fakeHttpServer(AppModule);
+    ({server, port} = await startTestServer());
   });
+
+  afterEach(async () => {
+    await stopTestServer(server);
+  });
+
   describe("Integration", () => {
     test("GetUsers", async () => {
-      let body = {
-        "query": `
-           query GetUsers {
-            users {
-              id,
-              firstName,
-              lastName,
-              age
-            }
+      const result = await postGraphQL(port, `
+        query GetUsers {
+          users {
+            id,
+            firstName,
+            lastName,
+            age
           }
-        `
-      };
-      let result = await fakeServer.POST("/graphql", {}, Buffer.from(JSON.stringify(body)));
-      expect(JSON.parse(result.getBody().toString())).toEqual({
+        }
+      `);
+      expect(result).toEqual({
         "data": {
           "users": [
             {
               "age": 30,
               "firstName": "John",
-              "id": "1",
+              "id": 1,
               "lastName": "Doe"
             },
             {
               "age": 31,
               "firstName": "Tifany",
-              "id": "2",
+              "id": 2,
               "lastName": "Doe"
             }
           ]
         }
       });
+    });
+
+    test("GetUsersByName", async () => {
+      const result = await postGraphQL(port, `
+        query GetUsers {
+          users(firstName: "John") {
+            firstName
+          }
+        }
+      `);
+      expect(result).toEqual({"data": {"users": [{"firstName": "John"}]}});
+    });
+
+    test("UserPermissions", async () => {
+      const result = await postGraphQL(port, `
+        query GetUsers {
+          users {
+            permissions {
+              action
+            }
+          }
+        }
+      `);
+      expect(result.data.users[0].permissions).toContainEqual({action: "PermissionForUser-John"});
     });
   });
 });

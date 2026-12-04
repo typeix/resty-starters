@@ -38,3 +38,25 @@ npm run start:dev
 * http://localhost:8080/dynamic
 * http://localhost:8080/dynamic-simulation
 * http://localhost:8080/dynamic-db-simulation
+
+### Swagger
+
+`pipeSwagger` is called in `src/bootstrap.ts` after `pipeServer`:
+
+| Route | Content |
+|---|---|
+| http://localhost:8080/docs | documentation page |
+| http://localhost:8080/docs/openapi.json | OpenAPI document |
+| http://localhost:8080/docs/openapi.yaml | same document as YAML |
+
+The html pages, the static assets and the upload form are all described. Two details worth
+knowing when reading the document:
+
+* the `POST /file/upload` route consumes `multipart/form-data`, but `ApiBodyOptions` has no
+  `contentType`, so the upload body is described in the operation text instead of a `requestBody`
+  entry that would have to claim a wrong media type;
+* the favicon and asset routes derive their content type from the served file, so they are
+  documented as binary payloads instead of a hardcoded mime type.
+
+The dynamic routes (`/dynamic*`) are registered at runtime by `DynamicRouteRule`, not by a
+`@Controller`, so they do not appear in the document.

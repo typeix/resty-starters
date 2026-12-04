@@ -1,4 +1,5 @@
 import {Controller, GET, Inject, OnError, RouterError} from "@typeix/resty";
+import {ApiOperation, ApiResponse, ApiTags} from "@typeix/resty-swagger";
 import {ServerResponse} from "http";
 
 /**
@@ -12,6 +13,7 @@ import {ServerResponse} from "http";
  * Each request create new instance of controller, your Injected type is injected by top level injector if is not defined
  * as local instance as providers to this controllers
  */
+@ApiTags("admin")
 @Controller({
   path: "/",
   providers: [] // type of local instances within new request since controller is instanciated on each request
@@ -33,6 +35,8 @@ export class AdminHomeController {
    * Manually simulate error which is forwarded to previous route
    */
   @GET("fire")
+  @ApiOperation({summary: "Throw a 500 error, handled by the controller @OnError", operationId: "getAdminFire"})
+  @ApiResponse({status: 200, description: "handled error text", contentType: "text/plain", schema: {type: "string"}})
   actionThrowError() {
     throw new RouterError("FIRE", 500);
   }
@@ -41,6 +45,8 @@ export class AdminHomeController {
    * Manually simulate error which is forwarded to previous route
    */
   @GET("throw")
+  @ApiOperation({summary: "Throw a second 500 error, handled by the controller @OnError", operationId: "getAdminThrow"})
+  @ApiResponse({status: 200, description: "handled error text", contentType: "text/plain", schema: {type: "string"}})
   actionThrowSecondError() {
     throw new RouterError("THROW", 500);
   }
@@ -49,6 +55,8 @@ export class AdminHomeController {
    * Admin index action
    */
   @GET()
+  @ApiOperation({summary: "Admin index", operationId: "getAdminIndex"})
+  @ApiResponse({status: 200, description: "plain text response", contentType: "text/plain"})
   actionIndex(): string {
     return "GET actionIndex: admin module";
   }

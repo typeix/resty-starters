@@ -1,9 +1,11 @@
 import {Controller, GET, Inject, POST} from "@typeix/resty";
+import {ApiOperation, ApiResponse, ApiTags} from "@typeix/resty-swagger";
 import {Transactional} from "~/modules/data-store/transactional.interceptor";
 import {User} from "~/modules/data-store/entity/user.entity";
 import {Repository} from "typeorm";
 import {UserService} from "~/modules/data-store/services/user.service";
 
+@ApiTags("users")
 @Controller({
   path: "/"
 })
@@ -12,11 +14,15 @@ export class UserController {
   @Inject() userService: UserService;
 
   @GET("users")
+  @ApiOperation({summary: "List users", operationId: "getUsers"})
+  @ApiResponse({status: 200, type: User, isArray: true})
   async users(): Promise<Array<User>> {
     return this.userService.find();
   }
 
   @POST("users")
+  @ApiOperation({summary: "Create a user inside a transaction", operationId: "createUser"})
+  @ApiResponse({status: 200, type: User})
   @Transactional(User)
   createUser(@Inject() repository: Repository<User>) {
     const user = new User();
@@ -27,6 +33,8 @@ export class UserController {
   }
 
   @POST("users-default-transaction")
+  @ApiOperation({summary: "Create a user with the default transaction level", operationId: "createUserDefaultTransaction"})
+  @ApiResponse({status: 200, type: User})
   createUserWithDefaultTransactionLevel() {
     const user = new User();
     user.age = 100;

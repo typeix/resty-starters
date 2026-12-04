@@ -18,6 +18,81 @@ tools for building efficient and scalable applications.
 
 [Typeix](https://github.com/typeix/typeix) framework TypeScript starter repository.
 
+Rest endpoints are served by `@typeix/resty`, the graphql endpoint is provided by
+`@typeix/resty-graphql`. The schema is built from decorator metadata, resolvers are resolved
+through dependency injection.
+
+## GraphQL
+
+`pipeGraphQL` is called in `src/bootstrap.ts` after `pipeServer`:
+
+| Route | Content |
+|---|---|
+| `POST /graphql` | queries and mutations |
+| `GET /graphql?query=...` | queries only |
+| `GET /graphql` with `Accept: text/html` | playground |
+| `GET /graphql/schema.graphql` | SDL |
+
+Resolvers live in `providers` of the module that declares them, so they are part of the
+module graph the graphql server scans:
+
+```ts
+@Injectable()
+@Resolver(() => User)
+export class UserResolver {
+  @Query(() => [User])
+  users(@Args({name: "firstName", type: String, nullable: true}) firstName: string): Array<User> {
+    return this.userService.findByName(firstName);
+  }
+
+  @ResolveField(() => [Permission])
+  permissions(@Parent() user: User): Array<Permission> {
+    return this.permissionService.find(user);
+  }
+}
+```
+
+### Migrating from type-graphql
+
+`@typeix/resty-graphql` generates the schema from decorator metadata and resolves resolvers
+through the typeix injector, so there is no `GraphQLController` and no `buildSchema` call:
+
+| type-graphql | `@typeix/resty-graphql` |
+|---|---|
+| `@Resolver(User)` | `@Resolver(() => User)` |
+| `@FieldResolver()` + `@Root()` | `@ResolveField(() => Type)` + `@Parent()` |
+| `@Arg("firstName", {nullable: true})` | `@Args({name: "firstName", type: String, nullable: true})` |
+| `@Field(() => ID)` | `@Field()` on a `number` property |
+
+Types are inferred from the declared property type and numeric fields map to `Float`, so a
+numeric id is exposed as `Float!` rather than `ID!`. Pass an explicit thunk only where
+TypeScript erases the type (`async` results, arrays, unions, `import type`).
+
+## Swagger
+
+The rest controllers are documented by `@typeix/resty-swagger`, mounted in `src/bootstrap.ts`
+after `pipeServer`:
+
+| Route | Content |
+|---|---|
+| `/docs` | documentation page |
+| `/docs/openapi.json` | OpenAPI document |
+| `/docs/openapi.yaml` | same document as YAML |
+
+Only rest routes appear in the document, the graphql endpoint publishes its own playground and
+SDL. The models carry decorators for both libraries, so the same class feeds the graphql schema
+and the OpenAPI components:
+
+```ts
+@ObjectType()
+@ApiSchema({name: "User"})
+export class User {
+  @Field()
+  @ApiProperty({example: 1})
+  id: number;
+}
+```
+
 ## Installation
 
 ```bash

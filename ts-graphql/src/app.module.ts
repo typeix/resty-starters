@@ -3,13 +3,13 @@ import {UserController} from "./controllers/rest/user.controller";
 import {UserService} from "./services/user.service";
 import {PermissionService} from "~/services/permission.service";
 import {PermissionController} from "~/controllers/rest/permission.controller";
-import {GraphQLController} from "~/controllers/graphql/graphql.controller";
-import {GraphQLConfig} from "~/controllers/graphql/graphql.config";
+import {UserResolver} from "~/controllers/graphql/user.resolver";
+import {PermissionResolver} from "~/controllers/graphql/permission.resolver";
 
 @RootModule({
   imports: [],
-  controllers: [UserController, PermissionController, GraphQLController],
-  providers: [GraphQLConfig, UserService, PermissionService],
+  controllers: [UserController, PermissionController],
+  providers: [UserService, PermissionService, UserResolver, PermissionResolver],
   shared_providers: [
     {
       provide: Logger,

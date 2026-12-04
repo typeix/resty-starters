@@ -18,6 +18,8 @@ tools for building efficient and scalable applications.
 
 [Typeix](https://github.com/typeix/typeix) framework TypeScript starter repository.
 
+The OpenAPI document is generated from the registered routes by `@typeix/resty-swagger`.
+
 ## Installation
 You need to install docker in your development environment. <br />
 Starting Postgres in Docker:
@@ -27,6 +29,31 @@ docker run -p 27017:27017 -d --name typeorm-mongo mongo
 
 ```bash
 $ npm install
+```
+
+## Swagger
+
+`pipeSwagger` is called in `src/bootstrap.ts` after `pipeServer`:
+
+| Route | Content |
+|---|---|
+| `/docs` | documentation page |
+| `/docs/openapi.json` | OpenAPI document |
+| `/docs/openapi.yaml` | same document as YAML |
+
+Routes are documented with `@ApiOperation` / `@ApiResponse` on the controller and `@ApiSchema` /
+`@ApiProperty` on the entity. The mongo `id` is an `ObjectId`, which has no JSON Schema
+equivalent, so it is annotated explicitly and documented as a hex string:
+
+```ts
+@ObjectIdColumn()
+@ApiProperty({
+  type: String,
+  description: "Mongo ObjectId serialized as a 24 character hex string",
+  example: "65a4f0c2b1e4f6a3d8c9e123",
+  readOnly: true
+})
+id: ObjectId;
 ```
 
 ## Running the app

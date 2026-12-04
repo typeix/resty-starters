@@ -1,9 +1,11 @@
 import {Controller, Inject, GET, POST} from "@typeix/resty";
+import {ApiOperation, ApiResponse, ApiTags} from "@typeix/resty-swagger";
 import {AppService} from "./app.service";
 import {User} from "~/modules/data-store/entity/user.entity";
 import {UserService} from "~/modules/data-store/services/user.service";
 
 
+@ApiTags("app")
 @Controller({
   path: "/",
   providers: [],
@@ -15,11 +17,15 @@ export class AppController {
   @Inject() userService: UserService;
 
   @GET("users")
+  @ApiOperation({summary: "List users", operationId: "getUsers"})
+  @ApiResponse({status: 200, type: User, isArray: true})
   getUsers() {
     return this.userService.find();
   }
 
   @POST("users")
+  @ApiOperation({summary: "Create a user", operationId: "createUser"})
+  @ApiResponse({status: 200, type: User})
   createUser() {
     const user = new User();
     user.age = 100;
@@ -29,6 +35,8 @@ export class AppController {
   }
 
   @GET()
+  @ApiOperation({summary: "Health check", operationId: "getHello"})
+  @ApiResponse({status: 200, description: "Hello world", contentType: "text/plain"})
   getHello(): string {
     return this.appService.getHello();
   }

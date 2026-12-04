@@ -21,12 +21,13 @@
     "test:e2e": "jest --config ./test/jest-e2e.json"
   },
   "dependencies": {
-    "@typeix/resty": "^9.0.0",
-    "@typeix/resty-socket-io": "^9.0.0"
+    "@typeix/resty": "^9.1.0",
+    "@typeix/resty-swagger": "^9.1.0",
+    "@typeix/resty-socket-io": "^9.1.0"
   },
   "devDependencies": {
-    "@typeix/cli": "^9.0.0",
-    "@typeix/schematics": "^9.0.0",
+    "@typeix/cli": "^9.1.0",
+    "@typeix/schematics": "^9.1.0",
     "@types/jest": "^30.0.0",
     "@types/node": "^26.6.11",
     "@typescript-eslint/eslint-plugin": "^8.74.0",

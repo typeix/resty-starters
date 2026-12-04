@@ -17,6 +17,8 @@ tools for building efficient and scalable applications.
 ## Description
 Implementation example with typeorm and postgres.
 
+The OpenAPI document is generated from the registered routes by `@typeix/resty-swagger`.
+
 ## Installation
 You need to install docker in your development environment. <br />
 Starting Postgres in Docker:
@@ -27,6 +29,24 @@ docker run -p 5432:5432 --name typeorm-pg -e POSTGRES_DB=typeix -e POSTGRES_PASS
 Installing npm packages
 ```bash
 $ npm install
+```
+
+## Swagger
+
+`pipeSwagger` is called in `src/bootstrap.ts` after `pipeServer`:
+
+| Route | Content |
+|---|---|
+| `/docs` | documentation page |
+| `/docs/openapi.json` | OpenAPI document |
+| `/docs/openapi.yaml` | same document as YAML |
+
+Routes are documented with `@ApiOperation` / `@ApiResponse` on the controller and `@ApiSchema` /
+`@ApiProperty` on the entity. The document can also be generated without a database, which is what
+`src/swagger.spec.ts` does:
+
+```ts
+const document = SwaggerModule.createDocument(AppModule, {info: {title: "TypeORM API", version: "1.0.0"}});
 ```
 
 ## Running the app

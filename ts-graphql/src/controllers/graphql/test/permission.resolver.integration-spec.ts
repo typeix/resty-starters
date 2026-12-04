@@ -1,31 +1,33 @@
-import {fakeHttpServer, FakeServerApi} from "@typeix/resty";
-import {AppModule} from "~/app.module";
-
+import {Server} from "http";
+import {postGraphQL, startTestServer, stopTestServer} from "~/controllers/graphql/test/graphql-test-server";
 
 describe("PermissionResolver", () => {
-  let fakeServer: FakeServerApi;
+  let server: Server;
+  let port: number;
 
   beforeEach(async () => {
-    fakeServer = await fakeHttpServer(AppModule);
+    ({server, port} = await startTestServer());
   });
+
+  afterEach(async () => {
+    await stopTestServer(server);
+  });
+
   describe("Integration", () => {
     test("GetPermissions", async () => {
-      let body = {
-        "query": `
-           query GetPermissions {
-            permissions {
-              id,
-              action
-            }
+      const result = await postGraphQL(port, `
+        query GetPermissions {
+          permissions {
+            id,
+            action
           }
-        `
-      };
-      let result = await fakeServer.POST("/graphql", {}, Buffer.from(JSON.stringify(body)));
-      expect(JSON.parse(result.getBody().toString())).toEqual({
+        }
+      `);
+      expect(result).toEqual({
         "data": {
           "permissions": [
-            {"action": "GetAction", "id": "1"},
-            {"action": "GetOtherAction", "id": "2"}
+            {"action": "GetAction", "id": 1},
+            {"action": "GetOtherAction", "id": 2}
           ]
         }
       });

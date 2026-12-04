@@ -18,6 +18,21 @@ tools for building efficient and scalable applications.
 
 [Typeix](https://github.com/typeix/typeix) framework TypeScript starter repository.
 
+The socket.io endpoint listens on the `message` event and answers with `RECEIVED: <payload>`.
+
+## Swagger
+
+`pipeSwagger` is called in `src/bootstrap.ts` after `pipeServer` and the socket.io pipe:
+
+| Route | Content |
+|---|---|
+| `/docs` | documentation page |
+| `/docs/openapi.json` | OpenAPI document |
+| `/docs/openapi.yaml` | same document as YAML |
+
+The document covers the http routes only: OpenAPI has no vocabulary for socket events, so the
+socket.io endpoint is described in the document `info.description` instead of as a path.
+
 ## Installation
 
 ```bash

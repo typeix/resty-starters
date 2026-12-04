@@ -1,6 +1,11 @@
 import {Logger as TypeOrmLogger, QueryRunner} from "typeorm";
 import {Inject, Injectable, Logger} from "@typeix/resty";
-import * as chalk from "chalk";
+/**
+ * `import * as chalk` compiles to the `__importStar` helper, which rebuilds the module object
+ * from `Object.getOwnPropertyNames`. chalk exports its styles as non enumerable getters, so the
+ * namespace copy has no `white` and the first logged query throws "chalk.white is not a function".
+ */
+import chalk = require("chalk");
 const highlight = require("cli-highlight").highlight;
 
 @Injectable()
