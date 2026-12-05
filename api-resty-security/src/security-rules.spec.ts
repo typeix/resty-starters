@@ -82,8 +82,14 @@ describe("file rules", () => {
 describe("role and permission rules", () => {
 
   it("requires the ROLE_ prefixed grant for inGrant", () => {
-    expect(allows("/docs", "GET", editor)).toBe(true);
-    expect(allows("/docs", "GET", identityOf({name: "x", grants: ["DEVELOPER"]}))).toBe(false);
+    /** `/admin/**` uses inGrant('ADMIN'), so an unprefixed ADMIN does not match */
+    expect(allows("/admin/stats", "GET", admin)).toBe(true);
+    expect(allows("/admin/stats", "GET", identityOf({name: "x", grants: ["ADMIN"]}))).toBe(false);
+  });
+
+  it("leaves the documentation open", () => {
+    expect(allows("/docs", "GET", guest)).toBe(true);
+    expect(allows("/docs/openapi.json", "GET", guest)).toBe(true);
   });
 
   it("protects the admin namespace", () => {

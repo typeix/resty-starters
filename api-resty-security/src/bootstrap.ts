@@ -11,8 +11,9 @@ import {createServer} from "http";
  * global interceptor, so no options are passed here.
  *
  * Swagger is mounted after `pipeServer`, which means its routes go through the
- * same chain. `/docs/**` requires the `DEVELOPER` grant, so the documentation of
- * a protected API is not readable by anonymous callers.
+ * same chain. `/docs/**` is declared `allow()` in `security-rules.ts`, so this
+ * starter's documentation is reachable without a credential; changing that one
+ * rule to `inGrant('DEVELOPER')` puts the page behind the chain instead.
  *
  * @function
  * @name bootstrap

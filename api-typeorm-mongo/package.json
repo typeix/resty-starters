@@ -21,15 +21,15 @@
     "test:e2e": "jest --config ./test/jest-e2e.json"
   },
   "dependencies": {
-    "@typeix/resty": "^9.2.0-rc.1",
-    "@typeix/resty-swagger": "^9.2.0-rc.1",
+    "@typeix/resty": "^9.2.0",
+    "@typeix/resty-swagger": "^9.2.0",
     "cli-highlight": "^2.1.11",
     "mongodb": "^7.9.1",
     "typeorm": "^1.1.4"
   },
   "devDependencies": {
-    "@typeix/cli": "^9.2.0-rc.1",
-    "@typeix/schematics": "^9.2.0-rc.1",
+    "@typeix/cli": "^9.2.0",
+    "@typeix/schematics": "^9.2.0",
     "@types/jest": "^30.0.0",
     "@types/node": "^26.6.11",
     "@typescript-eslint/eslint-plugin": "^8.74.0",

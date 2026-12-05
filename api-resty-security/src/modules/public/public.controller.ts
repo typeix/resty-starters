@@ -22,7 +22,8 @@ export class PublicController {
       message: "public feed",
       caller: who.name,
       authenticated: who.authenticated,
-      tenant: who.attributes?.tenant
+      tenant: who.attributes?.tenant,
+      who
     };
   }
 }

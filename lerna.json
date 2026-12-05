@@ -10,5 +10,5 @@
     "./webapp-socket-io",
     "./websockets"
   ],
-  "version": "9.2.0-rc.1"
+  "version": "9.2.0"
 }

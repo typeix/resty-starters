@@ -28,12 +28,20 @@ describe("PublicController", () => {
   });
 
   it("describes the guest caller", () => {
-    expect(controller.info(guestIdentity({tenant: "public"}))).toEqual({
+    const who = guestIdentity({tenant: "public"});
+    expect(controller.info(who)).toEqual({
       message: "public feed",
       caller: "guest",
       authenticated: false,
-      tenant: "public"
+      tenant: "public",
+      /** the resolved identity is echoed back, so a caller can inspect what the chain saw */
+      who
     });
+  });
+
+  it("echoes the same identity instance the chain resolved", () => {
+    const who = identityOf({name: "ada", grants: ["ROLE_EDITOR"], attributes: {tenant: "acme"}});
+    expect(controller.info(who).who).toBe(who);
   });
 
   it("passes through the tenant attribute the rule matches on", () => {

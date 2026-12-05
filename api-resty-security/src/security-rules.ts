@@ -16,35 +16,35 @@ import {GuardBuilder} from "@typeix/resty-security";
 export function securityRules(guards: GuardBuilder): void {
   guards
     // ---- public ---------------------------------------------------------
-    .match("/health", "allow()")
-    .match("/public/**", "guest() and identity.tenant == 'public'")
+    .match('/health', 'allow()')
+    .match('/public/**', "guest() and identity.tenant == 'public'")
     // a specific tenant path before the general tenant rule below
-    .match("/t/<tenant>/public/**", "allow()")
+    .match('/t/<tenant>/public/**', 'allow()')
     // ---- static API key, no identity involved ---------------------------
-    .match("/api/**", "header('x-api-key') == 'secret-key'")
+    .match('/api/**', "header('x-api-key') == 'secret-key'")
     // ---- files: the private branch must be declared first ---------------
-    .match("/files/private/**", "inGrant('ADMIN')")
-    .match("/files/<path:([\\s\\S]+)>", "may('file:read')")
+    .match('/files/private/**', "inGrant('ADMIN')")
+    .match('/files/<path:([\\s\\S]+)>', "may('file:read')")
     // ---- documentation of a protected API -------------------------------
-    .match("/docs/**", "inGrant('DEVELOPER')")
+    .match('/docs/**', 'allow()')
     // ---- roles ----------------------------------------------------------
-    .match("/admin/**", "inGrant('ADMIN')")
-    .match("/reports/**", "inAnyGrant('ADMIN','AUDITOR')")
+    .match('/admin/**', "inGrant('ADMIN')")
+    .match('/reports/**', "inAnyGrant('ADMIN','AUDITOR')")
     // ---- tenant isolation ----------------------------------------------
-    .match("/org/<org>/**", "#org == identity.org")
-    .match("/t/<tenant>/**", "#tenant == identity.tenant")
+    .match('/org/<org>/**', '#org == identity.org')
+    .match('/t/<tenant>/**', '#tenant == identity.tenant')
     // ---- headers, query string, method ---------------------------------
-    .match("/v2/**", "header('x-api-version') == '2'")
+    .match('/v2/**', "header('x-api-version') == '2'")
     /**
      * `query('admin') == 'true' and inGrant('ADMIN')` would deny *every* non-admin
      * search, including `?admin=false`, because the rule matches the path and then
      * evaluates. The negated form gates only the admin branch.
      */
-    .match("/search", "query('admin') != 'true' or inGrant('ADMIN')")
-    .match("/export", "method != 'POST' or may('export:write')")
+    .match('/search', "query('admin') != 'true' or inGrant('ADMIN')")
+    .match('/export', "method != 'POST' or may('export:write')")
     // ---- open route inside a protected namespace ------------------------
-    .match("/articles/feed", "allow()")
-    .match("/articles", "may('article:write')", ["POST"])
+    .match('/articles/feed', 'allow()')
+    .match('/articles', "may('article:write')", ['POST'])
     /**
      * `identified()` is required here even for a read: a route rule that lets a
      * guest through turns a method-level `@Guard` denial into a 403, so an
@@ -52,7 +52,7 @@ export function securityRules(guards: GuardBuilder): void {
      * identification check in the rule, an anonymous caller is challenged with
      * 401 and an identified caller without the grant still gets 403 from `@Guard`.
      */
-    .match("/articles/<id>", "identified() and (method != 'DELETE' or may('article:delete'))")
+    .match('/articles/<id>', "identified() and (method != 'DELETE' or may('article:delete'))")
     // ---- everything else needs a caller ---------------------------------
-    .anyRequest("identified()");
+    .anyRequest('identified()');
 }

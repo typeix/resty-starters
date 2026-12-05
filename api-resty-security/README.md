@@ -78,7 +78,7 @@ TOKEN=$(curl -s -u ada:secret -X POST $B/session/token | jq -r .accessToken)
 | Method guard | `GET /articles/<id>` | `@Guard("inGrant('EDITOR')")` |
 | Result guard | `DELETE /articles/<id>` | `@GuardResult("result.owner == identity.name")` |
 | Open method | `GET /articles/feed` | `@Open()` plus `match("/articles/feed", "allow()")` |
-| Docs behind a grant | `GET /docs` | `inGrant('DEVELOPER')` |
+| Documentation | `GET /docs` | `allow()` — this starter documents itself |
 | Request scoped service | `GET /articles` | `AuditService` reads `IDENTITY_CONTEXT` |
 
 ### Try the interesting ones
@@ -143,8 +143,9 @@ changes; the route rule has to allow the request.
 Bearer (`token`), so a custom header is expressed as a **rule** — `/api/**` reads `x-api-key` directly — while
 a custom checker works on the bearer value (`Bearer org:secret` here).
 
-**Swagger is behind the chain too.** `pipeSwagger` runs after `pipeServer`, so `/docs` is protected. Mount it
-before `pipeServer` and the documentation of a protected API would be public.
+**Swagger goes through the chain.** `pipeSwagger` runs after `pipeServer`, so `/docs` is matched by the rule
+list like any other route. This starter declares it `allow()`, which makes the document public; changing that
+one rule to `inGrant('DEVELOPER')` puts it behind the chain without touching `bootstrap.ts`.
 
 **`useFactory` authenticators must be synchronous.** The sync injector does not await, so an `async` factory
 hands the chain a promise instead of an authenticator.
@@ -152,8 +153,8 @@ hands the chain a promise instead of an authenticator.
 ## Test
 
 ```bash
-$ npm run test        # 135 unit tests, no server
-$ npm run test:e2e    # 46 HTTP assertions against a real listener
+$ npm run test        # 137 unit tests, no server
+$ npm run test:e2e    # 48 HTTP assertions against a real listener
 $ npm run test:cov    # unit tests with coverage, 90% thresholds enforced
 ```
 

@@ -184,16 +184,28 @@ describe("method rules", () => {
 
 describe("documentation", () => {
 
-  it("keeps the openapi page behind the developer grant", async () => {
-    expect((await call("/docs")).status).toBe(401);
-    expect((await call("/docs", withToken(bob))).status).toBe(403);
-    expect((await call("/docs", withToken(ada))).status).toBe(200);
+  it("serves the openapi page without a credential", async () => {
+    /**
+     * `.match('/docs/**', 'allow()')` is deliberate: the rules are the policy,
+     * and this starter documents them. Protecting the page is a one-line change.
+     */
+    expect((await call("/docs")).status).toBe(200);
   });
 
-  it("serves the document only to a caller that passed the chain", async () => {
-    const reply = await call("/docs/openapi.json", withToken(ada));
+  it("serves the document to an anonymous caller", async () => {
+    const reply = await call("/docs/openapi.json");
     expect(reply.status).toBe(200);
     expect(reply.body.openapi).toEqual("3.1.0");
+  });
+
+  it("marks the secured operations in the document", async () => {
+    const reply = await call("/docs/openapi.json");
+    expect(reply.body.paths["/articles"].post.security).toEqual([{bearer: []}]);
+  });
+
+  it("does not mark the open operations as secured", async () => {
+    const reply = await call("/docs/openapi.json");
+    expect(reply.body.paths["/health"].get.security).toBeUndefined();
   });
 });
 
