@@ -25,6 +25,7 @@ framework for building scalable applications.
 * [Websockets starter](websockets) -> websocket application via `@typeix/resty-ws`, http routes documented with `@typeix/resty-swagger`
 * [Socket.io starter](webapp-socket-io) -> socket.io application via `@typeix/resty-socket-io`, http routes documented with `@typeix/resty-swagger`
 * [File Upload starter](web-app-file-upload) -> file upload application with busboy and handlebars templating engine, documented with `@typeix/resty-swagger`
+* [Security starter](api-resty-security) -> identity and access control via `@typeix/resty-security`: JWT, Basic login, API keys, roles, permissions, tenant rules, method guards, protected docs
 
 # Infrastructure
 
@@ -43,7 +44,8 @@ docker compose down -v          # stop and delete the data
 | `postgres` | `postgres:16-alpine` | `postgres` / `admin`, database `typeix` | `api-typeorm-sql`, `graphql-typeorm-sql` |
 | `mongo` | `mongo:7` | no auth, database `typeix` | `api-typeorm-mongo` |
 
-`ts-graphql`, `web-app-file-upload`, `websockets` and `webapp-socket-io` need no infrastructure.
+`ts-graphql`, `web-app-file-upload`, `websockets`, `webapp-socket-io` and `api-resty-security` need no
+infrastructure.
 
 Only the services you need can be started individually:
 

@@ -1,0 +1,53 @@
+{
+  "name": "@resty-starter/api-resty-security",
+  "version": "1.0.0",
+  "description": "Identity and access control examples built on @typeix/resty-security",
+  "author": "",
+  "private": true,
+  "license": "UNLICENSED",
+  "scripts": {
+    "prebuild": "rimraf dist tsconfig.build.tsbuildinfo tsconfig.tsbuildinfo",
+    "build": "typeix build",
+    "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
+    "start": "typeix start",
+    "start:dev": "typeix start --watch",
+    "start:debug": "typeix start --debug --watch",
+    "start:prod": "node dist/bootstrap.js",
+    "lint": "eslint \"{src,apps,libs,test}/**/*.ts\" --fix",
+    "test": "jest --config ./jest-runner.json",
+    "test:watch": "jest --config ./jest-runner.json --watch",
+    "test:cov": "jest --config ./jest-runner.json --coverage",
+    "test:debug": "node --inspect-brk -r tsconfig-paths/register -r ts-node/register node_modules/.bin/jest --runInBand --config ./jest-runner.json",
+    "test:e2e": "jest --config ./test/jest-e2e.json"
+  },
+  "dependencies": {
+    "@typeix/resty": "^9.2.0-rc.1",
+    "@typeix/resty-security": "^9.2.0-rc.1",
+    "@typeix/resty-swagger": "^9.2.0-rc.1"
+  },
+  "devDependencies": {
+    "@typeix/cli": "^9.2.0-rc.1",
+    "@typeix/schematics": "^9.2.0-rc.1",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^26.6.11",
+    "@typescript-eslint/eslint-plugin": "^8.74.0",
+    "@typescript-eslint/parser": "^8.74.0",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "eslint-plugin-prettier": "^5.5.7",
+    "jest": "^30.5.2",
+    "pino-pretty": "^13.2.0",
+    "prettier": "^3.10.2",
+    "rimraf": "^6.1.4",
+    "ts-jest": "^29.4.15",
+    "ts-loader": "^9.6.2",
+    "ts-node": "^10.9.2",
+    "ts-patch": "^4.0.1",
+    "tsconfig-paths": "^4.2.0",
+    "typescript": "^6.0.3",
+    "typescript-transform-paths": "^4.0.0"
+  },
+  "engines": {
+    "node": "^26.0.0"
+  }
+}

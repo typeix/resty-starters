@@ -1,6 +1,7 @@
 {
   "npmClient": "npm",
   "packages": [
+    "./api-resty-security",
     "./api-typeorm-mongo",
     "./api-typeorm-sql",
     "./graphql-typeorm-sql",
@@ -9,5 +10,5 @@
     "./webapp-socket-io",
     "./websockets"
   ],
-  "version": "9.1.0"
+  "version": "9.2.0-rc.1"
 }
