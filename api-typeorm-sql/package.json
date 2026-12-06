@@ -23,8 +23,8 @@
     "test:e2e": "jest --config ./test/jest-e2e.json"
   },
   "dependencies": {
-    "@typeix/resty": "9.3.0-rc.0",
-    "@typeix/resty-swagger": "9.3.0-rc.0",
+    "@typeix/resty": "9.3.1",
+    "@typeix/resty-swagger": "9.3.1",
     "chalk": "^4.1.2",
     "cli-highlight": "^2.1.11",
     "highlight": "^0.2.4",
@@ -33,8 +33,8 @@
     "typeorm": "^1.1.4"
   },
   "devDependencies": {
-    "@typeix/cli": "9.3.0-rc.0",
-    "@typeix/schematics": "9.3.0-rc.0",
+    "@typeix/cli": "9.3.1",
+    "@typeix/schematics": "9.3.1",
     "@types/jest": "^30.0.0",
     "@types/node": "^26.6.11",
     "@typescript-eslint/eslint-plugin": "^8.74.0",
