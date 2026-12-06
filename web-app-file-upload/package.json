@@ -1,11 +1,11 @@
 {
   "name": "@resty-starter/web-app-file-upload",
-  "version": "9.3.1",
+  "version": "9.4.0",
   "private": true,
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/typeix/resty-webapp-starter.git"
+    "url": "git+https://github.com/typeix/resty-starters.git"
   },
   "scripts": {
     "prebuild": "rimraf dist tsconfig.build.tsbuildinfo tsconfig.tsbuildinfo",
@@ -24,8 +24,8 @@
     "test:e2e": "jest --config ./test/jest-e2e.json"
   },
   "devDependencies": {
-    "@typeix/cli": "9.3.1",
-    "@typeix/schematics": "9.3.1",
+    "@typeix/cli": "9.4.0",
+    "@typeix/schematics": "9.4.0",
     "@types/busboy": "^1.5.5",
     "@types/fs-extra": "^11.0.4",
     "@types/jest": "^30.0.0",
@@ -50,8 +50,8 @@
     "typescript-transform-paths": "^4.0.0"
   },
   "dependencies": {
-    "@typeix/resty": "9.3.1",
-    "@typeix/resty-swagger": "9.3.1",
+    "@typeix/resty": "9.4.0",
+    "@typeix/resty-swagger": "9.4.0",
     "busboy": "^1.6.0",
     "fs-extra": "^11.4.1",
     "handlebars": "^4.7.10",

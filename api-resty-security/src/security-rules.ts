@@ -20,6 +20,14 @@ export function securityRules(guards: GuardBuilder): void {
     .match('/public/**', "guest() and identity.tenant == 'public'")
     // a specific tenant path before the general tenant rule below
     .match('/t/<tenant>/public/**', 'allow()')
+    // ---- browser: the credential is a cookie, not a bearer token ---------
+    /**
+     * `allow()` on purpose. There is no token to check here, so the rule list
+     * is not the gate: `CsrfInterceptor` on `BrowserController` refuses a
+     * forged write. Keeping the rule permissive is what lets a *guest* load the
+     * page that issues the CSRF token in the first place.
+     */
+    .match('/browser/**', 'allow()')
     // ---- static API key, no identity involved ---------------------------
     .match('/api/**', "header('x-api-key') == 'secret-key'")
     // ---- files: the private branch must be declared first ---------------

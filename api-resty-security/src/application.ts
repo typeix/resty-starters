@@ -11,6 +11,8 @@ import {UsersStore} from "~/identity/users.store";
 import {ApiKeyChecker} from "~/identity/api-key.checker";
 import {createJwtVerifier} from "~/identity/tokens";
 import {securityRules} from "~/security-rules";
+import {corsPolicy} from "~/browser-policy";
+import {BrowserModule} from "~/modules/browser/browser.module";
 import {PublicModule} from "~/modules/public/public.module";
 import {SessionModule} from "~/modules/session/session.module";
 import {ArticlesModule} from "~/modules/articles/articles.module";
@@ -37,6 +39,13 @@ import {PlatformModule} from "~/modules/platform/platform.module";
     .add(new LoginChecker(store, new ScryptPasswordHasher())),
   /** anonymous callers carry an attribute, so an open route can still match on it */
   guestFactory: () => guestIdentity({tenant: "public", channel: "web"}),
+  /**
+   * Cross-origin policy, written by the same chain so it covers every route,
+   * including `/docs`. Declaring it also registers the `OPTIONS` preflight rule:
+   * the router matches methods strictly, so a preflight would otherwise 404
+   * before any interceptor ran.
+   */
+  cors: corsPolicy,
   guards: securityRules
 })
 @RootModule({
@@ -46,7 +55,8 @@ import {PlatformModule} from "~/modules/platform/platform.module";
     ArticlesModule,
     AdminModule,
     TenantsModule,
-    PlatformModule
+    PlatformModule,
+    BrowserModule
   ],
   controllers: [],
   providers: [],

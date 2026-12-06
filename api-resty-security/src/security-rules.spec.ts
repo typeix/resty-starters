@@ -44,6 +44,18 @@ describe("public rules", () => {
     expect(allows("/public/info", "GET", editor)).toBe(false);
   });
 
+  it("allows the browser page so a guest can obtain a CSRF token", () => {
+    /** the rule list cannot gate this route: a guest has no token yet */
+    expect(allows("/browser/page", "GET")).toBe(true);
+    expect(allows("/browser/page", "GET", editor)).toBe(true);
+  });
+
+  it("allows the CSRF-protected write to reach the controller interceptor", () => {
+    /** denying here would turn a CSRF 403 into a 401 challenge */
+    expect(allows("/browser/submit", "POST")).toBe(true);
+    expect(allows("/browser/submit", "POST", admin)).toBe(true);
+  });
+
   it("lets the specific tenant public rule win over the tenant rule", () => {
     expect(allows("/t/globex/public/info", "GET", guest)).toBe(true);
   });

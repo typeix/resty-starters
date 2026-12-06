@@ -24,6 +24,8 @@ One `@SecurityConfiguration` on the root module publishes a single rule list. `p
 - **Authentication**: JWT, Basic login, opaque bearer token, and a custom checker.
 - **Authorization**: roles, permissions, tenant and attribute comparisons, header/query/method gates.
 - **Method level**: `@Guard`, `@GuardResult`, `@Open`, `@CurrentIdentity`.
+- **Browser transport**: CORS with a router-registered preflight rule, and CSRF (double-submit token plus origin
+  check) on the one cookie-authenticated surface.
 
 Demo accounts (password `secret` for all): `ada`, `bob`, `admin`.
 
@@ -80,6 +82,10 @@ TOKEN=$(curl -s -u ada:secret -X POST $B/session/token | jq -r .accessToken)
 | Open method | `GET /articles/feed` | `@Open()` plus `match("/articles/feed", "allow()")` |
 | Documentation | `GET /docs` | `allow()` — this starter documents itself |
 | Request scoped service | `GET /articles` | `AuditService` reads `IDENTITY_CONTEXT` |
+| CORS on a real request | any route with `Origin` | `cors` on `@SecurityConfiguration` |
+| CORS preflight | `OPTIONS /browser/submit` | `CorsPreflightRule` — 204 allowed, 403 rejected |
+| CSRF token issue | `GET /browser/page` | `allow()` — sets `csrf` cookie and `x-csrf-token` |
+| CSRF-checked write | `POST /browser/submit` | `allow()`, then `CsrfGuard`: 403 without a matching token |
 
 ### Try the interesting ones
 
@@ -98,6 +104,36 @@ curl -H "authorization: Bearer $TOKEN" $B/t/acme/profile                # 200
 curl -H "authorization: Bearer $TOKEN" $B/t/globex/profile              # 403
 ```
 
+### CORS and CSRF
+
+CORS is a response header the chain writes; CSRF is a cookie the browser attaches by itself. Neither replaces the
+rule list, so `/browser/**` is `allow()` and the CSRF check is the only gate there.
+
+```shell
+# an allowed origin is echoed, a rejected one gets no allow-origin at all
+curl -si -H "origin: http://localhost:3000" $B/health | grep -i 'access-control'
+curl -si -H "origin: http://evil.example"   $B/health | grep -i 'access-control'
+
+# a preflight no route claims is answered by the rule registered on the router
+curl -si -X OPTIONS $B/browser/submit \
+  -H "origin: http://localhost:3000" \
+  -H "access-control-request-method: POST" \
+  -H "access-control-request-headers: x-csrf-token"                      # 204
+
+# collect the token, then write with it
+curl -s -c /tmp/csrf.jar $B/browser/page > /dev/null
+STS=$(awk '/csrf/ {print $7}' /tmp/csrf.jar)
+curl -s -b /tmp/csrf.jar -H "origin: http://localhost:3000" \
+  -H "x-csrf-token: $STS" -X POST $B/browser/submit                     # 200
+curl -s -b /tmp/csrf.jar -H "origin: http://localhost:3000" \
+  -X POST $B/browser/submit                                            # 403 missing csrf token
+curl -s -b /tmp/csrf.jar -H "origin: http://evil.example" \
+  -H "x-csrf-token: $STS" -X POST $B/browser/submit                     # 403 cross-origin
+```
+
+The token is logged on a safe method and only rotated when the client has none, so two open tabs keep working.
+`httpOnly` is deliberately `false`: a double-submit token is only useful if the page can read it.
+
 ## Where the rules live
 
 `src/application.ts` holds the whole rule list, ordered specific → general, with `anyRequest("identified()")`
@@ -108,6 +144,7 @@ src
 ├─ application.ts                     # @SecurityConfiguration + RootModule
 ├─ bootstrap.ts                       # pipeServer → pipeSwagger
 ├─ security-rules.ts                  # the rule list, exported for the spec
+├─ browser-policy.ts                  # CORS + CSRF policy, shared by app and guard
 ├─ identity
 │  ├─ users.store.ts                  # IdentityStore, scrypt hashes computed lazily
 │  ├─ api-key.checker.ts              # custom CredentialChecker
@@ -119,7 +156,8 @@ src
    ├─ articles  → /articles, @Guard, @GuardResult, @Open
    ├─ admin     → /admin/**, /reports/**
    ├─ tenants   → /t/<tenant>/**, /org/<org>/**
-   └─ platform  → /api/**, /files/**, /v2/**, /search, /export
+   ├─ platform  → /api/**, /files/**, /v2/**, /search, /export
+   └─ browser   → /browser/**, CSRF-guarded write on a cookie credential
 ```
 
 ## Pitfalls this starter demonstrates
@@ -147,14 +185,28 @@ a custom checker works on the bearer value (`Bearer org:secret` here).
 list like any other route. This starter declares it `allow()`, which makes the document public; changing that
 one rule to `inGrant('DEVELOPER')` puts it behind the chain without touching `bootstrap.ts`.
 
+**A controller interceptor never runs behind a global one.** `@Controller({interceptors})` is silently skipped in this
+starter. `createRouteHandler` puts the global chain and the controller interceptors into one `Executor`, whose
+`execute` walks them in order and **returns on the first defined result**. `GuardChain` is first and returns the
+handler's value, so the second interceptor is never invoked — reproduced with a two-interceptor probe that recorded
+`["global", "handler"]` and never the controller interceptor. Method-level interceptors are appended to the same list
+and are skipped the same way. That is why CSRF is a request-scoped `CsrfGuard` that the handler calls.
+
+**CSRF only applies to a cookie credential.** A Bearer token is not CSRF-able: a cross-site page cannot set an
+`Authorization` header. Turning on `csrf` for the whole application would break every `curl` example here and the
+login POST without closing a hole, so the guard is scoped to `/browser/**`.
+
+**CORS is not authorization.** It tells a browser whether to hand a response to script; `curl` and any server-side
+client ignore every header. `curl -H "origin: …"` is useful for seeing what the chain writes, not for testing access.
+
 **`useFactory` authenticators must be synchronous.** The sync injector does not await, so an `async` factory
 hands the chain a promise instead of an authenticator.
 
 ## Test
 
 ```bash
-$ npm run test        # 137 unit tests, no server
-$ npm run test:e2e    # 48 HTTP assertions against a real listener
+$ npm run test        # 157 unit tests, no server
+$ npm run test:e2e    # 58 HTTP assertions against a real listener
 $ npm run test:cov    # unit tests with coverage, 90% thresholds enforced
 ```
 
@@ -166,8 +218,9 @@ $ npm run test:cov    # unit tests with coverage, 90% thresholds enforced
 | `src/identity/api-key.checker.spec.ts` | unit | custom credential checker |
 | `src/services/audit.service.spec.ts` | unit | identity resolution from `IDENTITY`, context fallback, guest |
 | `src/modules/**/*.spec.ts` | unit | controller behaviour, including `@Guard`/`@GuardResult` denials |
+| `src/modules/browser/*.spec.ts` | unit | token issue and rotation, origin check, token mismatch, 403 instead of a plain error |
 | `src/application.spec.ts` | wiring | the security factory is published for `pipeServer` |
-| `test/app.e2e-spec.ts` | e2e | status codes, credential parsing, token validation, 401 vs 403 |
+| `test/app.e2e-spec.ts` | e2e | status codes, credential parsing, token validation, CORS headers and preflight, CSRF flow |
 
 The rules spec imports `securityRules` from `src/security-rules.ts`, the same function `application.ts`
 installs, so the assertions cannot drift from the real policy.

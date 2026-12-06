@@ -3,6 +3,7 @@ import {AddressInfo} from "net";
 import {pipeServer} from "@typeix/resty";
 import {pipeSwagger} from "@typeix/resty-swagger";
 import {signJwt} from "@typeix/resty-security";
+import {BROWSER_ORIGINS} from "~/browser-policy";
 import {Application} from "~/application";
 import {JWT_AUDIENCE, JWT_ISSUER, JWT_SECRET} from "~/identity/tokens";
 
@@ -348,6 +349,113 @@ describe("default deny", () => {
 
   it("does not serve an unsupported method on an open path", async () => {
     expect((await call("/health", {method: "POST"})).status).toBe(404);
+  });
+});
+
+/**
+ * Same request as `call`, but returns the response headers: a CORS assertion is
+ * about a header the browser reads, not about the status or the body.
+ */
+async function callWithHeaders(path: string, init: RequestInit = {}): Promise<{status: number; headers: Headers}> {
+  const response = await fetch(`http://127.0.0.1:${port}${path}`, init);
+  await response.text();
+  return {status: response.status, headers: response.headers};
+}
+
+describe("cross-origin policy", () => {
+  const origin = BROWSER_ORIGINS[0];
+
+  it("echoes an allowed origin rather than the wildcard", async () => {
+    const reply = await callWithHeaders("/health", {headers: {origin}});
+    expect(reply.status).toBe(200);
+    /** `credentials: true` forbids `*`, so the origin has to come back verbatim */
+    expect(reply.headers.get("access-control-allow-origin")).toBe(origin);
+    expect(reply.headers.get("access-control-allow-credentials")).toBe("true");
+    expect(reply.headers.get("vary")).toContain("Origin");
+  });
+
+  it("writes vary but no allow-origin for a rejected origin", async () => {
+    const reply = await callWithHeaders("/health", {headers: {origin: "http://evil.example"}});
+    /** the browser withholds the response, which is the intended signal */
+    expect(reply.headers.get("access-control-allow-origin")).toBeNull();
+    expect(reply.headers.get("vary")).toContain("Origin");
+  });
+
+  it("writes no CORS header when the request carries no origin", async () => {
+    const reply = await callWithHeaders("/health");
+    expect(reply.headers.get("access-control-allow-origin")).toBeNull();
+  });
+
+  it("answers a real preflight even though no route claims OPTIONS", async () => {
+    const reply = await callWithHeaders("/browser/submit", {
+      method: "OPTIONS",
+      headers: {
+        origin,
+        "access-control-request-method": "POST",
+        "access-control-request-headers": "x-csrf-token"
+      }
+    });
+    expect(reply.status).toBe(204);
+    expect(reply.headers.get("access-control-allow-origin")).toBe(origin);
+    expect(reply.headers.get("access-control-allow-methods")).toContain("POST");
+    expect(reply.headers.get("access-control-allow-headers")).toContain("x-csrf-token");
+  });
+
+  it("refuses a preflight from a rejected origin without allow-origin", async () => {
+    const reply = await callWithHeaders("/browser/submit", {
+      method: "OPTIONS",
+      headers: {origin: "http://evil.example", "access-control-request-method": "POST"}
+    });
+    expect(reply.status).toBe(403);
+    expect(reply.headers.get("access-control-allow-origin")).toBeNull();
+  });
+});
+
+describe("csrf on the browser routes", () => {
+  const origin = BROWSER_ORIGINS[0];
+
+  it("issues the token as a cookie and as a header on a safe method", async () => {
+    const reply = await callWithHeaders("/browser/page", {headers: {origin}});
+    expect(reply.status).toBe(200);
+    const issued = reply.headers.get("x-csrf-token") ?? "";
+    expect(issued).toMatch(/^[0-9a-f]{64}$/);
+    expect(reply.headers.get("set-cookie") ?? "").toContain(`csrf=${issued}`);
+  });
+
+  it("accepts a state-changing request with a matching token and origin", async () => {
+    const page = await callWithHeaders("/browser/page", {headers: {origin}});
+    const token = page.headers.get("x-csrf-token") as string;
+    const reply = await callWithHeaders("/browser/submit", {
+      method: "POST",
+      headers: {origin, cookie: `csrf=${token}`, "x-csrf-token": token}
+    });
+    expect(reply.status).toBe(200);
+  });
+
+  it("refuses the same request without the token header", async () => {
+    const page = await callWithHeaders("/browser/page", {headers: {origin}});
+    const token = page.headers.get("x-csrf-token") as string;
+    const reply = await callWithHeaders("/browser/submit", {
+      method: "POST",
+      headers: {origin, cookie: `csrf=${token}`}
+    });
+    expect(reply.status).toBe(403);
+  });
+
+  it("refuses a cross-origin write even with a valid token", async () => {
+    const page = await callWithHeaders("/browser/page", {headers: {origin}});
+    const token = page.headers.get("x-csrf-token") as string;
+    const reply = await callWithHeaders("/browser/submit", {
+      method: "POST",
+      headers: {origin: "http://evil.example", cookie: `csrf=${token}`, "x-csrf-token": token}
+    });
+    expect(reply.status).toBe(403);
+  });
+
+  it("keeps the CSRF check off the bearer routes", async () => {
+    /** a token-less POST is only refused where the credential is a cookie */
+    expect((await call("/browser/submit", {method: "POST"})).status).toBe(403);
+    expect((await call("/articles", {method: "POST"})).status).toBe(401);
   });
 });
 

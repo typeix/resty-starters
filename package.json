@@ -1,6 +1,6 @@
 {
   "name": "resty-starters",
-  "version": "9.3.1",
+  "version": "9.4.0",
   "private": true,
   "description": "Resty server application starters",
   "scripts": {
@@ -11,7 +11,7 @@
     "clean": "lerna exec rimraf dist --parallel",
     "clean:coverage": "lerna exec rimraf coverage --parallel",
     "clean:lock": "lerna exec rm package-lock.json --parallel",
-    "clean:node_packages": "lerna exec rm package-lock.json --parallel",
+    "clean:node_packages": "lerna exec rimraf node_modules --parallel",
     "clean:all": "npm run clean && npm run clean:lock && npm run clean:node_packages",
     "test": "lerna exec npm test --parallel",
     "test:cov": "lerna exec npm run test:cov --parallel"

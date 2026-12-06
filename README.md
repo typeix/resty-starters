@@ -10,8 +10,7 @@ framework for building scalable applications.
 
 # Info
 
-[![Build Status][travis-url]][travis-img]
-[![Coverage Status][coverage-img]][coverage-url]
+[![Build Status][actions-url]][actions-img]
 
 * [Typeix Official](https://typeix.com)
 * `@typeix/resty` is typescript lightweight framework for node js
@@ -30,7 +29,7 @@ framework for building scalable applications.
 
 # Infrastructure
 
-Three starters need a database. `docker-compose.yml` starts every service they need with the
+Four starters need a database. `docker-compose.yml` starts every service they need with the
 credentials already committed in each `src/ormconfig.json`, so no configuration is required:
 
 ```shell
@@ -67,13 +66,13 @@ Host ports are overridable when something already listens on the defaults:
 POSTGRES_PORT=55432 MONGO_PORT=27018 docker compose up -d
 ```
 
-Both Postgres starters ship the same migration and therefore intentionally share the `typeix`
+The REST and GraphQL starters ship the same migration and therefore intentionally share the `typeix`
 database. The migration is recorded once in the `migrations` table, the second application sees it
 as applied, and both starters read the same rows — useful when comparing the REST and GraphQL
-implementations against identical data. Use `docker compose down -v` to start from an empty schema.
+implementations against identical data. `chat-system` does not take part in this: its own
+`1733500000000-ChatSchema` migration creates the `chat_`-prefixed tables. Use `docker compose down -v`
+to start from an empty schema.
 
 
-[travis-url]: https://travis-ci.com/typeix/resty-webapp-starter.svg?branch=master
-[travis-img]: https://travis-ci.com/typeix/resty-webapp-starter
-[coverage-img]: https://coveralls.io/repos/github/typeix/resty-starters/badge.svg?branch=master
-[coverage-url]: https://coveralls.io/github/typeix/resty-starters?branch=master
+[actions-url]: https://github.com/typeix/resty-starters/actions/workflows/ci.yml/badge.svg
+[actions-img]: https://github.com/typeix/resty-starters/actions/workflows/ci.yml

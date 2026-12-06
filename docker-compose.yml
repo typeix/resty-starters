@@ -1,6 +1,6 @@
 # Infrastructure required by the resty starters.
 #
-# Only three starters talk to a service, and they all use it on localhost with
+# Four starters talk to a service, and they all use it on localhost with
 # the credentials already committed in their `src/ormconfig.json`:
 #
 #   api-typeorm-sql      → postgres, database "typeix", postgres/admin
@@ -9,17 +9,20 @@
 #   chat-system          → postgres, database "typeix", postgres/admin
 #                          plus activemq on 61613 for the STOMP relay
 #
-# The other four starters (ts-graphql, web-app-file-upload, websockets,
-# webapp-socket-io) need no infrastructure and are not covered here.
+# The other five starters (ts-graphql, web-app-file-upload, websockets,
+# webapp-socket-io, api-resty-security) need no infrastructure and are not
+# covered here.
 #
-# The three postgres starters share one instance but not one database schema:
-# chat-system creates its own tables (users, channels, threads, messages) in
-# the same `typeix` database, which is safe because every table is namespaced
-# by its own migration and nothing else declares those names.
+# The three postgres starters share one instance but not one set of tables:
+# chat-system creates its own `chat_`-prefixed tables (chat_users,
+# chat_channels, chat_channel_members, chat_messages, chat_threads,
+# chat_thread_members) in the same `typeix` database, which is safe because
+# every table is namespaced by its own migration and nothing else declares
+# those names.
 #
-# Both postgres starters ship the same migration (1621192879101-User), so they
-# intentionally share one database: the migration is recorded once in the
-# `migrations` table and the second application sees it as already applied.
+# The REST and GraphQL starters ship the same migration (1621192879101-User),
+# so they intentionally share one database: the migration is recorded once in
+# the `migrations` table and the second application sees it as already applied.
 # That gives both starters the same local dataset, which is convenient while
 # comparing the REST and GraphQL implementations.
 #
