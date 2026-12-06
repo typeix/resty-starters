@@ -1,3 +1,18 @@
+/**
+ * One transaction per request, as a request interceptor.
+ *
+ * The interesting line is `this.injector.set(Repository, repository)`: a request has
+ * its own injector scope, so overriding the `Repository` token there means
+ * `@Inject() repository: Repository<User>` in the controller resolves to the
+ * repository bound to **this** query runner rather than to the shared data source.
+ * The controller stays free of transaction plumbing and the interceptor is reusable
+ * for any entity by passing a different type.
+ *
+ * `release()` belongs in `finally`: a leaked query runner keeps a pooled
+ * connection open and the pool drains under load. Errors are swallowed after the
+ * rollback on purpose — the handler's own error handling decides the response.
+ */
+
 import {
   addRequestInterceptor,
   Inject,

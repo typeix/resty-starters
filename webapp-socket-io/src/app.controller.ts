@@ -1,3 +1,10 @@
+/**
+ * HTTP side of the starter.
+ *
+ * One health route, so the Engine.IO endpoint on `/socket.io` and the plain
+ * HTTP route can be checked from the same process.
+ */
+
 import {Controller, Inject, GET} from "@typeix/resty";
 import {ApiOperation, ApiResponse, ApiTags} from "@typeix/resty-swagger";
 import {AppService} from "./app.service";

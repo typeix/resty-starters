@@ -4,11 +4,12 @@
     "./api-resty-security",
     "./api-typeorm-mongo",
     "./api-typeorm-sql",
+    "./chat-system",
     "./graphql-typeorm-sql",
     "./ts-graphql",
     "./web-app-file-upload",
     "./webapp-socket-io",
     "./websockets"
   ],
-  "version": "9.2.0"
+  "version": "9.3.0-rc.0"
 }

@@ -1,0 +1,40 @@
+{{#> layout}}
+<main class="auth-card">
+  <div class="auth-brand">
+    <span class="logo"></span>
+    <span class="word">typeix<span> chat</span></span>
+  </div>
+
+  <h1>Create your account</h1>
+  <p class="auth-sub">You will start in the <strong>#general</strong> channel.</p>
+
+  {{#if error}}
+    <p class="auth-error" role="alert">{{error}}</p>
+  {{/if}}
+
+  <form method="post" action="/register" class="auth-form">
+    <label class="auth-field">
+      <span>Username</span>
+      <input name="username" autocomplete="username" required autofocus minlength="3" maxlength="32"
+             value="{{form.username}}" placeholder="e.g. ada">
+      <small class="auth-hint">3–32 characters of a–z, 0–9, dot, dash, underscore.</small>
+    </label>
+    <label class="auth-field">
+      <span>Display name</span>
+      <input name="displayName" autocomplete="name" value="{{form.displayName}}"
+             placeholder="Shown next to your messages">
+    </label>
+    <label class="auth-field">
+      <span>Password</span>
+      <input name="password" type="password" autocomplete="new-password" required minlength="8"
+             placeholder="At least 8 characters">
+    </label>
+    <button type="submit" class="auth-submit">Create account</button>
+  </form>
+
+  <p class="auth-alt">
+    Already have an account?
+    <a class="auth-link" href="/login">Sign in</a>
+  </p>
+</main>
+{{/layout}}

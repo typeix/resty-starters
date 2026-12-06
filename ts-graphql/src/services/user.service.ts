@@ -1,3 +1,12 @@
+/**
+ * In-memory user store.
+ *
+ * `findByName` treats a missing, empty or otherwise falsy name as "no filter"
+ * (`isFalsy` covers `null`, `undefined` and `""`), so the optional graphql
+ * `firstName` argument returns the full list when it is omitted. Both REST and
+ * graphql go through this service, so the demo records are defined once.
+ */
+
 import {Injectable, isFalsy} from "@typeix/resty";
 import {User} from "~/data/user.entity";
 

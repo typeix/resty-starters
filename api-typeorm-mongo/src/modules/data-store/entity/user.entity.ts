@@ -1,3 +1,15 @@
+/**
+ * Entity and its OpenAPI schema.
+ *
+ * `@ObjectIdColumn()` marks the Mongo primary key: TypeORM generates the
+ * `ObjectId` on insert, and it serialises to a 24-character hex string.
+ *
+ * `@ApiProperty({type: String})` on `id` is **required**. Without an explicit type
+ * the schema registry treats `ObjectId` as a model, registers it as a component
+ * and emits a meaningless object schema; declaring the serialised form keeps the
+ * document truthful.
+ */
+
 import {Column, Entity, ObjectIdColumn} from "typeorm";
 import {ObjectId} from "mongodb";
 import {ApiProperty, ApiSchema} from "@typeix/resty-swagger";

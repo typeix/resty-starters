@@ -1,3 +1,15 @@
+/**
+ * User entity and its OpenAPI schema.
+ *
+ * `@ApiSchema({name: "User"})` fixes the component name that
+ * `@ApiResponse({type: User})` refers to, so renaming it changes the document.
+ *
+ * `id` is `readOnly` because Postgres generates it. `@Column()` without options lets
+ * TypeORM infer `integer` / `varchar` from the property types, which is what the
+ * migration declares. The table itself is not created from here: `synchronize` is
+ * off and the migration owns the schema.
+ */
+
 import {Column, Entity, PrimaryGeneratedColumn} from "typeorm";
 import {ApiProperty, ApiSchema} from "@typeix/resty-swagger";
 

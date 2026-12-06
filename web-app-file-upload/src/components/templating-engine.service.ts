@@ -1,3 +1,12 @@
+/**
+ * Handlebars compilation bound to the `views` directory.
+ *
+ * Templates are compiled on first use and kept by absolute path in `templates`, so a
+ * page render costs a map lookup instead of a disk read plus a parse. Compilation is
+ * lazy rather than done at startup: an edited template is picked up on the next
+ * process start without a separate build step, and a broken one fails its own request.
+ */
+
 import {normalize} from "path";
 import {readFile} from "fs";
 import {Injectable} from "@typeix/resty";
@@ -16,6 +25,9 @@ import {compile} from "handlebars";
 @Injectable()
 export class TemplateEngineService {
 
+  /**
+   * Compiled templates by absolute path, shared by every request
+   */
   templates: Map<string, HandlebarsTemplateDelegate> = new Map();
 
   /**

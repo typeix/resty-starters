@@ -1,3 +1,12 @@
+/**
+ * Admin pages, plus controller level error mapping.
+ *
+ * The index action is plain text; the point of the module is `@OnError("(.*)")`, which
+ * catches a thrown `RouterError` for every action of this controller and turns it into
+ * the handler's own text instead of the framework error page. The two throw routes
+ * exist only to show that the one handler catches every error raised in here.
+ */
+
 import {Controller, GET, Inject, OnError, RouterError} from "@typeix/resty";
 import {ApiOperation, ApiResponse, ApiTags} from "@typeix/resty-swagger";
 import {ServerResponse} from "http";

@@ -1,3 +1,12 @@
+/**
+ * Schema for the `user` table plus the two seed rows.
+ *
+ * Applied on boot because `ormconfig.json` sets `migrationsRun: true`, which is why
+ * an empty database becomes a working schema after `npm start`. Entities and
+ * migrations are declared as compiled `dist/` globs, so `npm run build` has to run
+ * before the compiled app.
+ */
+
 import {MigrationInterface, QueryRunner, Table} from "typeorm";
 
 export class User1621192879101 implements MigrationInterface {

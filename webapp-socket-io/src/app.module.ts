@@ -1,3 +1,12 @@
+/**
+ * Root module: the HTTP controller and the Socket.IO controller share one
+ * injector, so a provider injected over a socket is the same instance the HTTP
+ * side sees.
+ *
+ * `Logger` is shared rather than module-local: one transport, not one per
+ * protocol.
+ */
+
 import {Logger, RootModule} from "@typeix/resty";
 import {AppController} from "./app.controller";
 import {AppService} from "./app.service";

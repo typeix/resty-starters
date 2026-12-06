@@ -1,3 +1,14 @@
+/**
+ * Serves the static files of the `public` directory at the site root.
+ *
+ * Mounted at `/` because the paths browsers request are `/favicon.ico` and
+ * `/assets/<file>`, not `/assets/favicon.ico`; the wildcard segment is handed to
+ * `AssetsLoaderService` and the type is taken from the extension at request time.
+ *
+ * `@Produces` only matters for the favicon: the wildcard action overrides the header
+ * per request, since one route serves images, css and anything else in `public`.
+ */
+
 import {AssetsLoaderService} from "~/components/assets-loader.service";
 import {
   Inject,

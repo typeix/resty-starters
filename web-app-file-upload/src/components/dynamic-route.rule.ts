@@ -1,3 +1,16 @@
+/**
+ * Router rule that resolves a URL against stored data instead of a fixed pattern.
+ *
+ * This is the dynamic router example: the known paths live in `UrlDataStoreService`
+ * (standing in for a database), and this rule is asked about a request alongside the
+ * static routes — it answers only for stored paths and returns null for everything else,
+ * leaving the rest of the routing untouched. Any number of stored paths is served by the
+ * one handler it was configured with, so a new page is a row, not a route definition.
+ *
+ * The rule is registered in `Application#afterConstruct`, which is also why it takes
+ * its handler from `config` rather than from a decorator of its own.
+ */
+
 import {
   IRoute,
   Injectable,

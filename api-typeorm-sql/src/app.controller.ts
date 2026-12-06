@@ -1,3 +1,15 @@
+/**
+ * Routes of the starter.
+ *
+ * `getUsers()` hands the service promise back to resty, which awaits and
+ * serialises it, so no handler here touches the response object.
+ *
+ * The two POST routes differ only in transaction handling: `createUser` receives a
+ * repository bound to the request's query runner from `@Transactional`, while
+ * `createUserWithDefaultTransactionLevel` lets the service save and commit on its
+ * own.
+ */
+
 import {Controller, Inject, GET, POST} from "@typeix/resty";
 import {ApiOperation, ApiResponse, ApiTags} from "@typeix/resty-swagger";
 import {AppService} from "./app.service";

@@ -1,3 +1,13 @@
+/**
+ * Test harness that serves the real application over a socket.
+ *
+ * `fakeHttpServer` does not expose the underlying `Server`, and `pipeGraphQL`
+ * needs one to attach its routes, so these helpers build a real server and let
+ * the OS pick a free port via `listen(0)` before reading it back from `address()`.
+ * Queries go through `fetch` against `/graphql`, which keeps the tests on the same
+ * HTTP path production uses instead of calling resolvers directly.
+ */
+
 import {createServer, Server} from "http";
 import {AddressInfo} from "net";
 import {pipeServer} from "@typeix/resty";

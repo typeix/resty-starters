@@ -1,3 +1,12 @@
+/**
+ * Root module.
+ *
+ * Imports `PgModule` and provides nothing domain specific: the data source,
+ * service, REST controller and resolver are all declared inside the feature
+ * module, which is where the GraphQL server finds them. `Logger` is shared so one
+ * transport instance serves both protocols.
+ */
+
 import {
   Logger,
   RootModule

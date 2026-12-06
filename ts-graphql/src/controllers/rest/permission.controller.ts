@@ -1,3 +1,12 @@
+/**
+ * REST endpoint listing every permission.
+ *
+ * Thin on purpose: resty serialises the returned array, so the handler never
+ * touches a response object. `@ApiResponse({type: Permission, isArray: true})` is
+ * what emits `items: {$ref: ...}` into `/docs`; without `isArray` the documented
+ * body would be a single `Permission`.
+ */
+
 import {Controller, Inject, GET} from "@typeix/resty";
 import {ApiOperation, ApiResponse, ApiTags} from "@typeix/resty-swagger";
 import {Permission} from "~/data/permission.entity";

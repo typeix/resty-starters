@@ -1,3 +1,12 @@
+/**
+ * Routes of the starter.
+ *
+ * Three endpoints, deliberately thin: the controller translates HTTP into a
+ * `UserService` call and never touches the driver. `@ApiOperation` and
+ * `@ApiResponse` are the only additions compared to the bare framework, and they
+ * are what `/docs` renders later.
+ */
+
 import {Controller, Inject, GET, POST} from "@typeix/resty";
 import {ApiOperation, ApiResponse, ApiTags} from "@typeix/resty-swagger";
 import {AppService} from "./app.service";

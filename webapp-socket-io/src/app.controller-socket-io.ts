@@ -1,3 +1,16 @@
+/**
+ * Socket.IO endpoint.
+ *
+ * Listens on the `message` event and answers on the same event name.
+ *
+ * Structurally the same as the raw websocket starter — one instance per
+ * connection, resolved through a child injector — with three differences that
+ * come from the protocol: `middlewares` are negotiated before the handler is
+ * reached (the natural place for authentication), replies go through
+ * `socket.emit(event, payload)` rather than a `send`, and the Engine.IO
+ * handshake happens before any Socket.IO event exists at all.
+ */
+
 import {IAfterConstruct, Inject, Logger} from "@typeix/resty";
 import {IncomingMessage} from "http";
 import {SocketIOController, Subscribe, Arg, Socket} from "@typeix/resty-socket-io";

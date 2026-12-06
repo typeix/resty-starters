@@ -33,8 +33,9 @@ through dependency injection.
 | `GET /graphql` with `Accept: text/html` | playground |
 | `GET /graphql/schema.graphql` | SDL |
 
-Resolvers live in `providers` of the module that declares them, so they are part of the
-module graph the graphql server scans:
+Resolvers are registered as `providers` of the module that declares them, so they are part of the
+module graph the graphql server scans. The scanner also reads `controllers`, so either list puts a
+resolver in the schema; `providers` is the honest place because a resolver is not a route:
 
 ```ts
 @Injectable()

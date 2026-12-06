@@ -1,3 +1,17 @@
+/**
+ * The database connection, expressed as a provider.
+ *
+ * `useFactory` is async, so the injector awaits `initialize()` and no request can be
+ * served against a half-open pool. Its `providers` list supplies the TypeORM logger
+ * and the injector, and the logger arrives as the factory argument — TypeORM then
+ * writes through `@typeix/logger` like the rest of the application.
+ *
+ * `logging` is off for `NODE_ENV=prod` so production logs do not carry every query.
+ *
+ * Connection settings come from `src/ormconfig.json`, the same file the CLI
+ * datasource imports, so runtime and migrations cannot disagree.
+ */
+
 import {CreateProvider, Injectable, Injector} from "@typeix/resty";
 import {
   DataSource,

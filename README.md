@@ -26,6 +26,7 @@ framework for building scalable applications.
 * [Socket.io starter](webapp-socket-io) -> socket.io application via `@typeix/resty-socket-io`, http routes documented with `@typeix/resty-swagger`
 * [File Upload starter](web-app-file-upload) -> file upload application with busboy and handlebars templating engine, documented with `@typeix/resty-swagger`
 * [Security starter](api-resty-security) -> identity and access control via `@typeix/resty-security`: JWT, Basic login, API keys, roles, permissions, tenant rules, method guards, protected docs
+* [Chat system starter](chat-system) -> registration and login, public/private channels, private threads, STOMP over WebSockets via `@typeix/resty-stomp` with an ActiveMQ Artemis relay
 
 # Infrastructure
 
@@ -41,8 +42,9 @@ docker compose down -v          # stop and delete the data
 
 | Service | Image | Credentials | Used by |
 |---|---|---|---|
-| `postgres` | `postgres:16-alpine` | `postgres` / `admin`, database `typeix` | `api-typeorm-sql`, `graphql-typeorm-sql` |
+| `postgres` | `postgres:16-alpine` | `postgres` / `admin`, database `typeix` | `api-typeorm-sql`, `graphql-typeorm-sql`, `chat-system` |
 | `mongo` | `mongo:7` | no auth, database `typeix` | `api-typeorm-mongo` |
+| `activemq` | `apache/activemq-artemis:2.44.0` | `artemis` / `artemis`, console on 8161 | `chat-system` (STOMP relay on 61613) |
 
 `ts-graphql`, `web-app-file-upload`, `websockets`, `webapp-socket-io` and `api-resty-security` need no
 infrastructure.
@@ -52,7 +54,12 @@ Only the services you need can be started individually:
 ```shell
 docker compose up -d postgres   # for the REST or GraphQL starter on Postgres
 docker compose up -d mongo      # for the Mongo starter
+docker compose up -d activemq   # for the chat starter's STOMP relay
 ```
+
+`chat-system` needs **both** `postgres` and `activemq`: Postgres holds the history, Artemis fans out live
+messages. Its tables are prefixed `chat_`, so they coexist with the `user` table owned by `api-typeorm-sql` in
+the shared `typeix` database.
 
 Host ports are overridable when something already listens on the defaults:
 

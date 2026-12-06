@@ -1,3 +1,15 @@
+/**
+ * Application entry point.
+ *
+ * Creates the HTTP server, hands it to resty, mounts the Swagger page and starts
+ * listening on port 8080. The bootstrap promise is the default export, so an
+ * importer can await a listening server instead of racing it.
+ *
+ * `pipeServer` resolves the root injector before it returns, which means the async
+ * `DataSource` has already connected by the time `listen()` runs: a bad database
+ * configuration fails startup rather than the first request.
+ */
+
 import {pipeServer} from "@typeix/resty";
 import {pipeSwagger} from "@typeix/resty-swagger";
 import {AppModule} from "./app.module";

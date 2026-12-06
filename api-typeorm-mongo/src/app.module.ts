@@ -1,3 +1,11 @@
+/**
+ * Root module.
+ *
+ * Imports `MongoModule` and injects `UserService` from it, which works because the
+ * feature module **exports** that provider. `Logger` is shared so one transport
+ * instance serves every module rather than one per import.
+ */
+
 import {Logger, RootModule} from "@typeix/resty";
 import {AppController} from "./app.controller";
 import {AppService} from "./app.service";

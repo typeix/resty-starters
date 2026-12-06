@@ -1,3 +1,11 @@
+/**
+ * Repository access for users.
+ *
+ * `find()` without a filter loads the whole collection — acceptable for a starter
+ * that seeds two documents, but a real application belongs to the caller of
+ * `getRepository()`, which is why that method is `protected` and exists once.
+ */
+
 import {Inject, Injectable} from "@typeix/resty";
 import {User} from "~/modules/data-store/entity/user.entity";
 import {MongoDataSource} from "~/modules/data-store/configs/mongo-data-source.service";

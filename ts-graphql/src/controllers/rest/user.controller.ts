@@ -1,3 +1,12 @@
+/**
+ * REST endpoint listing every user.
+ *
+ * The controller and the graphql resolver read the same `UserService`, so both
+ * transports expose identical records. `permissions` is not resolved here: it is
+ * the entity initialiser `[]`, which keeps the REST payload shape stable while
+ * `UserResolver.permissions` fills the field for graphql.
+ */
+
 import {Controller, Inject, GET} from "@typeix/resty";
 import {ApiOperation, ApiResponse, ApiTags} from "@typeix/resty-swagger";
 import {UserService} from "~/services/user.service";

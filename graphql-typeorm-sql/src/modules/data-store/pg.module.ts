@@ -1,3 +1,12 @@
+/**
+ * Feature module for the data store.
+ *
+ * Declares the data source, the service, the REST controller **and** the resolver
+ * together: they belong to one domain, and both transports read the same entity
+ * metadata. `pipeGraphQL` finds the resolver here, so nothing has to be
+ * re-exported for the schema.
+ */
+
 import {Module} from "@typeix/resty";
 import {PgDataSource} from "~/modules/data-store/configs/pgdatasource.config";
 import {UserController} from "~/modules/data-store/controllers/rest/user.controller";

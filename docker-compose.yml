@@ -6,9 +6,16 @@
 #   api-typeorm-sql      → postgres, database "typeix", postgres/admin
 #   graphql-typeorm-sql  → postgres, database "typeix", postgres/admin
 #   api-typeorm-mongo    → mongo,    database "typeix", no auth
+#   chat-system          → postgres, database "typeix", postgres/admin
+#                          plus activemq on 61613 for the STOMP relay
 #
 # The other four starters (ts-graphql, web-app-file-upload, websockets,
 # webapp-socket-io) need no infrastructure and are not covered here.
+#
+# The three postgres starters share one instance but not one database schema:
+# chat-system creates its own tables (users, channels, threads, messages) in
+# the same `typeix` database, which is safe because every table is namespaced
+# by its own migration and nothing else declares those names.
 #
 # Both postgres starters ship the same migration (1621192879101-User), so they
 # intentionally share one database: the migration is recorded once in the
@@ -75,6 +82,35 @@ services:
       start_period: 10s
     restart: unless-stopped
 
+  activemq:
+    # ActiveMQ Artemis, not Classic: Artemis ships a STOMP acceptor on 61613 by
+    # default, while Classic needs the `stomp` transport added to activemq.xml.
+    # `@typeix/resty-stomp` documents Artemis as a first-class relay target.
+    image: apache/activemq-artemis:2.44.0
+    container_name: resty-activemq
+    environment:
+      ARTEMIS_USER: artemis
+      ARTEMIS_PASSWORD: artemis
+      # the relay authenticates with the credentials above, so anonymous
+      # sessions are rejected on purpose
+      ANONYMOUS_LOGIN: "false"
+    ports:
+      - "${ACTIVEMQ_STOMP_PORT:-61613}:61613"     # STOMP, used by chat-system
+      - "${ACTIVEMQ_CORE_PORT:-61616}:61616"      # core/AMQP, useful for debugging
+      - "${ACTIVEMQ_CONSOLE_PORT:-8161}:8161"     # web console, artemis/artemis
+    volumes:
+      - activemq-data:/var/lib/artemis-instance
+    healthcheck:
+      # the image is debian based and has bash, so a TCP probe works without
+      # adding a STOMP client to the image just for the healthcheck
+      test: ["CMD-SHELL", "timeout 2 bash -c '</dev/tcp/127.0.0.1/61613'"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 20s
+    restart: unless-stopped
+
 volumes:
   postgres-data:
   mongo-data:
+  activemq-data:

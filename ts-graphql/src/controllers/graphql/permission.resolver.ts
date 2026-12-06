@@ -1,3 +1,12 @@
+/**
+ * GraphQL query root for permissions.
+ *
+ * `@Resolver()` carries no parent type, so the class contributes root fields
+ * only. The thunk in `@Query(() => [Permission])` is mandatory: TypeScript
+ * reflects `Array<Permission>` as `Array`, and the schema builder rejects a bare
+ * `Array` because the element type is erased at runtime.
+ */
+
 import {Inject, Injectable} from "@typeix/resty";
 import {Query, Resolver} from "@typeix/resty-graphql";
 import {PermissionService} from "~/services/permission.service";

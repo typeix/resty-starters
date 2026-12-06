@@ -1,3 +1,14 @@
+/**
+ * Process entry point.
+ *
+ * Kept out of `Application` so tests can build the app over `fakeHttp` instead of
+ * binding a port: `pipeServer` returns the injector without listening, and only this
+ * module decides to `listen(8080)`.
+ *
+ * Swagger is piped after the server so the document is generated from the routes the
+ * router already registered, including everything the imported modules prefixed.
+ */
+
 import {Application} from "./application";
 import {pipeServer} from "@typeix/resty";
 import {pipeSwagger} from "@typeix/resty-swagger";

@@ -1,3 +1,11 @@
+/**
+ * Repository access for users.
+ *
+ * `getRepository()` is `protected` and exists once, so a future change — a default
+ * filter, a soft delete, a different connection — touches one method instead of
+ * every call site.
+ */
+
 import {Inject, Injectable} from "@typeix/resty";
 import {User} from "~/modules/data-store/entity/user.entity";
 import {PgDataSource} from "~/modules/data-store/configs/pgdatasource.config";

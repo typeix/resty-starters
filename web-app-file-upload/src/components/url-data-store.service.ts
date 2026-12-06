@@ -1,3 +1,12 @@
+/**
+ * Stand-in for the persistence layer behind `DynamicRouteRule`.
+ *
+ * A real implementation would look the path up in a table of slug and handler rows;
+ * the fixed array keeps the routing example self contained and runnable. `isValid` is
+ * the only question the rule ever asks, so replacing this with a repository means
+ * keeping a single method signature.
+ */
+
 import {Injectable, inArray} from "@typeix/resty";
 
 /**
@@ -13,6 +22,11 @@ import {Injectable, inArray} from "@typeix/resty";
 export class UrlDataStoreService {
 
   data: Array<string> = ["/dynamic", "/dynamic-simulation", "/dynamic-db-simulation"];
+  /**
+   * Check whether a path is stored
+   * @param url
+   * @returns {Promise<boolean>}
+   */
   async isValid(url: string): Promise<boolean> {
     return inArray(this.data, url);
   }

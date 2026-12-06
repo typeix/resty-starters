@@ -1,3 +1,15 @@
+/**
+ * Process entrypoint of the starter.
+ *
+ * The default export already invokes `bootstrap()`, so importing this module
+ * starts the server as a side effect instead of exposing a reusable factory.
+ * `pipeGraphQL` and `pipeSwagger` run after `pipeServer` because both read the
+ * module injector it attaches to `AppModule` and throw when it is absent.
+ *
+ * The listen port is fixed at 8080 to keep the starter single-command; a real
+ * deployment would read it from the environment.
+ */
+
 import {pipeServer} from "@typeix/resty";
 import {pipeGraphQL} from "@typeix/resty-graphql";
 import {pipeSwagger} from "@typeix/resty-swagger";

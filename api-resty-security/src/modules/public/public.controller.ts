@@ -1,3 +1,11 @@
+/**
+ * Anonymous access that still reads request information.
+ *
+ * The rule is `guest() and identity.tenant == 'public'`: `guestFactory` attaches a
+ * `tenant` attribute to the guest identity, so even an open route can match on an
+ * attribute. Echoing the caller back makes that visible from the outside.
+ */
+
 import {Controller, GET} from "@typeix/resty";
 import {CurrentIdentity, Identity} from "@typeix/resty-security";
 import {ApiOperation, ApiResponse, ApiTags} from "@typeix/resty-swagger";

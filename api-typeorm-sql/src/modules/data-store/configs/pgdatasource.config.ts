@@ -1,3 +1,16 @@
+/**
+ * The Postgres connection, exposed as a provider.
+ *
+ * `useFactory` is async, so the injector awaits `initialize()` while resolving the
+ * module and no consumer can receive a connection that is still opening. The
+ * `DataSource` is created once and shared by everything in `PgModule`.
+ *
+ * `logging` is decided here, not in `ormconfig.json`, to keep production quiet. The
+ * rest of the options are spread unchanged: they point at compiled `dist/` globs,
+ * so the application needs a build, and `migrationsRun` makes startup apply any
+ * pending migration.
+ */
+
 import {CreateProvider, Injectable, Injector} from "@typeix/resty";
 import {
   DataSource,

@@ -1,3 +1,16 @@
+/**
+ * GraphQL query and field resolvers for `User`.
+ *
+ * `@Resolver(() => User)` names the parent object type; `@ResolveField` methods
+ * are attached to it, and schema building fails when the thunk is missing.
+ * `nullable: true` on `@Args` keeps the filter optional: otherwise the registry
+ * wraps `String` in `GraphQLNonNull` and every query must pass `firstName`.
+ * `@Parent()` receives the `User` already produced by `users()`, so permissions
+ * are resolved per parent rather than eagerly for the whole list.
+ *
+ * Both methods are wrapped by `LogOutput`, which logs outside the resolver body.
+ */
+
 import {Inject, Injectable, Logger} from "@typeix/resty";
 import {Args, Parent, Query, ResolveField, Resolver} from "@typeix/resty-graphql";
 import {UserService} from "~/services/user.service";

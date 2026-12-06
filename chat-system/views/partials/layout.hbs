@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F6F7F9">
+  <title>{{title}} · typeix chat</title>
+  {{!-- `?v=` is the stylesheet's mtime, so an edit busts the browser cache by itself --}}
+  <link rel="stylesheet" href="/assets/chat.css?v={{assetVersion}}">
+  {{!--
+    Critical affordances, inlined.
+
+    These are the rules that tell a visitor "this is a control": a hand over
+    buttons and links, an I-beam over a text field, a barred cursor over a disabled
+    one. They are duplicated from `chat.css` on purpose, because a page whose
+    stylesheet failed to load — wrong base path, a 404, a stale cache, an
+    extension blocking it — otherwise falls back to the browser default, where a
+    `<button>` shows `cursor: default` and does not look clickable.
+
+    Six declarations, no layout, nothing that can shift: the external stylesheet
+    still owns everything visual.
+  --}}
+  <style>
+    .auth-card button, .app button { cursor: pointer; pointer-events: auto; }
+    .auth-card a, .app a { cursor: pointer; pointer-events: auto; }
+    .auth-card a { text-decoration: underline; }
+    .auth-card input:not([type="checkbox"]):not([type="radio"]),
+    .auth-card textarea { cursor: text; pointer-events: auto; }
+    .auth-card button:disabled, .app button:disabled,
+    .auth-card [aria-disabled="true"] { cursor: not-allowed; }
+  </style>
+</head>
+<body class="{{bodyClass}}">
+{{> @partial-block}}
+</body>
+</html>

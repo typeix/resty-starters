@@ -1,3 +1,16 @@
+/**
+ * REST surface for users.
+ *
+ * Two write routes with the same shape but different transaction handling:
+ * `POST /users` runs inside `@Transactional(User)`, `POST /users-default-transaction`
+ * goes through the service with no explicit transaction. Comparing them is the
+ * point — the interceptor is application code, not framework magic.
+ *
+ * `@Inject() repository: Repository<User>` resolves to the repository bound to the
+ * request's query runner, because `TransactionalInterceptor` overrides that token
+ * in the request scope.
+ */
+
 import {Controller, GET, Inject, POST} from "@typeix/resty";
 import {ApiOperation, ApiResponse, ApiTags} from "@typeix/resty-swagger";
 import {Transactional} from "~/modules/data-store/transactional.interceptor";

@@ -1,3 +1,16 @@
+/**
+ * Composition root of the starter.
+ *
+ * Declares the two root controllers (assets and pages) and the services they share:
+ * the cache, the url store behind the dynamic rule, the template engine and one
+ * logger instance. Sharing them here, instead of per module, is what lets a request
+ * scoped controller see the same cache the interceptor wrote to.
+ *
+ * `afterConstruct` is where the dynamic rule is added, because a rule needs the
+ * injector and a prebuilt handler — neither exists yet while the decorator is being
+ * evaluated, only after the injector has constructed this class.
+ */
+
 import {
   IAfterConstruct,
   Inject,

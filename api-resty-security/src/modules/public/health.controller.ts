@@ -1,3 +1,10 @@
+/**
+ * Liveness probe.
+ *
+ * Deliberately open: a probe that needs a token cannot tell a healthy service from
+ * a broken auth chain.
+ */
+
 import {Controller, GET} from "@typeix/resty";
 import {ApiOperation, ApiResponse, ApiTags} from "@typeix/resty-swagger";
 
