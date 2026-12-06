@@ -10,8 +10,7 @@ tools for building efficient and scalable applications.
 
 # @typeix/starter
 
-[![Build Status][travis-img]][travis-url]
-[![Coverage Status][coverage-img]][coverage-url]
+[![Build Status][actions-url]][actions-img]
 ![npm][npm-version-img]
 
 ## Description
@@ -79,9 +78,7 @@ Typeix is an MIT-licensed open source project. It can grow thanks to the sponsor
 
 Typeix is [MIT licensed](LICENSE).
 
-[travis-url]: https://travis-ci.com/typeix/typeix
-[travis-img]: https://travis-ci.com/typeix/typeix.svg?branch=main
+[actions-url]: https://github.com/typeix/resty-starters/actions/workflows/ci.yml/badge.svg
+[actions-img]: https://github.com/typeix/resty-starters/actions/workflows/ci.yml
 [npm-version-img]: https://img.shields.io/npm/v/@typeix/resty
-[coverage-img]: https://coveralls.io/repos/github/typeix/typeix/badge.svg?branch=main
-[coverage-url]: https://coveralls.io/github/typeix/typeix?branch=mainaster
 
