@@ -6,17 +6,16 @@
  * thread first asserts read access to the parent channel.
  */
 
-import {Controller, GET, Inject, POST, PathParam, ResolvedRoute, IResolvedRoute} from "@typeix/resty";
+import {Body, Controller, GET, Inject, POST, PathParam, ResolvedRoute, IResolvedRoute} from "@typeix/resty";
 import {RouterError} from "@typeix/resty";
 import {CurrentIdentity, Identity} from "@typeix/resty-security";
 import {ApiBearerAuth, ApiOperation, ApiParam, ApiResponse, ApiTags} from "@typeix/resty-swagger";
-import {IncomingMessage} from "http";
 import {ThreadsService} from "~/services/threads.service";
 import {MessagesService} from "~/services/messages.service";
 import {ChatPolicy} from "~/services/chat-policy.service";
 import {UsersService} from "~/services/users.service";
 import {TokensService} from "~/services/tokens.service";
-import {readJsonBody} from "~/controllers/json-body";
+import {AddMemberBody, CreateThreadBody} from "~/controllers/body.types";
 
 @ApiTags("threads")
 @Controller({path: "/threads"})
@@ -78,15 +77,9 @@ export class ThreadsController {
   @ApiResponse({status: 403, description: "no access to the channel"})
   async create(
     @CurrentIdentity() identity: Identity,
-    @Inject() request: IncomingMessage
+    @Body({type: CreateThreadBody, required: true}) input: CreateThreadBody
   ): Promise<Record<string, any>> {
     const userId = TokensService.userIdOf(identity);
-    const input = await readJsonBody<{
-      channelId?: number;
-      title?: string;
-      visibility?: "public" | "private";
-      members?: Array<string>;
-    }>(request);
     const channel = await this.policy.assertReadChannel(Number(input.channelId), userId);
     const memberIds: Array<number> = [];
     for (const username of input.members ?? []) {
@@ -129,10 +122,9 @@ export class ThreadsController {
   async addMember(
     @PathParam("id") id: number,
     @CurrentIdentity() identity: Identity,
-    @Inject() request: IncomingMessage
+    @Body({type: AddMemberBody, required: true}) body: AddMemberBody
   ): Promise<Record<string, any>> {
     const userId = TokensService.userIdOf(identity);
-    const body = await readJsonBody<{username?: string}>(request);
     await this.policy.assertReadThread(Number(id), userId);
     const user = await this.usersService.findByUsername((body.username ?? "").trim());
     if (!user) {

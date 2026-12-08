@@ -6,26 +6,21 @@
  *
  * There is no `LoginChecker` in the security configuration because credentials
  * arrive as a JSON body rather than an `Authorization: Basic` header: the
- * controller verifies the password itself and hands back a token. Reading that
- * body is `json-body.ts`, since resty deliberately does not parse request
- * bodies.
+ * controller verifies the password itself and hands back a token. The body is
+ * bound with `@Body()`, which resty added in 9.5.0-rc.4, replacing the hand-rolled
+ * reader this file used before — a malformed payload now answers 400 instead of
+ * escaping as a `SyntaxError`, and the payload is read after the security
+ * interceptor, so a rejected request is never buffered.
  */
 
-import {Controller, GET, Inject, POST} from "@typeix/resty";
+import {Body, Controller, GET, Inject, POST} from "@typeix/resty";
 import {RouterError} from "@typeix/resty";
 import {CurrentIdentity, Identity} from "@typeix/resty-security";
 import {ApiBearerAuth, ApiOperation, ApiResponse, ApiTags} from "@typeix/resty-swagger";
-import {IncomingMessage} from "http";
 import {UsersService} from "~/services/users.service";
 import {TokensService} from "~/services/tokens.service";
 import {ChannelsService} from "~/services/channels.service";
-import {readJsonBody} from "~/controllers/json-body";
-
-interface Credentials {
-  username?: string;
-  password?: string;
-  displayName?: string;
-}
+import {CredentialsBody} from "~/controllers/body.types";
 
 @ApiTags("auth")
 @Controller({path: "/auth"})
@@ -55,8 +50,7 @@ export class AuthController {
   @ApiResponse({status: 201, description: "account created"})
   @ApiResponse({status: 400, description: "invalid username or password"})
   @ApiResponse({status: 409, description: "username taken"})
-  async register(@Inject() request: IncomingMessage): Promise<Record<string, any>> {
-    const credentials = await readJsonBody<Credentials>(request);
+  async register(@Body({type: CredentialsBody, required: true}) credentials: CredentialsBody): Promise<Record<string, any>> {
     const user = await this.usersService.register({
       username: credentials.username,
       password: credentials.password,
@@ -81,8 +75,7 @@ export class AuthController {
   @ApiOperation({summary: "Exchange credentials for a JWT"})
   @ApiResponse({status: 200, description: "token"})
   @ApiResponse({status: 401, description: "wrong username or password"})
-  async login(@Inject() request: IncomingMessage): Promise<Record<string, any>> {
-    const credentials = await readJsonBody<Credentials>(request);
+  async login(@Body({type: CredentialsBody, required: true}) credentials: CredentialsBody): Promise<Record<string, any>> {
     const user = await this.usersService.authenticate(credentials.username, credentials.password);
     if (!user) {
       throw new RouterError("invalid username or password", 401);

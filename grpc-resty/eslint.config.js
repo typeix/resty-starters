@@ -7,14 +7,14 @@ module.exports = [
     languageOptions: {
       parser: tsParser,
       parserOptions: {
-        sourceType: "module"
-      }
+        sourceType: "module",
+      },
     },
     plugins: {
-      "@typescript-eslint": tsPlugin
+      "@typescript-eslint": tsPlugin,
     },
     rules: {
-      "@typescript-eslint/explicit-member-accessibility": ["off", {accessibility: "explicit"}],
+      "@typescript-eslint/explicit-member-accessibility": ["off", { accessibility: "explicit" }],
       "@typescript-eslint/member-ordering": "error",
       "@typescript-eslint/naming-convention": [
         "error",
@@ -22,39 +22,55 @@ module.exports = [
           selector: ["function", "parameter"],
           format: ["camelCase", "PascalCase"],
           leadingUnderscore: "allow",
-          trailingUnderscore: "allow"
+          trailingUnderscore: "allow",
         },
         {
           selector: ["class", "interface", "enum", "typeAlias", "typeParameter"],
           format: ["PascalCase"],
           leadingUnderscore: "forbid",
-          trailingUnderscore: "forbid"
-        }
+          trailingUnderscore: "forbid",
+        },
       ],
       "@typescript-eslint/no-empty-function": "error",
       "@typescript-eslint/no-inferrable-types": "error",
       "@typescript-eslint/no-unused-expressions": "error",
-      "@typescript-eslint/no-unused-vars": ["error", {argsIgnorePattern: "^_"}],
+      "@typescript-eslint/no-unused-vars": ["error", { argsIgnorePattern: "^_" }],
       "@typescript-eslint/no-use-before-define": "warn",
       "array-bracket-spacing": "off",
       "brace-style": ["error", "1tbs"],
       "comma-dangle": "error",
-      "curly": "error",
+      curly: "error",
       "eol-last": "error",
-      "eqeqeq": ["off", "smart"],
+      eqeqeq: ["off", "smart"],
       "guard-for-in": "error",
-      "max-len": ["error", {code: 140}],
+      "max-len": ["error", { code: 140 }],
       "no-bitwise": "off",
       "no-caller": "error",
       "no-console": [
         "error",
         {
           allow: [
-            "log", "warn", "dir", "timeLog", "assert", "clear", "count", "countReset",
-            "group", "groupEnd", "table", "dirxml", "error", "groupCollapsed", "Console",
-            "profile", "profileEnd", "timeStamp", "context"
-          ]
-        }
+            "log",
+            "warn",
+            "dir",
+            "timeLog",
+            "assert",
+            "clear",
+            "count",
+            "countReset",
+            "group",
+            "groupEnd",
+            "table",
+            "dirxml",
+            "error",
+            "groupCollapsed",
+            "Console",
+            "profile",
+            "profileEnd",
+            "timeStamp",
+            "context",
+          ],
+        },
       ],
       "no-debugger": "error",
       "no-empty": "error",
@@ -62,13 +78,14 @@ module.exports = [
       "no-fallthrough": "error",
       "no-new-wrappers": "error",
       "no-redeclare": "off",
-      "no-shadow": ["error", {hoist: "all"}],
+      "no-shadow": ["error", { hoist: "all" }],
       "no-trailing-spaces": "off",
       "no-underscore-dangle": "off",
       "no-unused-labels": "error",
       "no-var": "error",
-      "radix": "error",
-      "spaced-comment": ["error", "always", {markers: ["/"]}]
-    }
-  }
+      quotes: ["error", "double", { allowTemplateLiterals: true }],
+      radix: "error",
+      "spaced-comment": ["error", "always", { markers: ["/"] }],
+    },
+  },
 ];

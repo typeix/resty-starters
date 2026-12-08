@@ -27,15 +27,16 @@ framework for building scalable applications.
 * [Security starter](api-resty-security) -> identity and access control via `@typeix/resty-security`: JWT, Basic login, API keys, roles, permissions, tenant rules, method guards, protected docs
 * [Chat system starter](chat-system) -> registration and login, public/private channels, private threads, STOMP over WebSockets via `@typeix/resty-stomp` with an ActiveMQ Artemis relay
 * [gRPC starter](grpc-resty) -> rest and gRPC in one process via `@typeix/resty-grpc`, one shared module graph, health probe and reflection
+* [Kafka starter](kafka-resty) -> a rest endpoint publishing to Kafka and a Kafka listener consuming it via `@typeix/resty-kafka`, one shared module graph
 
 # Infrastructure
 
-Four starters need a database. `docker-compose.yml` starts every service they need with the
+Four starters need a database or a broker. `docker-compose.yml` starts every service they need with the
 credentials already committed in each `src/ormconfig.json`, so no configuration is required:
 
 ```shell
-docker compose up -d --wait     # postgres on 5432, mongo on 27017, wait until healthy
-docker compose ps               # both should report (healthy)
+docker compose up -d --wait     # starts every service, waits until healthy
+docker compose ps               # all should report (healthy)
 docker compose down             # stop, keep the data volumes
 docker compose down -v          # stop and delete the data
 ```
@@ -45,6 +46,11 @@ docker compose down -v          # stop and delete the data
 | `postgres` | `postgres:16-alpine` | `postgres` / `admin`, database `typeix` | `api-typeorm-sql`, `graphql-typeorm-sql`, `chat-system` |
 | `mongo` | `mongo:7` | no auth, database `typeix` | `api-typeorm-mongo` |
 | `activemq` | `apache/activemq-artemis:2.44.0` | `artemis` / `artemis`, console on 8161 | `chat-system` (STOMP relay on 61613) |
+| `kafka` | `apache/kafka:4.1.0` | none, plain text on 9092 | nothing yet — see the note below |
+
+`kafka` runs in KRaft mode, so there is no Zookeeper service to start. **No starter uses it yet**:
+`@typeix/resty-kafka` shipped in `@typeix` 9.5.0-rc.4 and nothing here depends on it, so it is here
+ahead of a kafka starter rather than for a running one.
 
 `ts-graphql`, `web-app-file-upload`, `websockets`, `webapp-socket-io`, `api-resty-security` and
 `grpc-resty` need no infrastructure.

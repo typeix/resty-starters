@@ -7,17 +7,16 @@
  * belongs to, which is why it needs the user id rather than a filter parameter.
  */
 
-import {Controller, GET, Inject, POST, PathParam, ResolvedRoute, IResolvedRoute} from "@typeix/resty";
+import {Body, Controller, GET, Inject, POST, PathParam, ResolvedRoute, IResolvedRoute} from "@typeix/resty";
 import {RouterError} from "@typeix/resty";
 import {CurrentIdentity, Identity} from "@typeix/resty-security";
 import {ApiBearerAuth, ApiOperation, ApiParam, ApiResponse, ApiTags} from "@typeix/resty-swagger";
-import {IncomingMessage} from "http";
 import {ChannelsService} from "~/services/channels.service";
 import {MessagesService} from "~/services/messages.service";
 import {ChatPolicy} from "~/services/chat-policy.service";
 import {UsersService} from "~/services/users.service";
 import {TokensService} from "~/services/tokens.service";
-import {readJsonBody} from "~/controllers/json-body";
+import {AddMemberBody, CreateChannelBody} from "~/controllers/body.types";
 
 @ApiTags("channels")
 @Controller({path: "/channels"})
@@ -69,9 +68,8 @@ export class ChannelsController {
   @ApiResponse({status: 409, description: "slug taken"})
   async create(
     @CurrentIdentity() identity: Identity,
-    @Inject() request: IncomingMessage
+    @Body({type: CreateChannelBody, required: true}) body: CreateChannelBody
   ): Promise<Record<string, any>> {
-    const body = await readJsonBody<{slug?: string; name?: string; visibility?: "public" | "private"}>(request);
     const channel = await this.channelsService.create(body, TokensService.userIdOf(identity));
     return {channel: {id: channel.id, slug: channel.slug, visibility: channel.visibility}};
   }
@@ -94,10 +92,9 @@ export class ChannelsController {
   async addMember(
     @PathParam("id") id: number,
     @CurrentIdentity() identity: Identity,
-    @Inject() request: IncomingMessage
+    @Body({type: AddMemberBody, required: true}) body: AddMemberBody
   ): Promise<Record<string, any>> {
     const userId = TokensService.userIdOf(identity);
-    const body = await readJsonBody<{username?: string}>(request);
     if (!await this.channelsService.isOwner(Number(id), userId)) {
       throw new RouterError("forbidden: only the channel owner may add members", 403);
     }

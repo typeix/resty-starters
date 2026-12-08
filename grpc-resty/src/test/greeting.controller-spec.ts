@@ -129,12 +129,16 @@ describe("GreetingController (grpc)", () => {
     });
 
     it("should reject a body that is not json", async () => {
+      /**
+       * `@Body()` answers 400 with a message of its own for a malformed payload, rather than letting
+       * the parser's `SyntaxError` escape as an unhandled throw.
+       */
       const body = await fetch(`${server.httpUrl}/greetings`, {
         method: "POST",
         headers: {"content-type": "application/json"},
         body: "not json"
       }).then(response => response.json());
-      expect(body.message).toBe("body must be valid json");
+      expect(body.message).toContain("not valid JSON");
     });
 
     it("should count over http", async () => {

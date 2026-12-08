@@ -33,15 +33,15 @@ REST listens on `8080` (`PORT` overrides) and gRPC on `50051` (`GRPC_PORT` overr
 
 ```bash
 # REST
-curl -s -X POST localhost:8080/greetings -H 'content-type: application/json' -d '{"name":"ada"}'
+curl -s -X POST localhost:8080/greetings -H "content-type: application/json" -d "{"name":"ada"}"
 # {"message":"Hello, ada — this is greeting number 1","greeted_at":"1796748663916"}
 
-curl -s 'localhost:8080/greetings/count?name=ada'
+curl -s "localhost:8080/greetings/count?name=ada"
 # {"count":1}
 
 # gRPC — `reflection: true` is why grpcurl needs no stubs
-grpcurl -plaintext -d '{"name":"ada"}' localhost:50051 greeting.GreetingService/Greet
-grpcurl -plaintext -d '{"service":""}' localhost:50051 grpc.health.v1.Health/Check
+grpcurl -plaintext -d "{"name":"ada"}" localhost:50051 greeting.GreetingService/Greet
+grpcurl -plaintext -d "{"service":""}" localhost:50051 grpc.health.v1.Health/Check
 # {"status":"SERVING"}
 grpcurl -plaintext localhost:50051 list
 ```
@@ -49,8 +49,8 @@ grpcurl -plaintext localhost:50051 list
 The same counter, from either side:
 
 ```bash
-curl -s -X POST localhost:8080/greetings -H 'content-type: application/json' -d '{"name":"ada"}' > /dev/null
-grpcurl -plaintext -d '{"name":"ada"}' localhost:50051 greeting.GreetingService/Count
+curl -s -X POST localhost:8080/greetings -H "content-type: application/json" -d "{"name":"ada"}" > /dev/null
+grpcurl -plaintext -d "{"name":"ada"}" localhost:50051 greeting.GreetingService/Count
 # {"count":"1"}
 ```
 
@@ -91,7 +91,7 @@ process fails to boot — a startup error naming the rpc, not a runtime `UNIMPLE
 it is a devDependency here. Asking for reflection without the package is a boot error naming the
 package rather than a module-not-found stack.
 
-**Health is not listed by reflection.** `ReflectionService` indexes the application's package
+**Health is not listed by reflection.** `ReflectionService` indexes the application"s package
 definition, while health is registered from its own proto, so `grpcurl list` shows your services but
 not `grpc.health.v1.Health`. A probe calls it by name, which needs no discovery.
 

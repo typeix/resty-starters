@@ -1,12 +1,12 @@
-import { Injector } from '@typeix/resty';
-import { AppController } from './app.controller';
-import { AppService } from './app.service';
-import { UserService } from '~/modules/data-store/services/user.service';
-import { User } from '~/modules/data-store/entity/user.entity';
+import { Injector } from "@typeix/resty";
+import { AppController } from "./app.controller";
+import { AppService } from "./app.service";
+import { UserService } from "~/modules/data-store/services/user.service";
+import { User } from "~/modules/data-store/entity/user.entity";
 
-describe('AppController', () => {
+describe("AppController", () => {
 
-  it('should return Hello World!', async () => {
+  it("should return Hello World!", async () => {
     const userServiceMock = {
       find: () => undefined
     };
@@ -18,7 +18,7 @@ describe('AppController', () => {
       }
     ]);
     const controller = injector.get(AppController);
-    expect(controller.getHello()).toBe('Hello World!');
+    expect(controller.getHello()).toBe("Hello World!");
   });
 
   /**
@@ -27,25 +27,25 @@ describe('AppController', () => {
    * bound to the request transaction, `createUserWithDefaultTransactionLevel`
    * goes through the service and therefore commits on its own.
    */
-  describe('users', () => {
-    it('getUsers() hands the service promise back to resty', async () => {
+  describe("users", () => {
+    it("getUsers() hands the service promise back to resty", async () => {
       const users = [Object.assign(new User(), {id: 1})];
       const find = jest.fn(async () => users);
       const controller = await controllerWith({find});
       await expect(controller.getUsers()).resolves.toEqual(users);
     });
 
-    it('createUser() saves through the repository it was given', async () => {
+    it("createUser() saves through the repository it was given", async () => {
       const save = jest.fn(async (user: User) => user);
       const controller = await controllerWith({});
       const user = await controller.createUser({save} as any);
       expect(save).toHaveBeenCalledTimes(1);
-      expect(user.firstName).toEqual('Igor');
-      expect(user.lastName).toEqual('Surname');
+      expect(user.firstName).toEqual("Igor");
+      expect(user.lastName).toEqual("Surname");
       expect(user.age).toEqual(100);
     });
 
-    it('createUser() does not touch the UserService, so the write stays in the transaction', async () => {
+    it("createUser() does not touch the UserService, so the write stays in the transaction", async () => {
       const save = jest.fn(async (user: User) => user);
       const serviceSave = jest.fn();
       const controller = await controllerWith({save: serviceSave});
@@ -53,7 +53,7 @@ describe('AppController', () => {
       expect(serviceSave).not.toHaveBeenCalled();
     });
 
-    it('createUserWithDefaultTransactionLevel() saves through the UserService instead', async () => {
+    it("createUserWithDefaultTransactionLevel() saves through the UserService instead", async () => {
       const serviceSave = jest.fn(async (user: User) => user);
       const controller = await controllerWith({save: serviceSave});
       const user = await controller.createUserWithDefaultTransactionLevel();
@@ -61,7 +61,7 @@ describe('AppController', () => {
       expect(user.age).toEqual(100);
     });
 
-    it('both POST routes build the same entity shape', async () => {
+    it("both POST routes build the same entity shape", async () => {
       const seen: Array<User> = [];
       const capture = async (user: User) => {
         seen.push(user);

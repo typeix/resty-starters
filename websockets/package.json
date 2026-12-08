@@ -1,6 +1,6 @@
 {
   "name": "@resty-starter/websockets",
-  "version": "9.5.0-rc.3",
+  "version": "9.5.1",
   "description": "",
   "author": "",
   "private": true,
@@ -21,13 +21,13 @@
     "test:e2e": "jest --config ./test/jest-e2e.json"
   },
   "dependencies": {
-    "@typeix/resty": "9.5.0-rc.3",
-    "@typeix/resty-swagger": "9.5.0-rc.3",
-    "@typeix/resty-ws": "9.5.0-rc.3"
+    "@typeix/resty": "9.5.1",
+    "@typeix/resty-swagger": "9.5.1",
+    "@typeix/resty-ws": "9.5.1"
   },
   "devDependencies": {
-    "@typeix/cli": "9.5.0-rc.3",
-    "@typeix/schematics": "9.5.0-rc.3",
+    "@typeix/cli": "9.5.1",
+    "@typeix/schematics": "9.5.1",
     "@types/jest": "^30.0.0",
     "@types/node": "^26.6.11",
     "@types/ws": "^8.18.2",

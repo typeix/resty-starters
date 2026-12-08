@@ -67,6 +67,7 @@ module.exports = [
       "no-underscore-dangle": "off",
       "no-unused-labels": "error",
       "no-var": "error",
+      "quotes": ["error", "double", {allowTemplateLiterals: true}],
       "radix": "error",
       "spaced-comment": ["error", "always", {markers: ["/"]}]
     }

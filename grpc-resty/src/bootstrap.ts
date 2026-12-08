@@ -1,8 +1,8 @@
-import { Logger, pipeServer } from '@typeix/resty';
-import {pipeSwagger} from "@typeix/resty-swagger";
-import {grpcServer, pipeGrpc, shutdownGrpc} from "@typeix/resty-grpc";
-import {createServer} from "http";
-import {AppModule} from "./app.module";
+import { Logger, pipeServer } from "@typeix/resty";
+import { pipeSwagger } from "@typeix/resty-swagger";
+import { grpcServer, pipeGrpc, shutdownGrpc } from "@typeix/resty-grpc";
+import { createServer } from "http";
+import { AppModule } from "./app.module";
 
 /**
  * Bootstraps server
@@ -35,7 +35,7 @@ async function bootstrap() {
    * server instead of silently dropping a limit the service believes it has.
    */
   const grpc = grpcServer();
-  const {port} = await pipeGrpc(grpc, AppModule, {port: Number(process.env.GRPC_PORT ?? 50051)});
+  const { port } = await pipeGrpc(grpc, AppModule, { port: Number(process.env.GRPC_PORT ?? 50051) });
 
   await pipeSwagger(http, AppModule, {
     path: "/docs",
@@ -58,7 +58,7 @@ async function bootstrap() {
    * so a rolling deploy stops sending traffic before the calls are drained.
    */
   process.on("SIGTERM", async () => {
-    await shutdownGrpc(grpc, {timeoutMs: 10_000});
+    await shutdownGrpc(grpc, { timeoutMs: 10_000 });
     http.close();
   });
 }

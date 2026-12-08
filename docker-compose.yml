@@ -9,6 +9,10 @@
 #   chat-system          → postgres, database "typeix", postgres/admin
 #                          plus activemq on 61613 for the STOMP relay
 #
+# kafka is up but no starter uses it yet. `@typeix/resty-kafka` shipped in
+# @typeix 9.5.0-rc.4 and nothing here depends on it; it is here so a kafka
+# starter can be added without a second round of infrastructure work.
+#
 # The other five starters (ts-graphql, web-app-file-upload, websockets,
 # webapp-socket-io, api-resty-security) need no infrastructure and are not
 # covered here.
@@ -35,6 +39,9 @@
 #
 # Host ports are overridable if something already listens on 5432/27017:
 #   POSTGRES_PORT=55432 MONGO_PORT=27018 docker compose up -d
+#
+# The kafka override is weaker: `KAFKA_PORT` moves the published port but the
+# broker still advertises 9092, so see the note on the kafka service.
 #
 # Node runs on the host, so the containers publish their ports rather than
 # joining a network the application would have to use.
@@ -113,7 +120,69 @@ services:
       start_period: 20s
     restart: unless-stopped
 
+  kafka:
+    # Apache Kafka in KRaft mode, so there is no Zookeeper service to run:
+    # `apache/kafka` is the official image and starts a single-node broker that
+    # is also its own controller. `apache/kafka:latest` is what the
+    # `@typeix/resty-kafka` README shows, but it is pinned here like every other
+    # service so a broker upgrade cannot silently change behaviour.
+    #
+    # Plain text, no SASL and no TLS: this is a local development broker and the
+    # starters have no credentials to commit. A production listener would set
+    # `KAFKA_SECURITY_PROTOCOL` and the SASL options the image documents.
+    image: apache/kafka:4.1.0
+    container_name: resty-kafka
+    ports:
+      # 9092 is the listener an application on the host connects to. The broker
+      # advertises `localhost:9092` back to the client, which is what makes a
+      # host-side kafkajs client work without a network alias.
+      #
+      # `KAFKA_PORT` remaps the *published* port only. Unlike postgres and mongo,
+      # a client pointed at the new port still fails, because the broker hands
+      # back `localhost:9092` from `KAFKA_ADVERTISED_LISTENERS` below — the
+      # bootstrap succeeds and the first metadata request then goes to the wrong
+      # address. To change it, edit that line too.
+      - "${KAFKA_PORT:-9092}:9092"
+    environment:
+      # KRaft single node: the node plays broker and controller, so no quorum
+      # file and no Zookeeper connection string are needed.
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@localhost:9093
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      # PLAINTEXT is what the host connects to; INTERNAL is for container traffic
+      # and CONTROLLER for the quorum. `advertised.listeners` is the address the
+      # broker hands back to clients, so it must be reachable from the host.
+      KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:9092,INTERNAL://0.0.0.0:29092,CONTROLLER://0.0.0.0:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9092,INTERNAL://kafka:29092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,INTERNAL:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: INTERNAL
+      # A development broker may create a topic on first produce. Off in
+      # production, where a typo in a topic name would otherwise mint a topic.
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      # one node means one replica and one in-sync replica, otherwise the broker
+      # refuses to create its internal topics
+      KAFKA_DEFAULT_REPLICATION_FACTOR: 1
+      KAFKA_MIN_INSYNC_REPLICAS: 1
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+    volumes:
+      - kafka-data:/var/lib/kafka/data
+    healthcheck:
+      # `--bootstrap-server` proves the broker answers metadata requests, which
+      # is the same condition a kafkajs producer needs. A bare TCP probe would
+      # pass while the broker was still forming its controller quorum.
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 >/dev/null 2>&1"]
+      interval: 10s
+      timeout: 10s
+      retries: 20
+      start_period: 30s
+    restart: unless-stopped
+
 volumes:
   postgres-data:
   mongo-data:
   activemq-data:
+  kafka-data:

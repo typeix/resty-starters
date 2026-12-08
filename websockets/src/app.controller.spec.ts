@@ -1,8 +1,8 @@
-import { Injector } from '@typeix/resty';
-import { AppController } from './app.controller';
-import { AppService } from './app.service';
+import { Injector } from "@typeix/resty";
+import { AppController } from "./app.controller";
+import { AppService } from "./app.service";
 
-describe('AppController', () => {
+describe("AppController", () => {
   let appController: AppController;
 
   beforeEach(async () => {
@@ -12,9 +12,9 @@ describe('AppController', () => {
     appController = injector.get(AppController);
   });
 
-  describe('root', () => {
-    it('should return Hello World!', () => {
-      expect(appController.getHello()).toBe('Hello World!');
+  describe("root", () => {
+    it("should return Hello World!", () => {
+      expect(appController.getHello()).toBe("Hello World!");
     });
   });
 });
