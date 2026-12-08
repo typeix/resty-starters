@@ -1,6 +1,6 @@
 {
   "name": "@resty-starter/chat-system",
-  "version": "9.4.0",
+  "version": "9.5.0-rc.3",
   "description": "Chat system with private threads, public/private channels and STOMP over WebSockets",
   "private": true,
   "license": "UNLICENSED",
@@ -21,18 +21,18 @@
   },
   "dependencies": {
     "@stomp/stompjs": "^7.0.0",
-    "@typeix/resty": "9.4.0",
-    "@typeix/resty-security": "9.4.0",
-    "@typeix/resty-stomp": "9.4.0",
-    "@typeix/resty-swagger": "9.4.0",
+    "@typeix/resty": "9.5.0-rc.3",
+    "@typeix/resty-security": "9.5.0-rc.3",
+    "@typeix/resty-stomp": "9.5.0-rc.3",
+    "@typeix/resty-swagger": "9.5.0-rc.3",
     "handlebars": "^4.7.10",
     "mime": "^3.0.0",
     "pg": "^8.23.1",
     "typeorm": "^1.1.4"
   },
   "devDependencies": {
-    "@typeix/cli": "9.4.0",
-    "@typeix/schematics": "9.4.0",
+    "@typeix/cli": "9.5.0-rc.3",
+    "@typeix/schematics": "9.5.0-rc.3",
     "@types/jest": "^30.0.0",
     "@types/mime": "^3.0.4",
     "@types/node": "^26.6.11",

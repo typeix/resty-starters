@@ -1,6 +1,6 @@
 {
   "name": "@resty-starter/api-typeorm-mongo",
-  "version": "9.4.0",
+  "version": "9.5.0-rc.3",
   "description": "",
   "author": "",
   "private": true,
@@ -10,8 +10,8 @@
     "build": "typeix build",
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
     "start": "typeix start",
-    "start:dev": "typeix start --watch",
-    "start:debug": "typeix start --debug --watch",
+    "start:dev": "typeix start --watch | npx pino-pretty",
+    "start:debug": "typeix start --debug --watch | npx pino-pretty",
     "start:prod": "node dist/bootstrap.js",
     "lint": "eslint \"{src,apps,libs,test}/**/*.ts\" --fix",
     "test": "jest --config ./jest-runner.json",
@@ -21,15 +21,15 @@
     "test:e2e": "jest --config ./test/jest-e2e.json"
   },
   "dependencies": {
-    "@typeix/resty": "9.4.0",
-    "@typeix/resty-swagger": "9.4.0",
+    "@typeix/resty": "9.5.0-rc.3",
+    "@typeix/resty-swagger": "9.5.0-rc.3",
     "cli-highlight": "^2.1.11",
     "mongodb": "^7.9.1",
     "typeorm": "^1.1.4"
   },
   "devDependencies": {
-    "@typeix/cli": "9.4.0",
-    "@typeix/schematics": "9.4.0",
+    "@typeix/cli": "9.5.0-rc.3",
+    "@typeix/schematics": "9.5.0-rc.3",
     "@types/jest": "^30.0.0",
     "@types/node": "^26.6.11",
     "@typescript-eslint/eslint-plugin": "^8.74.0",

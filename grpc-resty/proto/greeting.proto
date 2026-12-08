@@ -1,0 +1,38 @@
+syntax = "proto3";
+
+package greeting;
+
+// The greeting service, the source of truth for the rpcs below.
+//
+// The `.proto` file stays authoritative: `@typeix/resty-grpc` validates every controller method
+// against this descriptor **before the port opens**, so a renamed rpc or a handler in the wrong
+// streaming shape is a boot failure naming the rpc, not an `UNIMPLEMENTED` a client discovers later.
+service GreetingService {
+  // One request, one reply.
+  rpc Greet (GreetRequest) returns (GreetReply);
+
+  // A second rpc, so the not-found path has somewhere to live and the service is not a one-trick
+  // example. `partialServices` defaults to false, so every rpc declared here needs a handler.
+  rpc Count (CountRequest) returns (CountReply);
+}
+
+message GreetRequest {
+  string name = 1;
+  // Optional tenant, read through `@GrpcMetadataValue` in the controller.
+  optional string locale = 2;
+}
+
+message GreetReply {
+  string message = 1;
+  // `longs: String` is the loader default, so an int64 arrives as a string rather than a `Long`
+  // object that serializes to `{low, high, unsigned}` in JSON.
+  int64 greeted_at = 2;
+}
+
+message CountRequest {
+  string name = 1;
+}
+
+message CountReply {
+  int32 count = 1;
+}

@@ -26,6 +26,7 @@ framework for building scalable applications.
 * [File Upload starter](web-app-file-upload) -> file upload application with busboy and handlebars templating engine, documented with `@typeix/resty-swagger`
 * [Security starter](api-resty-security) -> identity and access control via `@typeix/resty-security`: JWT, Basic login, API keys, roles, permissions, tenant rules, method guards, protected docs
 * [Chat system starter](chat-system) -> registration and login, public/private channels, private threads, STOMP over WebSockets via `@typeix/resty-stomp` with an ActiveMQ Artemis relay
+* [gRPC starter](grpc-resty) -> rest and gRPC in one process via `@typeix/resty-grpc`, one shared module graph, health probe and reflection
 
 # Infrastructure
 
@@ -45,8 +46,8 @@ docker compose down -v          # stop and delete the data
 | `mongo` | `mongo:7` | no auth, database `typeix` | `api-typeorm-mongo` |
 | `activemq` | `apache/activemq-artemis:2.44.0` | `artemis` / `artemis`, console on 8161 | `chat-system` (STOMP relay on 61613) |
 
-`ts-graphql`, `web-app-file-upload`, `websockets`, `webapp-socket-io` and `api-resty-security` need no
-infrastructure.
+`ts-graphql`, `web-app-file-upload`, `websockets`, `webapp-socket-io`, `api-resty-security` and
+`grpc-resty` need no infrastructure.
 
 Only the services you need can be started individually:
 

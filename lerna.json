@@ -6,10 +6,11 @@
     "./api-typeorm-sql",
     "./chat-system",
     "./graphql-typeorm-sql",
+    "./grpc-resty",
     "./ts-graphql",
     "./web-app-file-upload",
     "./webapp-socket-io",
     "./websockets"
   ],
-  "version": "9.4.0"
+  "version": "9.5.0-rc.3"
 }
