@@ -1,6 +1,6 @@
 {
   "name": "@resty-starter/grpc-resty",
-  "version": "9.5.1",
+  "version": "9.6.1",
   "description": "REST and gRPC in one process, sharing a single typeix module graph",
   "author": "",
   "private": true,
@@ -21,13 +21,13 @@
     "test:e2e": "jest --config ./test/jest-e2e.json"
   },
   "dependencies": {
-    "@typeix/resty": "9.5.1",
-    "@typeix/resty-grpc": "9.5.1",
-    "@typeix/resty-swagger": "9.5.1"
+    "@typeix/resty": "9.6.1",
+    "@typeix/resty-grpc": "9.6.1",
+    "@typeix/resty-swagger": "9.6.1"
   },
   "devDependencies": {
-    "@typeix/cli": "9.5.1",
-    "@typeix/schematics": "9.5.1",
+    "@typeix/cli": "9.6.1",
+    "@typeix/schematics": "9.6.1",
     "@grpc/grpc-js": "^1.14.7",
     "@grpc/proto-loader": "^0.8.1",
     "@grpc/reflection": "^1.0.4",

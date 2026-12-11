@@ -8,10 +8,11 @@
     "./graphql-typeorm-sql",
     "./grpc-resty",
     "./kafka-resty",
+    "./resty-ai",
     "./ts-graphql",
     "./web-app-file-upload",
     "./webapp-socket-io",
     "./websockets"
   ],
-  "version": "9.5.1"
+  "version": "9.6.1"
 }

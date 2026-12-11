@@ -147,10 +147,11 @@ export class OrdersController {
    *
    * Declared **last**, because it is the catch-all of the three. Two things keep it honest:
    *
-   * - the placeholder is constrained, `<id:([\w-]+)>`, so it cannot match across a slash — a bare
-   *   `<id>` compiles to `([\w-]+)` too, but `RouteParser` anchors the whole pattern, and an
-   *   unconstrained `<>` becomes `([\s\S]+)` which would eat `/consumed`;
-   * - the routes above are declared first, and matching is in declaration order.
+   * - the placeholder is constrained, `<id:([\w-]+)>`, so the capture cannot cross a slash. An
+   *   unqualified `<id>` compiles to `([\s\S]+)` instead, which is greedy and would swallow
+   *   `/consumed` and `/stats` whole;
+   * - the routes above are declared first, and matching is in declaration order — the first rule that
+   *   matches wins, so a catch-all declared early would make everything after it unreachable.
    *
    * @param id the order id
    * @returns the published event

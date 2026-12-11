@@ -1,0 +1,12 @@
+{
+  "type": "mongodb",
+  "host": "localhost",
+  "port": 27017,
+  "username": null,
+  "password": null,
+  "database": "typeix",
+  "synchronize": false,
+  "entities": [
+    "dist/modules/data-store/entity/**/*.js"
+  ]
+}

@@ -28,6 +28,7 @@ framework for building scalable applications.
 * [Chat system starter](chat-system) -> registration and login, public/private channels, private threads, STOMP over WebSockets via `@typeix/resty-stomp` with an ActiveMQ Artemis relay
 * [gRPC starter](grpc-resty) -> rest and gRPC in one process via `@typeix/resty-grpc`, one shared module graph, health probe and reflection
 * [Kafka starter](kafka-resty) -> a rest endpoint publishing to Kafka and a Kafka listener consuming it via `@typeix/resty-kafka`, one shared module graph
+* [AI agent starter](resty-ai) -> a secured AI agent via `@typeix/resty-ai`: streaming and buffered model calls, tools with a zod schema, and authorization **inside** each tool, because a route rule cannot see which tool the model chose; plus `@typeix/resty-security` over every endpoint and a mongo ledger for usage and tool denials
 
 # Infrastructure
 
@@ -44,7 +45,7 @@ docker compose down -v          # stop and delete the data
 | Service | Image | Credentials | Used by |
 |---|---|---|---|
 | `postgres` | `postgres:16-alpine` | `postgres` / `admin`, database `typeix` | `api-typeorm-sql`, `graphql-typeorm-sql`, `chat-system` |
-| `mongo` | `mongo:7` | no auth, database `typeix` | `api-typeorm-mongo` |
+| `mongo` | `mongo:7` | no auth, database `typeix` | `api-typeorm-mongo`, `resty-ai` |
 | `activemq` | `apache/activemq-artemis:2.44.0` | `artemis` / `artemis`, console on 8161 | `chat-system` (STOMP relay on 61613) |
 | `kafka` | `apache/kafka:4.1.0` | none, plain text on 9092 | nothing yet — see the note below |
 
@@ -54,6 +55,11 @@ ahead of a kafka starter rather than for a running one.
 
 `ts-graphql`, `web-app-file-upload`, `websockets`, `webapp-socket-io`, `api-resty-security` and
 `grpc-resty` need no infrastructure.
+
+`resty-ai` connects to mongo **lazily and optionally**: with no database up it still boots and serves
+every endpoint, and the usage ledger and audit trail degrade to a warning. It also needs no API key — the
+specs and the dev server run against an in-memory model. Set `OPENAI_API_KEY` or `ANTHROPIC_API_KEY`, or
+point `LOCAL_AI_BASE_URL` at an Ollama-style endpoint, to talk to a real model.
 
 Only the services you need can be started individually:
 
