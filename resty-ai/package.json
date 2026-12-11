@@ -1,6 +1,6 @@
 {
   "name": "@resty-starter/resty-ai",
-  "version": "9.6.1",
+  "version": "9.6.3",
   "description": "A secured AI agent service: streaming chat, tools with authorization, usage ledger and structured output",
   "author": "",
   "private": true,
@@ -21,10 +21,10 @@
     "test:e2e": "jest --config ./test/jest-e2e.json"
   },
   "dependencies": {
-    "@typeix/resty": "9.6.1",
-    "@typeix/resty-ai": "9.6.1",
-    "@typeix/resty-security": "9.6.1",
-    "@typeix/resty-swagger": "9.6.1",
+    "@typeix/resty": "9.6.3",
+    "@typeix/resty-ai": "9.6.3",
+    "@typeix/resty-security": "9.6.3",
+    "@typeix/resty-swagger": "9.6.3",
     "ai": "^7.0.0",
     "mongodb": "^7.9.1",
     "typeorm": "^1.1.4",
@@ -36,8 +36,8 @@
     "@ai-sdk/openai-compatible": "^3.0.103",
     "@babel/core": "^7.28.0",
     "@babel/preset-env": "^7.28.0",
-    "@typeix/cli": "9.6.1",
-    "@typeix/schematics": "9.6.1",
+    "@typeix/cli": "9.6.3",
+    "@typeix/schematics": "9.6.3",
     "@types/jest": "^30.0.0",
     "@types/node": "^26.6.11",
     "@typescript-eslint/eslint-plugin": "^8.74.0",

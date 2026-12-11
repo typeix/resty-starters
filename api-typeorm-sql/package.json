@@ -1,6 +1,6 @@
 {
   "name": "@resty-starter/api-typeorm-sql",
-  "version": "9.6.1",
+  "version": "9.6.3",
   "description": "",
   "author": "",
   "private": true,
@@ -23,8 +23,8 @@
     "test:e2e": "jest --config ./test/jest-e2e.json"
   },
   "dependencies": {
-    "@typeix/resty": "9.6.1",
-    "@typeix/resty-swagger": "9.6.1",
+    "@typeix/resty": "9.6.3",
+    "@typeix/resty-swagger": "9.6.3",
     "chalk": "^4.1.2",
     "cli-highlight": "^2.1.11",
     "highlight": "^0.2.4",
@@ -32,8 +32,8 @@
     "typeorm": "^1.1.4"
   },
   "devDependencies": {
-    "@typeix/cli": "9.6.1",
-    "@typeix/schematics": "9.6.1",
+    "@typeix/cli": "9.6.3",
+    "@typeix/schematics": "9.6.3",
     "@types/jest": "^30.0.0",
     "@types/node": "^26.6.11",
     "@typescript-eslint/eslint-plugin": "^8.74.0",

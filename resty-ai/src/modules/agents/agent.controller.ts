@@ -32,6 +32,7 @@ import {
   Messages,
   Prompt
 } from "@typeix/resty-ai";
+import { ApiBody, ApiOperation, ApiResponse } from "@typeix/resty-swagger";
 import { Guard, Identity } from "@typeix/resty-security";
 import { z } from "zod";
 import { ToolContextService } from "~/modules/tools/tool-context.service";
@@ -48,6 +49,56 @@ const ClassificationSchema = z.object({
   label: z.string().describe("one of \"billing\", \"technical\", \"other\""),
   confidence: z.number().describe("how sure the model is, 0 to 1")
 });
+
+/**
+ * One conversation turn, as `@Messages()` accepts it.
+ *
+ * `content` is either a string or the `useChat` part array, which is why it is documented as a union
+ * rather than as one of the two.
+ */
+const MessageSchema = {
+  type: "object",
+  required: ["role"],
+  properties: {
+    role: {type: "string", description: "\"user\", \"assistant\" or \"system\""},
+    content: {
+      description: "a string, or an array of `{type: \"text\", text}` parts",
+      oneOf: [{type: "string"}, {type: "array", items: {type: "object"}}]
+    }
+  }
+};
+
+/**
+ * The payload of a `@Messages()` route.
+ *
+ * Both envelopes are accepted by `extractMessages`: a bare array, or an object carrying `messages`.
+ * Documenting only one would tell callers the other is refused, and it is not.
+ */
+const MessagesBodySchema = {
+  oneOf: [
+    {type: "array", items: MessageSchema, description: "a bare array of messages"},
+    {
+      type: "object",
+      required: ["messages"],
+      properties: {messages: {type: "array", items: MessageSchema}},
+      description: "or the same list under a \"messages\" key"
+    }
+  ]
+};
+
+/**
+ * The payload of a `@Prompt()` route.
+ *
+ * `extractPrompt` reads `prompt`, or a bare string, or the text of the last user message — in that
+ * order. The reflected type is `string`, which is the least of the three, so the union is declared.
+ */
+const PromptBodySchema = {
+  oneOf: [
+    {type: "object", required: ["prompt"], properties: {prompt: {type: "string"}}},
+    {type: "string", description: "a bare prompt string"},
+    {type: "array", items: MessageSchema, description: "a transcript; the last user message is used"}
+  ]
+};
 
 @AIController({ path: "/agent" })
 export class AgentController {
@@ -79,6 +130,15 @@ export class AgentController {
     maxSteps: 4,
     temperature: 0.2
   })
+  @ApiOperation({
+    summary: "Stream a support answer",
+    description: "Streams UI message chunks. A failed model call is reported **in band** with a 200, " +
+      "because the first part is written before the provider is contacted and the status can no longer change."
+  })
+  @ApiBody({schema: MessagesBodySchema, description: "the conversation"})
+  @ApiResponse({status: 200, description: "a UI message stream: `text-delta` parts, then `finish`"})
+  @ApiResponse({status: 400, description: "a payload that is neither a message array nor an object carrying one"})
+  @ApiResponse({status: 401, description: "no credential, or one the rules refuse"})
   @Guard("may('ai:chat')")
   async support(@Messages() messages: Array<any>, @AiContext() ctx: AiRequestContext): Promise<void> {
     /**
@@ -102,6 +162,26 @@ export class AgentController {
     model: "smart",
     output: { schema: ClassificationSchema }
   })
+  @ApiOperation({
+    summary: "Classify a support request",
+    description: "Buffered, so a failed call is a real status — 500 here, with the correlation id — " +
+      "rather than an error part inside a stream."
+  })
+  @ApiBody({schema: PromptBodySchema, description: "the text to classify"})
+  @ApiResponse({
+    status: 200,
+    description: "the classification",
+    schema: {
+      type: "object",
+      required: ["label", "confidence"],
+      properties: {
+        label: {type: "string", description: "one of \"billing\", \"technical\", \"other\""},
+        confidence: {type: "number", description: "how sure the model is, 0 to 1"},
+        raw: {type: "string", description: "present only when the answer could not be parsed"}
+      }
+    }
+  })
+  @ApiResponse({status: 500, description: "the provider failed; the message is masked and the id is in the log"})
   @Guard("may('ai:chat')")
   async classify(@Prompt() prompt: string, @AiContext() ctx: AiRequestContext): Promise<any> {
     const result = await this.engine.generate({
@@ -122,6 +202,23 @@ export class AgentController {
    * @param ctx the request context
    */
   @Complete({ model: "fast" })
+  @ApiOperation({
+    summary: "The tools this caller may run",
+    description: "Answers \"which of the tools the route exposes can **you** run\", not \"which tools exist\". " +
+      "`ada` and `bob` both reach `/agent`; the difference between their lists is the whole policy."
+  })
+  @ApiResponse({
+    status: 200,
+    description: "the caller and their allowed tools",
+    schema: {
+      type: "object",
+      required: ["caller", "tools"],
+      properties: {
+        caller: {type: "string"},
+        tools: {type: "array", items: {type: "string"}}
+      }
+    }
+  })
   async capabilities(@AiContext() ctx: AiRequestContext): Promise<{ caller: string; tools: Array<string> }> {
     const who = ctx.identity() as Identity | undefined;
     return { caller: who?.name ?? "guest", tools: this.policy.allowedFor(who) };
@@ -135,6 +232,23 @@ export class AgentController {
    * a log dive.
    */
   @Complete({ model: "fast" })
+  @ApiOperation({
+    summary: "The declared models and providers",
+    description: "Every declared namespace plus the aliases. It reports the alias **names**, not what " +
+      "they resolve to, so `FAST_MODEL=…` cannot be confirmed here — read the log for that."
+  })
+  @ApiResponse({
+    status: 200,
+    description: "the model ids and provider names",
+    schema: {
+      type: "object",
+      required: ["models", "providers"],
+      properties: {
+        models: {type: "array", items: {type: "string"}},
+        providers: {type: "array", items: {type: "string"}}
+      }
+    }
+  })
   async models(): Promise<{ models: Array<string>; providers: Array<string> }> {
     return { models: this.registry.list(), providers: this.registry.providerNames() };
   }
@@ -147,6 +261,25 @@ export class AgentController {
    * caller. Showing both is the point: they answer different questions and disagree after a restart.
    */
   @Complete({ model: "fast" })
+  @ApiOperation({
+    summary: "Spend so far, in process",
+    description: "The `AiUsageTracker`: the last thousand calls, empty after a restart. The durable " +
+      "figure is `/agent/ledger`, and the two disagree by design."
+  })
+  @ApiResponse({
+    status: 200,
+    description: "the totals",
+    schema: {
+      type: "object",
+      required: ["calls", "inputTokens", "outputTokens", "totalTokens"],
+      properties: {
+        calls: {type: "number"},
+        inputTokens: {type: "number"},
+        outputTokens: {type: "number"},
+        totalTokens: {type: "number"}
+      }
+    }
+  })
   async spend(): Promise<{ calls: number; inputTokens: number; outputTokens: number; totalTokens: number }> {
     return this.tracker.totals();
   }
@@ -161,6 +294,24 @@ export class AgentController {
    * @param ctx the request context, carrying the identity
    */
   @Complete({ model: "fast" })
+  @ApiOperation({
+    summary: "What this caller has spent",
+    description: "Read back from the Mongo ledger, so it survives a restart. The route takes **no name " +
+      "to ask about** — letting one caller read another's spend would be a leak. Degrades to zero with " +
+      "no database rather than failing."
+  })
+  @ApiResponse({
+    status: 200,
+    description: "the caller and their token total",
+    schema: {
+      type: "object",
+      required: ["caller", "tokens"],
+      properties: {
+        caller: {type: "string"},
+        tokens: {type: "number"}
+      }
+    }
+  })
   async ledger(@AiContext() ctx: AiRequestContext): Promise<{ caller: string; tokens: number }> {
     const who = ctx.identity() as Identity | undefined;
     const caller = who?.name ?? "guest";

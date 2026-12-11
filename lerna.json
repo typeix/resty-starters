@@ -14,5 +14,5 @@
     "./webapp-socket-io",
     "./websockets"
   ],
-  "version": "9.6.1"
+  "version": "9.6.3"
 }

@@ -53,91 +53,337 @@ still serves. Docker is never required.
 
 ## Testing it
 
-These are the calls that work with **no model, no key and no database**:
+Start the server first:
 
 ```bash
-# open, no credential
+npm install && npm start     # listens on 8080, Swagger at /docs
+```
+
+### Every route
+
+Eleven declared by the two controllers, plus the `/docs` UI that `bootstrap.ts` mounts — twelve in all.
+Each has a section below with the output it actually produced. All run with **no model, no key and no
+database**, except the two marked.
+
+| Route | Kind | Auth | Needs a model? |
+|---|---|---|---|
+| `GET /health` | resty | open | no |
+| `GET /whoami` | resty | identified | no |
+| `GET /admin/users` | resty | `ADMIN` | no |
+| `GET /admin/usage` | resty | `ADMIN` + mongo | no |
+| `GET /admin/audit` | resty | `ADMIN` + mongo | no |
+| `POST /agent/support` | `@Chat` | `ai:chat` | **yes** |
+| `POST /agent/classify` | `@Complete` | `ai:chat` | **yes** |
+| `POST /agent/capabilities` | `@Complete` | rule only | no |
+| `POST /agent/models` | `@Complete` | rule only | no |
+| `POST /agent/spend` | `@Complete` | rule only | no |
+| `POST /agent/ledger` | `@Complete` | rule only | no |
+| `GET /docs` | swagger | open | no |
+
+`/agent/*` needs no `@Guard` beyond the rule list, so `capabilities`, `models`, `spend` and `ledger` answer
+without touching a provider — which is what makes them useful for checking the wiring.
+
+### 1. `GET /health` — the open probe
+
+```bash
 curl -s localhost:8080/health
 # {"status":"ok","providers":["cloud","claude","local"],
 #  "models":["cloud>*","claude>*","local>*","local>llama3.2:3b","fast","smart"]}
+```
 
+`allow()` in the rule list, so no credential. It reports the **declared** families and every alias, so a
+container that is up but has no provider configured is visible here rather than only in a log.
+
+### 2. `GET /whoami` — the authorization made visible
+
+The fastest way to see the tool policy working. The password is the account name.
+
+```bash
 # 401 without a credential
 curl -s -w " [%{http_code}]" localhost:8080/whoami
 # {"message":"Unauthorized","statusCode":401} [401]
 
-# what THIS caller may run — the authorization made visible
+# 401 for a wrong password too — an unknown name and a bad secret look the same on purpose
+curl -s -u ada:nope -w " [%{http_code}]" localhost:8080/whoami
+# {"message":"Unauthorized","statusCode":401} [401]
+
 curl -s -u ada:ada localhost:8080/whoami
-# {"caller":"ada","tools":["orders.find","orders.stats","orders.refund","help.topics"], ...}
+# {"caller":"ada",
+#  "tools":["orders.find","orders.stats","orders.refund","help.topics"],
+#  "grants":["ROLE_USER","orders:read","orders:refund","ai:chat","ai:tools"]}
 
 curl -s -u bob:bob localhost:8080/whoami
-# {"caller":"bob","tools":["orders.find","orders.stats","help.topics"], ...}   <- no orders.refund
+# {"caller":"bob","tools":["orders.find","orders.stats","help.topics"], ...}
+#                                                            ^ no orders.refund — he holds no grant
 
 curl -s -u admin:admin localhost:8080/whoami
-# {"caller":"admin","tools":[...,"admin.wipeOrders",...]}
-
-# the admin surface: 403 for an identified non-admin, 200 for an admin
-curl -s -u ada:ada   -o /dev/null -w "%{http_code}\n" localhost:8080/admin/users   # 403
-curl -s -u admin:admin localhost:8080/admin/users                                   # 200, no hashes
+# {"caller":"admin","tools":["orders.find","orders.stats","orders.refund","admin.wipeOrders","help.topics"], ...}
+#                                                                    ^ the only account that reaches it
 ```
 
-`/whoami` is the fastest way to see the authorization working: `ada` and `bob` both reach `/agent`, and
-the difference between them is one entry in `tools`.
+`ada` and `bob` differ by exactly one entry, and `admin` by one more. That difference is the whole policy.
 
-### The error paths
+### 3. `POST /agent/capabilities` — the same answer over a `@Complete` route
+
+Same data as `/whoami`, served by a buffered AI route, which is what proves a `@Complete` handler runs
+without calling a model.
 
 ```bash
-# a malformed payload is a 400, before anything reaches a model
-curl -s -u ada:ada -X POST localhost:8080/agent/support \
+curl -s -u ada:ada -X POST localhost:8080/agent/capabilities \
+     -H 'content-type: application/json' -d '{}'
+# {"caller":"ada","tools":["orders.find","orders.stats","orders.refund","help.topics"]}
+
+curl -s -u admin:admin -X POST localhost:8080/agent/capabilities \
+     -H 'content-type: application/json' -d '{}'
+# {"caller":"admin","tools":[...,"admin.wipeOrders",...]}
+```
+
+### 4. `POST /agent/models` and `POST /agent/spend` — the reporting pair
+
+```bash
+curl -s -u ada:ada -X POST localhost:8080/agent/models \
+     -H 'content-type: application/json' -d '{}'
+# {"models":["cloud>*","claude>*","local>*","local>llama3.2:3b","fast","smart"],
+#  "providers":["cloud","claude","local"]}
+
+curl -s -u ada:ada -X POST localhost:8080/agent/spend \
+     -H 'content-type: application/json' -d '{}'
+# {"calls":0,"inputTokens":0,"outputTokens":0,"totalTokens":0}
+```
+
+`/agent/spend` is the **in-process** tracker — last 1000 calls, empty after a restart. The durable figure is
+`/agent/ledger` below.
+
+### 5. `POST /agent/ledger` — this caller's own spend
+
+```bash
+curl -s -u ada:ada -X POST localhost:8080/agent/ledger \
+     -H 'content-type: application/json' -d '{}'
+# {"caller":"ada","tokens":0}
+```
+
+The route takes **no name to ask about**, so it can only ever answer for the caller. Letting one caller read
+another's spend would be a leak, and `tokens: 0` here is the degraded path — no mongo, so nothing was ever
+written.
+
+### 6. `GET /admin/users` — 401, 403 and 200
+
+Three different answers, and the distinction is the design.
+
+```bash
+curl -s -w " [%{http_code}]" localhost:8080/admin/users
+# {"message":"Unauthorized","statusCode":401} [401]      <- anonymous: log in
+
+curl -s -u ada:ada -w " [%{http_code}]" localhost:8080/admin/users
+# {"message":"Forbidden","statusCode":403} [403]         <- identified, no ADMIN: not allowed
+
+curl -s -u admin:admin localhost:8080/admin/users
+# {"accounts":[{"name":"ada","grants":[...]},
+#              {"name":"bob","grants":[...]},
+#              {"name":"admin","grants":["ROLE_ADMIN",...]}]}
+```
+
+An anonymous caller is **challenged**; an identified one without the grant is **refused**. A client can tell
+"you are not logged in" from "you may not" without reading a status table. The listing strips the password
+hash — verify with `curl -s -u admin:admin localhost:8080/admin/users | grep scrypt`, which prints nothing.
+
+### 7. `GET /admin/usage` and `GET /admin/audit` — the durable record
+
+Both need mongo, and both answer **empty rather than failing** when it is absent.
+
+```bash
+curl -s -u admin:admin localhost:8080/admin/audit
+# {"denials":[]}            <- no mongo: nothing was ever written
+
+curl -s -u admin:admin localhost:8080/admin/usage
+# {"rows":0,"totals":{"calls":0,"inputTokens":0,"outputTokens":0,"totalTokens":0}}
+```
+
+Start the database and the rows appear:
+
+```bash
+docker compose up -d --wait mongo     # from the workspace root, then restart the app
+```
+
+`/admin/audit` is the one that matters for this starter. It records **denials as well as grants** — a trail
+of only the calls that ran cannot show that the authorization is doing anything.
+
+### 8. `POST /agent/support` — the streaming route
+
+Needs a model. The important thing to know is *how it fails*, because the failure shape differs from
+`/agent/classify` and reading a 200 as success here would be a mistake.
+
+```bash
+# anonymous is refused before a provider is ever contacted
+curl -s -w " [%{http_code}]" -X POST localhost:8080/agent/support \
+     -H 'content-type: application/json' -d '{"messages":[{"role":"user","content":"hi"}]}'
+# {"message":"Unauthorized","statusCode":401} [401]
+
+# a wrong password is refused the same way
+curl -s -u ada:wrong -w " [%{http_code}]" -X POST localhost:8080/agent/support \
+     -H 'content-type: application/json' -d '{"messages":[{"role":"user","content":"hi"}]}'
+# {"message":"Unauthorized","statusCode":401} [401]
+
+# a malformed payload is a 400, also before anything reaches a model
+curl -s -u ada:ada -w " [%{http_code}]" -X POST localhost:8080/agent/support \
      -H 'content-type: application/json' -d '{"messages":"nope"}'
 # {"message":"@Body: transform failed: the payload must be an array of messages
 #  or an object with a \"messages\" array","statusCode":400} [400]
 
-# anonymous is 401, not 403 — two different problems, distinguishable
-curl -s -w " [%{http_code}]" -X POST localhost:8080/agent/support \
-     -H 'content-type: application/json' -d '{"messages":[{"role":"user","content":"hi"}]}'
-# {"message":"Unauthorized","statusCode":401} [401]
+# an empty object fails the same way — there is nothing to answer
+curl -s -u ada:ada -w " [%{http_code}]" -X POST localhost:8080/agent/support \
+     -H 'content-type: application/json' -d '{}'
+# {"message":"@Body: transform failed: ...","statusCode":400} [400]
 ```
 
-## Testing the LLM
-
-**This part needs a model.** Everything above runs offline; these do not.
-
-With nothing configured the call fails, and *how* it fails differs between the two route kinds — which is
-worth knowing before you read it as a bug:
+Those four need no model. With a credential and a valid payload it reaches the provider, and **without one**
+the failure is reported **in band with a 200**, because the wrapper writes the first stream part before it
+calls the model:
 
 ```bash
-# @Chat streams. The first chunk is written before the model is called, so the status is already gone
-# and the failure is reported IN BAND with a 200.
 curl -s -u ada:ada -X POST localhost:8080/agent/support \
-     -H 'content-type: application/json' -d '{"messages":[{"role":"user","content":"hi"}]}'
+     -H 'content-type: application/json' \
+     -d '{"messages":[{"role":"user","content":"Look up ORD-42"}]}'
 # data: {"type":"start"}
 # data: {"type":"error","errorText":"The assistant is unavailable. Quote the correlation id ..."}
 # data: [DONE]
+```
 
-# @Complete buffers, so the status is still changeable and you get a real 500
+With a model configured the same call streams text deltas and, when the model asks for a tool,
+`tool-input-available` parts.
+
+### 9. `POST /agent/classify` — the buffered route
+
+Needs a model, and fails **differently** from the streaming route: the response is buffered, so the status
+is still changeable and you get a real 500.
+
+```bash
 curl -s -u ada:ada -X POST localhost:8080/agent/classify \
      -H 'content-type: application/json' -d '{"prompt":"my invoice is wrong"}'
 # {"message":"The assistant is unavailable. Quote the correlation id when reporting this.",
-#  "statusCode":500,"correlationId":"be0e0f66"}
+#  "statusCode":500,"correlationId":"be0e0f66"} [500]
 ```
 
-That masked message is `errorMasking: true` doing its job: a provider error after the first chunk cannot
-carry a status, so the real error goes to the log against the correlation id instead of to the wire.
+That masked text is `errorMasking: true` working: the provider's own message goes to the log against the
+correlation id instead of to the wire. Do not read it as the cause.
 
-### Pointing it at a model
+Two routes, two failure shapes, and neither is a bug — a `@Chat` stream cannot change a status it already
+sent, a `@Complete` response can.
 
-Three families are declared. Any one of them is enough.
+### 10. `GET /docs` — the document
+
+```bash
+curl -s -o /dev/null -w "%{http_code}\n" localhost:8080/docs      # 200
+
+# and the paths it actually documents
+curl -s localhost:8080/docs/openapi.json | python3 -c "import sys,json; print(sorted(json.load(sys.stdin)['paths']))"
+# ['/admin/audit', '/admin/usage', '/admin/users', '/agent/capabilities', '/agent/classify',
+#  '/agent/ledger', '/agent/models', '/agent/spend', '/agent/support', '/health', '/whoami']
+```
+
+`allow()` in the rule list. **Eleven paths: the five resty routes and all six `/agent/*` ones.**
+
+## How the AI routes get into Swagger
+
+They do not arrive on their own. `pipeAI` registers each route as a **raw router rule**:
+
+```js
+// node_modules/@typeix/resty-ai/dist/server/server.js
+const routeDefinition = createRouteDefinition({...}, definition.provider);
+router.post(path, handler, routeInjector);      // <- a rule, not a controller
+```
+
+It builds the handler through `createRouteDefinition`, which is why the **security chain covers these
+routes** — the request goes through resty's interceptor pipeline like any other. But the rule carries no
+controller metadata, and that is the only thing a document builder reads:
+
+- `SwaggerModule.createDocument` → `scanRoutes(RootModule)`, which keeps only controllers carrying
+  `@Controller` with a REST verb (`GET`, `POST`, …). `@AIController` is neither.
+- `SwaggerModule.createDocumentFromInjector` → `getRouteDefinitions(injector)`, the same metadata
+  through the live injector.
+
+**Both return the five resty paths and nothing else** — measured against a running server, not assumed,
+so switching to the runtime API does not help either. `pipeSwagger` therefore cannot be used here, and
+`bootstrap.ts` assembles the document from both halves and mounts it itself:
+
+```ts
+const document = SwaggerModule.createDocumentFromDefinitions(
+  [
+    ...getRouteDefinitions(moduleInjector),
+    ...getAIRouteDefinitions(moduleInjector, Application)   // the root module, so the paths match
+  ],
+  {info: {title: "Secured AI agent", version: "1.0.0", description: "…"}}
+);
+SwaggerModule.setup("/docs", moduleInjector.getInjector(Application) as Injector, document, {yaml: true});
+```
+
+`getAIRouteDefinitions` shipped in **9.6.3**, the version this starter is pinned to. It presents each
+route with a `POST` decorator in place of `@Chat`/`@Complete`, because the builder takes the verb from
+the decorator name and skips anything that is not a REST verb.
+
+**Annotating a route is not enough on its own.** `@ApiOperation` and friends are read from a definition
+that reached the builder; if the route was never collected, no annotation is ever read. Both halves are
+required — which is why `pipeSwagger` alone would have produced a document with no `/agent/*` entries
+however heavily the controller were annotated.
+
+### What the annotations add
+
+`bootstrap.ts` mounts the document; `agent.controller.ts` annotates it. The inferred output is measurably
+wrong in two places, so the schemas are declared rather than left to reflection:
+
+| route | inferred | declared |
+|---|---|---|
+| `/agent/support` | `{"type":"array","items":{}}` | a message array, or `{messages: […]}` — both envelopes `@Messages()` accepts |
+| `/agent/classify` | `{"type":"string"}` | `{prompt}`, a bare string, or a transcript — in that order |
+
+Both come from `emitDecoratorMetadata` reporting the *TypeScript* parameter type, which is the least of
+what the route accepts. `@Messages()` and `@Prompt()` are implemented on top of resty's `@Body()`, so
+the builder does find them — it just cannot know what they accept.
+
+Every route also carries `@ApiOperation`, and the four that return data carry `@ApiResponse({schema})`,
+because a declared TypeScript return type is **not** reflected: without it every response is a bare
+`{"description": "OK"}` with no schema and no component.
+
+`/agent/support` deliberately has no JSON response schema — it streams UI message chunks, so its 200 is
+described in prose instead. Note also that `@ApiParam` hardcodes `in: "path"`, so it cannot describe a
+query string; no AI route takes one, but it would matter if one did.
+
+## Verifying the tool authorization
+
+The refusal that this starter exists for cannot be reached by curl without a model, because the **model** is
+what decides to call a tool. Two ways to see it instead:
+
+**Indirectly**, with curl — `/whoami` and `/agent/capabilities` show the grant, and `admin.wipeOrders`
+appears for `admin` alone:
+
+```bash
+curl -s -u bob:ada   localhost:8080/whoami | head -c 120    # 401, wrong password
+curl -s -u bob:bob   localhost:8080/whoami                  # no orders.refund
+curl -s -u ada:ada   localhost:8080/whoami                  # holds orders:refund
+```
+
+**Directly**, through the test suite, which calls the tool and asserts the refusal and the audit row:
+
+```bash
+npm test -- orders.tools
+# ✓ refuses another tenant's order even though the caller holds the grant
+# ✓ refuses a caller who holds no refund grant at all
+```
+
+`ORD-43`'s note is the injection attempt, and `ORD-9` belongs to another tenant — so `ada` holds
+`orders:refund`, the grant check passes, and the **scope** check refuses it. Once mongo is running,
+`/admin/audit` shows the resulting denial.
+
+## Pointing it at a model
+
+Routes 8 and 9 need a provider. Three families are declared; any one of them is enough.
 
 ```bash
 # 1. Ollama — no key, and the cheapest way to see a real answer
 ollama serve && ollama pull llama3.2:3b
-curl -s -u ada:ada -X POST localhost:8080/agent/support \
-     -H 'content-type: application/json' \
-     -d '{"messages":[{"role":"user","content":"Look up ORD-42"}]}'
 
 # 2. OpenAI
 OPENAI_API_KEY=sk-... npm start
-# then ask for a model in that family: "cloud>gpt-5-mini"
 
 # 3. Anthropic
 ANTHROPIC_API_KEY=sk-ant-... npm start
@@ -146,15 +392,16 @@ ANTHROPIC_API_KEY=sk-ant-... npm start
 LOCAL_AI_BASE_URL=http://127.0.0.1:11434/v1 npm start
 ```
 
-Routes name models through **aliases** — `fast` and `smart` — so swapping the model is a one-line change
-in `application.ts` and no route edit. Override either without editing anything:
+Routes name models through **aliases** — `fast` and `smart` — so swapping the model is a one-line change in
+`application.ts` and no route edit. Either alias can be overridden without editing anything:
 
 ```bash
 FAST_MODEL=cloud>gpt-4o SMART_MODEL=cloud>gpt-5 npm start
 ```
 
-`/health` lists alias *names*, not what they point at, so to check an override ask a question and read the
-log — the timing middleware names the model that was actually called:
+**`/health` cannot confirm an override.** It echoes the alias *names*, not what they point at, so it returns
+the same list either way. Make a call and read the log — the timing middleware names the model that was
+actually used, and note the provider prefix is **rewritten** (`cloud>` resolves to `openai.responses>`):
 
 ```bash
 FAST_MODEL=cloud>gpt-4o npm start &
@@ -163,43 +410,8 @@ curl -s -u ada:ada -X POST localhost:8080/agent/support \
 # log: {"model":"openai.responses>gpt-4o","kind":"generate","msg":"ai call"}
 ```
 
-Check what a model can do before asking it to:
-
-```bash
-curl -s -u ada:ada -X POST localhost:8080/agent/models \
-     -H 'content-type: application/json' -d '{}'
-# {"models":["cloud>*","claude>*","local>*","local>llama3.2:3b","fast","smart"],
-#  "providers":["cloud","claude","local"]}
-```
-
 The `local` family declares `structuredOutput: false`, and `pipeAI` reports that at **boot** rather than
 letting a structured-output request be silently ignored.
-
-### Watching the authorization decide
-
-The interesting test is not "did it answer" but "what did it refuse". Every tool decision is written down,
-**grant and denial alike** — a trail of only the calls that ran cannot show that the authorization is
-doing anything.
-
-```bash
-curl -s -u admin:admin localhost:8080/admin/audit
-# with mongo running: {"denials":[{"tool":"orders.refund","caller":"ada",
-#   "reason":"ada may not act on this argument"}]}
-
-curl -s -u admin:admin localhost:8080/admin/usage
-```
-
-**Both need Mongo.** With no database they answer `{"denials":[]}` and `{"rows":0}` rather than failing —
-the degraded mode, not a missing feature. Start it from the workspace root and the rows appear:
-
-```bash
-docker compose up -d --wait mongo   # from the workspace root, then restart the app
-```
-
-The denial to look for is `ORD-9`: `ada` holds `orders:refund`, so the grant check passes and the **scope**
-check refuses it, because that order belongs to another tenant. The tool decision is covered offline by
-`src/modules/tools/orders.tools.spec.ts`, which calls the tool directly and asserts the refusal and the
-audit row — you do not need a live database to trust it.
 
 ## Tests
 

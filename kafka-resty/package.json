@@ -1,6 +1,6 @@
 {
   "name": "@resty-starter/kafka-resty",
-  "version": "9.6.1",
+  "version": "9.6.3",
   "description": "REST endpoint that publishes to Kafka and a Kafka listener consuming it, on one module graph",
   "author": "",
   "private": true,
@@ -21,13 +21,13 @@
     "test:e2e": "jest --config ./test/jest-e2e.json"
   },
   "dependencies": {
-    "@typeix/resty": "9.6.1",
-    "@typeix/resty-kafka": "9.6.1",
-    "@typeix/resty-swagger": "9.6.1"
+    "@typeix/resty": "9.6.3",
+    "@typeix/resty-kafka": "9.6.3",
+    "@typeix/resty-swagger": "9.6.3"
   },
   "devDependencies": {
-    "@typeix/cli": "9.6.1",
-    "@typeix/schematics": "9.6.1",
+    "@typeix/cli": "9.6.3",
+    "@typeix/schematics": "9.6.3",
     "@types/jest": "^30.0.0",
     "@types/node": "^26.6.11",
     "@typescript-eslint/eslint-plugin": "^8.74.0",
