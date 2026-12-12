@@ -143,8 +143,14 @@ export class ProductService {
   @CacheDrop("product", { key: ([sku]) => sku, before: true })
   async retire(sku: string): Promise<void> {
     this.count(`retire:${sku}`);
-    if (this.table.get(sku)?.stock === 0) {
-      throw new Error(`Product ${sku} still has stock and cannot be retired`);
+    const row = this.table.get(sku);
+    /**
+     * A product that still has stock cannot be retired, so the refusal is `stock > 0` — the opposite
+     * of the obvious reading, and worth stating because `?.stock === 0` reads as the check and is not.
+     * An unknown sku has nothing to retire and is accepted, which is what makes this idempotent.
+     */
+    if (row !== undefined && row.stock > 0) {
+      throw new Error(`Product ${sku} still has ${row.stock} in stock and cannot be retired`);
     }
     this.table.delete(sku);
   }

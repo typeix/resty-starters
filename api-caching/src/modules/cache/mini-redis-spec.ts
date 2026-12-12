@@ -192,4 +192,32 @@ describe("MiniRedis", () => {
     expect(await store.bumpVersion("product")).toBe(1);
     expect(await store.version("product")).toBe(1);
   });
+
+  it("should not write a command for an empty collection", async () => {
+    /**
+     * The guards exist so an empty tag list never reaches the server: `SADD key` with no members is a
+     * protocol error, and `UNLINK` with none is a round trip for nothing.
+     */
+    expect(await client.sadd("k", [])).toBe(0);
+    expect(await client.srem("k", [])).toBe(0);
+    expect(await client.unlink([])).toBe(0);
+    expect(await client.smembers("nothing")).toEqual([]);
+    expect(fake.commands.filter(command => ["SADD", "SREM", "UNLINK"].includes(command))).toEqual([]);
+  });
+
+  it("should reject when no server is listening", async () => {
+    /**
+     * Port 1 is reserved and never listening. A refused connection has to surface as a **rejection**,
+     * because the hub's `failOpen` turns it into a miss — a thrown synchronous error would escape the
+     * guard entirely and fail the request.
+     */
+    const absent = new MiniRedis("redis://127.0.0.1:1");
+    await expect(absent.get("k")).rejects.toThrow();
+    absent.close();
+  });
+
+  it("should decode an error reply as a rejection", async () => {
+    /** an unknown command answers `-ERR`, which the decoder turns into an Error */
+    await expect(client.command("NOSUCHCOMMAND")).rejects.toThrow(/unknown command/i);
+  });
 });

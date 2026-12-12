@@ -127,17 +127,143 @@ describe("api-caching", () => {
     expect(products.counts()["find:SKU-3"]).toBe(2);
   });
 
+  it("should write through an update and cache what the store produced", async () => {
+    /** read first, so the write has an entry to invalidate and the counter exists to compare against */
+    await get("/products/SKU-2");
+    const updated = await fetch(`http://127.0.0.1:${port}/products/SKU-2`, {
+      method: "PUT",
+      headers: {"content-type": "application/json"},
+      body: JSON.stringify({price: 19900})
+    });
+    expect(updated.status).toBe(200);
+    /**
+     * The response is the **stored** row, not the request: `price` changed and `name` and `stock`
+     * survived, which is what write-through means.
+     */
+    expect((await updated.json()).price).toBe(19900);
+
+    await get("/products/SKU-2");
+    /**
+     * One source read for two HTTP reads: `@CacheWrite` refreshed the entry the read had cached, so the
+     * second GET was served from the cache rather than going back to the table.
+     */
+    expect(products.counts()["find:SKU-2"]).toBe(1);
+  });
+
+  it("should drop the key the read used when a product is removed", async () => {
+    await get("/products/SKU-1");
+    expect(products.counts()["find:SKU-1"]).toBe(1);
+    await get("/products/SKU-1/remove", "POST");
+    await get("/products/SKU-1");
+
+    /**
+     * `remove` receives no product, so it cannot name the tags of the entry it invalidates — it
+     * recomputes the same key the read computed. The second read therefore reaches the source, and
+     * comes back as a remembered `null` rather than the deleted row.
+     */
+    expect(products.counts()["find:SKU-1"]).toBe(2);
+    expect((await get("/products/SKU-1")).status).toBe(404);
+  });
+
+  it("should refuse to retire a product that still has stock", async () => {
+    /**
+     * `SKU-3` is seeded with no stock, so it retires — asserted first, because an earlier test may
+     * already have removed or restocked it and this suite shares one `Application`.
+     */
+    expect(products.counts()["retire:SKU-3"]).toBeUndefined();
+    const retired = await get("/products/SKU-3/retire", "POST");
+    expect(retired.status).toBe(200);
+    expect(products.counts()["retire:SKU-3"]).toBe(1);
+
+    /**
+     * A product with stock is refused. `SKU-2` is restocked here rather than assumed, so the test does
+     * not depend on what an earlier one left behind.
+     */
+    await get("/products/SKU-2/restock?units=100", "POST");
+    const refused = await get("/products/SKU-2/retire", "POST");
+    expect(refused.status).not.toBe(200);
+  });
+
+  it("should replace the catalogue and invalidate the whole policy", async () => {
+    await get("/products/SKU-1");
+    const imported = await get("/admin/import", "POST");
+    expect(imported.status).toBe(200);
+    expect(imported.body.imported).toBe(2);
+
+    /**
+     * The generation bump is what makes an import cheap: `SKU-1` is gone from the table and `SKU-9`
+     * exists, and neither needed a delete. The old key is unreachable rather than removed, so the
+     * second read of `SKU-1` misses and comes back as a remembered `null`.
+     */
+    expect((await get("/products/SKU-1")).status).toBe(404);
+    expect((await get("/products/SKU-9")).status).toBe(200);
+  });
+
+  it("should answer 404 for a sku that does not exist, and remember the miss", async () => {
+    expect((await get("/products/NOPE")).status).toBe(404);
+    expect((await get("/products/NOPE")).status).toBe(404);
+    expect(products.counts()["find:NOPE"]).toBe(1);
+  });
+
+  it("should cache a stock figure like any other value", async () => {
+    /**
+     * `stockOf` answers `{sku, stock: 0}` for a missing sku — an **object**, not `null`. Negative
+     * caching keys on a `null` result specifically, so this is an ordinary cacheable value and the
+     * second read is served from the cache. The policy comparison is in `find`, which does return `null`.
+     */
+    expect((await get("/stock/NOPE")).body).toEqual({sku: "NOPE", stock: 0});
+    expect((await get("/stock/NOPE")).body).toEqual({sku: "NOPE", stock: 0});
+    expect(products.counts()["stock:NOPE"]).toBe(1);
+
+    /**
+     * An existing sku reports its real figure. `SKU-8` is used rather than `SKU-1` because other tests
+     * in this suite retire and restock `SKU-1`, and one `Application` is shared across all of them.
+     */
+    expect((await get("/stock/SKU-8")).body).toEqual({sku: "SKU-8", stock: 7});
+  });
+
+  it("should report the counters and the store size for both store kinds", async () => {
+    await get("/products/SKU-1");
+    const stats = await get("/admin/stats");
+    expect(stats.body).toMatchObject({errors: 0});
+    expect(typeof stats.body.hits).toBe("number");
+
+    /**
+     * `entries` narrows on `instanceof MemoryCacheStore`, because `clear()` and `size()` are memory
+     * store methods rather than part of the `CacheStore` contract. The `primary` store is memory, so
+     * this takes the narrowed branch; the `listing` policy is on `LateBoundStore`, which has no size.
+     */
+    const entries = await get("/admin/entries");
+    expect(entries.body.kind).toBe("memory");
+    expect(typeof entries.body.size).toBe("number");
+  });
+
+  it("should default the page parameters when the query string is absent", async () => {
+    /**
+     * `list` reads the query string off `@ResolvedRoute`, because resty has no `@Query` decorator.
+     * With no parameters at all the `?? 1` and `?? 10` defaults apply, and the route still answers —
+     * which is the branch a caller hits by simply asking for the catalogue.
+     */
+    const bare = await get("/products");
+    expect(bare.status).toBe(200);
+    expect(bare.body).toMatchObject({page: 1, size: 10});
+
+    const explicit = await get("/products?page=1&size=2");
+    expect(explicit.body).toMatchObject({page: 1, size: 2});
+  });
+
   it("should document every route, including the ones the cache serves", async () => {
     const document = await fetch(`http://127.0.0.1:${port}/docs/openapi.json`).then(response => response.json());
     expect(Object.keys(document.paths).sort()).toEqual([
-      "/admin/entries", "/admin/flush", "/admin/health", "/admin/reads", "/admin/reset", "/admin/stats",
+      "/admin/entries", "/admin/flush", "/admin/health", "/admin/import", "/admin/reads",
+      "/admin/reset", "/admin/stats",
       /**
        * The document normalises a constrained placeholder to `{sku}` — the constraint is a routing
        * concern and OpenAPI has no syntax for one, so the path in the document is not the path in
        * the decorator.
        */
       "/products", "/products/{sku}", "/products/{sku}/inspect", "/products/{sku}/remove",
-      "/products/{sku}/restock", "/stock/{sku}"
+      "/products/{sku}/restock", "/products/{sku}/retire", "/stock/{sku}"
     ]);
   });
 });

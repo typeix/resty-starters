@@ -4,6 +4,19 @@ import { Product, ProductInput } from "~/modules/products/product";
 import { ProductService } from "~/modules/products/product.service";
 
 /**
+ * The rows `POST /admin/import` writes.
+ *
+ * A second sku set so an import is visibly different from the seeded catalogue: after one, `SKU-9`
+ * resolves and `SKU-1` does not, which is what makes the generation bump observable.
+ */
+function defaultCatalogue(): Array<Product> {
+  return [
+    Object.assign(new Product(), { sku: "SKU-9", name: "Descaler", stock: 30, price: 1200 }),
+    Object.assign(new Product(), { sku: "SKU-8", name: "Milk jug", stock: 7, price: 2400 })
+  ];
+}
+
+/**
  * The read and write paths, one per caching case.
  *
  * The shape is uniform: a route that reads goes through `@Cached`, a route that changes goes through
@@ -130,5 +143,30 @@ export class CatalogueController {
   })
   async inspect(@PathParam("sku") sku: string, @ResolvedRoute() route: IResolvedRoute): Promise<unknown> {
     return this.products.inspect(sku, route?.url?.searchParams?.get("debug") === "true");
+  }
+
+  @POST("admin/import")
+  @ApiOperation({
+    summary: "Replace the catalogue, dropping the whole policy",
+    description: "`allEntries: true` is the blunt instrument, and it belongs here rather than on a route " +
+      "that changes one product: an import invalidates everything the old catalogue implied. It is O(1) — " +
+      "the policy moves to the next generation instead of enumerating keys."
+  })
+  @ApiResponse({ status: 200, description: "how many rows were written" })
+  async importAll(): Promise<{ imported: number }> {
+    return { imported: await this.products.importAll(defaultCatalogue()) };
+  }
+
+  @POST("products/<sku:([A-Za-z0-9-]+)>/retire")
+  @ApiOperation({
+    summary: "Retire a product, evicting **before** the method runs",
+    description: "The opposite default of `remove`. A delete that may fail half way should not leave a " +
+      "readable entry behind, so the entry is gone either way; `retire` also refuses a product that still " +
+      "has stock, and that refusal must not have thrown away a good entry."
+  })
+  @ApiResponse({ status: 200, description: "retired" })
+  @ApiResponse({ status: 500, description: "the product still has stock" })
+  async retire(@PathParam("sku") sku: string): Promise<void> {
+    await this.products.retire(sku);
   }
 }
