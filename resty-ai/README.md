@@ -317,9 +317,9 @@ const document = SwaggerModule.createDocumentFromDefinitions(
 SwaggerModule.setup("/docs", moduleInjector.getInjector(Application) as Injector, document, {yaml: true});
 ```
 
-`getAIRouteDefinitions` shipped in **9.6.3**, the version this starter is pinned to. It presents each
-route with a `POST` decorator in place of `@Chat`/`@Complete`, because the builder takes the verb from
-the decorator name and skips anything that is not a REST verb.
+`getAIRouteDefinitions` shipped in **9.6.3**; this starter is pinned to a later release, so it has it.
+It presents each route with a `POST` decorator in place of `@Chat`/`@Complete`, because the builder takes
+the verb from the decorator name and skips anything that is not a REST verb.
 
 **Annotating a route is not enough on its own.** `@ApiOperation` and friends are read from a definition
 that reached the builder; if the route was never collected, no annotation is ever read. Both halves are
