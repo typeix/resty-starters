@@ -1,6 +1,7 @@
 {
   "npmClient": "npm",
   "packages": [
+    "./api-caching",
     "./api-resty-security",
     "./api-typeorm-mongo",
     "./api-typeorm-sql",

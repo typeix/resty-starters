@@ -29,10 +29,11 @@ framework for building scalable applications.
 * [gRPC starter](grpc-resty) -> rest and gRPC in one process via `@typeix/resty-grpc`, one shared module graph, health probe and reflection
 * [Kafka starter](kafka-resty) -> a rest endpoint publishing to Kafka and a Kafka listener consuming it via `@typeix/resty-kafka`, one shared module graph
 * [AI agent starter](resty-ai) -> a secured AI agent via `@typeix/resty-ai`: streaming and buffered model calls, tools with a zod schema, and authorization **inside** each tool, because a route rule cannot see which tool the model chose; plus `@typeix/resty-security` over every endpoint and a mongo ledger for usage and tool denials
+* [Caching starter](api-caching) -> read-through, write-through and tag invalidation via `@typeix/resty-caching`: three policies over two stores (memory and Redis), negative caching, a conditional key that bypasses the cache, and a counter that proves the source of truth was not reached
 
 # Infrastructure
 
-Four starters need a database or a broker. `docker-compose.yml` starts every service they need with the
+Five starters need a database, a broker or a cache. `docker-compose.yml` starts every service they need with the
 credentials already committed in each `src/ormconfig.json`, so no configuration is required:
 
 ```shell
@@ -48,6 +49,7 @@ docker compose down -v          # stop and delete the data
 | `mongo` | `mongo:7` | no auth, database `typeix` | `api-typeorm-mongo`, `resty-ai` |
 | `activemq` | `apache/activemq-artemis:2.44.0` | `artemis` / `artemis`, console on 8161 | `chat-system` (STOMP relay on 61613) |
 | `kafka` | `apache/kafka:4.1.0` | none, plain text on 9092 | nothing yet — see the note below |
+| `redis` | `redis:7-alpine` | no auth, database 0 | `api-caching` (the `listing` policy) |
 
 `kafka` runs in KRaft mode, so there is no Zookeeper service to start. **No starter uses it yet**:
 `@typeix/resty-kafka` shipped in `@typeix` 9.5.0-rc.4 and nothing here depends on it, so it is here
@@ -55,6 +57,11 @@ ahead of a kafka starter rather than for a running one.
 
 `ts-graphql`, `web-app-file-upload`, `websockets`, `webapp-socket-io`, `api-resty-security` and
 `grpc-resty` need no infrastructure.
+
+`api-caching` is the one service a starter **degrades** without. `docker compose up -d redis` and the
+`listing` policy runs on Redis; skip it and the application still boots and every route still answers,
+because `@typeix/resty-caching` opens no connection of its own and `failOpen` turns a store failure
+into a miss. `GET /admin/health` reports which store each policy resolved to.
 
 `resty-ai` connects to mongo **lazily and optionally**: with no database up it still boots and serves
 every endpoint, and the usage ledger and audit trail degrade to a warning. It also needs no API key — the

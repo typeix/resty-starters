@@ -8,6 +8,12 @@
 #   api-typeorm-mongo    → mongo,    database "typeix", no auth
 #   chat-system          → postgres, database "typeix", postgres/admin
 #                          plus activemq on 61613 for the STOMP relay
+#   api-caching          → redis,    no auth, database 0
+#
+# Redis is the only service a starter *degrades* without: `api-caching` declares
+# a `memory` store and a `redis` one, boots either way, and moves a policy
+# between them at runtime. Start it to see the shared-store behaviour, skip it
+# and the cache still works — it just does not survive a restart.
 #
 # kafka is up but no starter uses it yet. `@typeix/resty-kafka` shipped in
 # @typeix 9.5.0-rc.4 and nothing here depends on it; it is here so a kafka
@@ -181,8 +187,46 @@ services:
       start_period: 30s
     restart: unless-stopped
 
+  redis:
+    # Redis for `api-caching`, which declares a `redis` store alongside the
+    # `memory` one and moves a policy between them at runtime.
+    #
+    # 7-alpine rather than 8: the store only needs `GET`, `SET ... PX`, `UNLINK`,
+    # `SADD`/`SMEMBERS`/`SREM` and `INCR`, all of which predate 7, so a newer
+    # server would add no capability here.
+    #
+    # Single node, not a cluster. The store still writes hash-tagged keys
+    # (`{<policy>}:...`) because that is what makes a tag set and a generation
+    # `INCR` land in one slot — on a single node the tags are simply inert, and
+    # switching to a cluster needs no code change.
+    #
+    # No `--requirepass` and no TLS: this is a local cache holding seeded
+    # catalogue data, and the starter commits no credentials. A real deployment
+    # would set `command: ["redis-server", "--requirepass", "..."]` and pass the
+    # password through the client, not through the store.
+    #
+    # `appendonly no` because the cache is a cache: a restart may lose it, and
+    # `failOpen` means the application degrades to the source of truth rather
+    # than failing. Persisting it would imply durability it does not offer.
+    image: redis:7-alpine
+    container_name: resty-redis
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      # `ping` answers PONG only once the server is accepting commands, which is
+      # the condition the application's client needs before it can read.
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
+    restart: unless-stopped
+
 volumes:
   postgres-data:
   mongo-data:
   activemq-data:
   kafka-data:
+  redis-data:
