@@ -1,6 +1,6 @@
 import { Body, Controller, GET, IResolvedRoute, PathParam, POST, PUT, ResolvedRoute, RouterError } from "@typeix/resty";
 import { ApiOperation, ApiQuery, ApiResponse, ApiTags } from "@typeix/resty-swagger";
-import { Product, ProductInput } from "~/modules/products/product";
+import { CataloguePage, Product, ProductInput } from "~/modules/products/product";
 import { ProductService } from "~/modules/products/product.service";
 
 /**
@@ -38,7 +38,7 @@ export class CatalogueController {
       "`GET /admin/reads`. A sku that does not exist is remembered for the policy's `negativeTtl`, so " +
       "a scan for missing skus cannot reach the store once per hit."
   })
-  @ApiResponse({ status: 200, description: "the product", schema: { $ref: "#/components/schemas/Product" } })
+  @ApiResponse({ status: 200, description: "the product", type: Product })
   @ApiResponse({ status: 404, description: "no such sku; the miss is cached as a negative entry" })
   async find(@PathParam("sku") sku: string): Promise<Product> {
     const product = await this.products.find(sku);
@@ -80,7 +80,7 @@ export class CatalogueController {
   })
   @ApiQuery({ name: "page", description: "one based", required: false })
   @ApiQuery({ name: "size", description: "how many per page", required: false })
-  @ApiResponse({ status: 200, description: "the page", schema: { $ref: "#/components/schemas/CataloguePage" } })
+  @ApiResponse({ status: 200, description: "the page", type: CataloguePage })
   /**
    * The query string comes off `@ResolvedRoute`, because resty has no `@Query` decorator —
    * `@PathParam` binds a path *segment* only, and asking it for `page` fails at request time with
@@ -97,7 +97,7 @@ export class CatalogueController {
     description: "Caches what the store produced, not what the caller sent — an update path may apply a " +
       "default or a server-side timestamp, and the cache should document the result, not the request."
   })
-  @ApiResponse({ status: 200, description: "the stored product", schema: { $ref: "#/components/schemas/Product" } })
+  @ApiResponse({ status: 200, description: "the stored product", type: Product })
   async save(@PathParam("sku") sku: string, @Body({ type: ProductInput }) input: ProductInput): Promise<Product> {
     return this.products.save(sku, input);
   }
@@ -121,7 +121,7 @@ export class CatalogueController {
       "the `catalogue` tag and all of them are retired together."
   })
   @ApiQuery({ name: "units", description: "how many to add", required: false })
-  @ApiResponse({ status: 200, description: "the updated product", schema: { $ref: "#/components/schemas/Product" } })
+  @ApiResponse({ status: 200, description: "the updated product", type: Product })
   async restock(@PathParam("sku") sku: string, @ResolvedRoute() route: IResolvedRoute): Promise<Product> {
     return this.products.restock(sku, Number(route?.url?.searchParams?.get("units") ?? 1));
   }

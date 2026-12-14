@@ -265,5 +265,31 @@ describe("api-caching", () => {
       "/products", "/products/{sku}", "/products/{sku}/inspect", "/products/{sku}/remove",
       "/products/{sku}/restock", "/products/{sku}/retire", "/stock/{sku}"
     ]);
+
+    /**
+     * `@ApiResponse({type: Product})` registers the model and emits its `$ref`; a hand-written
+     * `schema: {$ref: ...}` skips the registry and leaves a dangling reference Swagger UI reports
+     * as "Could not resolve reference". Every component the routes reference must be present.
+     */
+    expect(Object.keys(document.components.schemas).sort()).toEqual([
+      "CataloguePage", "ErrorResponse", "Product", "ProductInput"
+    ]);
+    const refs: Array<string> = [];
+    const collect = (value: any): void => {
+      if (Array.isArray(value)) {
+        value.forEach(collect);
+      } else if (value !== null && typeof value === "object") {
+        if (typeof value.$ref === "string") {
+          refs.push(value.$ref);
+        }
+        Object.values(value).forEach(collect);
+      }
+    };
+    collect(document.paths);
+    expect(refs.length).toBeGreaterThan(0);
+    for (const ref of refs) {
+      expect(ref.startsWith("#/components/schemas/")).toBe(true);
+      expect(document.components.schemas[ref.slice("#/components/schemas/".length)]).toBeDefined();
+    }
   });
 });

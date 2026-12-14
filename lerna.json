@@ -2,6 +2,7 @@
   "npmClient": "npm",
   "packages": [
     "./api-caching",
+    "./api-observe",
     "./api-resty-security",
     "./api-typeorm-mongo",
     "./api-typeorm-sql",
@@ -15,5 +16,5 @@
     "./webapp-socket-io",
     "./websockets"
   ],
-  "version": "9.7.0"
+  "version": "9.8.0"
 }

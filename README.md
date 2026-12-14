@@ -30,6 +30,7 @@ framework for building scalable applications.
 * [Kafka starter](kafka-resty) -> a rest endpoint publishing to Kafka and a Kafka listener consuming it via `@typeix/resty-kafka`, one shared module graph
 * [AI agent starter](resty-ai) -> a secured AI agent via `@typeix/resty-ai`: streaming and buffered model calls, tools with a zod schema, and authorization **inside** each tool, because a route rule cannot see which tool the model chose; plus `@typeix/resty-security` over every endpoint and a mongo ledger for usage and tool denials
 * [Caching starter](api-caching) -> read-through, write-through and tag invalidation via `@typeix/resty-caching`: three policies over two stores (memory and Redis), negative caching, a conditional key that bypasses the cache, and a counter that proves the source of truth was not reached
+* [Observability starter](api-observe) -> tracing via `@typeix/resty-observe`: one `@ObserveConfiguration` decorator wires OpenTelemetry into the router, every request produces a server span, services add internal and client spans around their work, errors are recorded with status and exception, and `GET /admin/spans` makes the recorded spans visible without an external collector
 
 # Infrastructure
 
@@ -55,8 +56,8 @@ docker compose down -v          # stop and delete the data
 `@typeix/resty-kafka` shipped in `@typeix` 9.5.0-rc.4 and nothing here depends on it, so it is here
 ahead of a kafka starter rather than for a running one.
 
-`ts-graphql`, `web-app-file-upload`, `websockets`, `webapp-socket-io`, `api-resty-security` and
-`grpc-resty` need no infrastructure.
+`ts-graphql`, `web-app-file-upload`, `websockets`, `webapp-socket-io`, `api-resty-security`,
+`grpc-resty` and `api-observe` need no infrastructure.
 
 `api-caching` is the one service a starter **degrades** without. `docker compose up -d redis` and the
 `listing` policy runs on Redis; skip it and the application still boots and every route still answers,
