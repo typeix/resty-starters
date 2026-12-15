@@ -18,8 +18,8 @@ import {createServer, Server} from "http";
 import {AddressInfo} from "net";
 import {pipeServer} from "@typeix/resty";
 import {pipeAI} from "@typeix/resty-ai";
-import {Application} from "~/application";
-import {fakeProvider} from "~/test/fake-provider";
+import {Application} from "@app/application";
+import {fakeProvider} from "@app/test/fake-provider";
 
 /**
  * Everything a test needs to talk to a running application.

@@ -1,6 +1,6 @@
-import {UserResolver} from "~/modules/data-store/controllers/graphql/user.resolver";
-import {UserService} from "~/modules/data-store/services/user.service";
-import {User} from "~/modules/data-store/entity/user.entity";
+import {UserResolver} from "@app/modules/data-store/controllers/graphql/user.resolver";
+import {UserService} from "@app/modules/data-store/services/user.service";
+import {User} from "@app/modules/data-store/entity/user.entity";
 
 /**
  * The resolver declares no type binding, because `users` is a root query rather

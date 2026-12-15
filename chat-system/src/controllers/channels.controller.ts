@@ -11,12 +11,12 @@ import {Body, Controller, GET, Inject, POST, PathParam, ResolvedRoute, IResolved
 import {RouterError} from "@typeix/resty";
 import {CurrentIdentity, Identity} from "@typeix/resty-security";
 import {ApiBearerAuth, ApiOperation, ApiParam, ApiResponse, ApiTags} from "@typeix/resty-swagger";
-import {ChannelsService} from "~/services/channels.service";
-import {MessagesService} from "~/services/messages.service";
-import {ChatPolicy} from "~/services/chat-policy.service";
-import {UsersService} from "~/services/users.service";
-import {TokensService} from "~/services/tokens.service";
-import {AddMemberBody, CreateChannelBody} from "~/controllers/body.types";
+import {ChannelsService} from "@app/services/channels.service";
+import {MessagesService} from "@app/services/messages.service";
+import {ChatPolicy} from "@app/services/chat-policy.service";
+import {UsersService} from "@app/services/users.service";
+import {TokensService} from "@app/services/tokens.service";
+import {AddMemberBody, CreateChannelBody} from "@app/controllers/body.types";
 
 @ApiTags("channels")
 @Controller({path: "/channels"})

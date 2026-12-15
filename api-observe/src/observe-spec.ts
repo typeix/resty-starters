@@ -3,8 +3,8 @@ import { SpanKind, SpanStatusCode } from "@opentelemetry/api";
 import type { ReadableSpan } from "@opentelemetry/sdk-trace-node";
 import { pipeServer } from "@typeix/resty";
 import { pipeSwagger } from "@typeix/resty-swagger";
-import { Application } from "~/application";
-import { spanExporter } from "~/modules/telemetry/tracing";
+import { Application } from "@app/application";
+import { spanExporter } from "@app/modules/telemetry/tracing";
 
 /**
  * The tracing behaviour, asserted over HTTP so the decorator, the router and the admin routes are
@@ -217,10 +217,10 @@ describe("api-observe", () => {
   it("should record the gateway failure on the annotated span and the server span", async () => {
     const response = await request("/orders", "POST", { sku: "dock", quantity: 5 });
     /**
-     * A thrown handler error is reported as 404 by the router's error pass (an `@OnError` route
+     * A thrown non-`RouterError` is reported as 500 by the router's error pass (an `@OnError` route
      * would map the code); the trace is where the real failure is visible.
      */
-    expect(response.status).toBe(404);
+    expect(response.status).toBe(500);
     expect(response.body.message).toContain("payment gateway rejected the charge of 64500");
 
     const place = spanNamed("orders.place");

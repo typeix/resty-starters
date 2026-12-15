@@ -1,7 +1,7 @@
 import {getBootstrapContributors} from "@typeix/modules";
 import {getServerInterceptors} from "@typeix/resty";
 import {GuardChain} from "@typeix/resty-security";
-import {Application} from "~/application";
+import {Application} from "@app/application";
 
 /**
  * `@SecurityConfiguration` installs the guard chain during boot.

@@ -20,8 +20,8 @@ import {Inject} from "@typeix/resty";
 import {AiTool, AiToolset} from "@typeix/resty-ai";
 import {IncomingMessage} from "http";
 import {z} from "zod";
-import {OrdersService} from "~/modules/tools/orders.service";
-import {ToolPolicyService} from "~/modules/tools/tool-policy.service";
+import {OrdersService} from "@app/modules/tools/orders.service";
+import {ToolPolicyService} from "@app/modules/tools/tool-policy.service";
 
 @AiToolset({prefix: "admin."})
 export class AdminTools {

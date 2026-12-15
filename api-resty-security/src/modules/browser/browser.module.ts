@@ -8,7 +8,7 @@
  */
 
 import {Module} from "@typeix/resty";
-import {BrowserController} from "~/modules/browser/browser.controller";
+import {BrowserController} from "@app/modules/browser/browser.controller";
 
 @Module({
   path: "/",

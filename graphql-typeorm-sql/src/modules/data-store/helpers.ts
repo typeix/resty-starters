@@ -10,7 +10,7 @@
 
 import {IProvider} from "@typeix/resty";
 import {ObjectType} from "typeorm";
-import {PgDataSource} from "~/modules/data-store/configs/pgdatasource.config";
+import {PgDataSource} from "@app/modules/data-store/configs/pgdatasource.config";
 
 /**
  * @function

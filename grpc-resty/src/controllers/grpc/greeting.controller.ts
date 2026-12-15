@@ -18,8 +18,8 @@
 import {Inject} from "@typeix/di";
 import {status} from "@grpc/grpc-js";
 import {GrpcController, GrpcError, GrpcMessage, GrpcMetadataValue, Unary} from "@typeix/resty-grpc";
-import {GreetingService} from "~/services/greeting.service";
-import {CountReply, CountRequest, GreetReply, GreetRequest} from "./greeting.types";
+import {GreetingService} from "@app/services/greeting.service";
+import {CountReply, CountRequest, GreetReply, GreetRequest} from "@app/controllers/grpc/greeting.types";
 
 /**
  * Implements `greeting.GreetingService`.

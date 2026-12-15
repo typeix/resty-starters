@@ -1,10 +1,10 @@
 import { CachingConfiguration } from "@typeix/resty-caching";
 import { RootModule } from "@typeix/resty";
-import { ProductsModule } from "~/modules/products/products.module";
-import { CatalogueController } from "~/controllers/rest/catalogue.controller";
-import { CacheController } from "~/controllers/rest/cache.controller";
-import { LateBoundStore } from "~/modules/cache/late-bound-store";
-import { ProductService } from "~/modules/products/product.service";
+import { ProductsModule } from "@app/modules/products/products.module";
+import { CatalogueController } from "@app/controllers/rest/catalogue.controller";
+import { CacheController } from "@app/controllers/rest/cache.controller";
+import { LateBoundStore } from "@app/modules/cache/late-bound-store";
+import { ProductService } from "@app/modules/products/product.service";
 
 /**
  * The Redis store, shared by the declaration below and by `bootstrap`, which binds the real one once

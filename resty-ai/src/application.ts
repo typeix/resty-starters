@@ -31,20 +31,20 @@ import {
   SecurityConfiguration,
   guestIdentity
 } from "@typeix/resty-security";
-import {UsersStore} from "~/modules/identity/users.store";
-import {securityRules} from "~/security-rules";
-import {tokenCeiling, timingMiddleware} from "~/modules/agents/ai.middleware";
-import {DataStoreModule} from "~/modules/data-store/data-store.module";
-import {ToolsModule} from "~/modules/tools/tools.module";
-import {AgentModule} from "~/modules/agents/agent.module";
-import {OrdersService} from "~/modules/tools/orders.service";
-import {ToolPolicyService} from "~/modules/tools/tool-policy.service";
-import {ToolContextService} from "~/modules/tools/tool-context.service";
-import {MongoDataSource} from "~/modules/data-store/configs/mongo-data-source.service";
-import {UsageLedgerService} from "~/modules/data-store/services/usage-ledger.service";
-import {ToolAuditService} from "~/modules/data-store/services/tool-audit.service";
-import {ConversationService} from "~/modules/data-store/services/conversation.service";
-import {UsageController} from "~/modules/usage/usage.controller";
+import {UsersStore} from "@app/modules/identity/users.store";
+import {securityRules} from "@app/security-rules";
+import {tokenCeiling, timingMiddleware} from "@app/modules/agents/ai.middleware";
+import {DataStoreModule} from "@app/modules/data-store/data-store.module";
+import {ToolsModule} from "@app/modules/tools/tools.module";
+import {AgentModule} from "@app/modules/agents/agent.module";
+import {OrdersService} from "@app/modules/tools/orders.service";
+import {ToolPolicyService} from "@app/modules/tools/tool-policy.service";
+import {ToolContextService} from "@app/modules/tools/tool-context.service";
+import {MongoDataSource} from "@app/modules/data-store/configs/mongo-data-source.service";
+import {UsageLedgerService} from "@app/modules/data-store/services/usage-ledger.service";
+import {ToolAuditService} from "@app/modules/data-store/services/tool-audit.service";
+import {ConversationService} from "@app/modules/data-store/services/conversation.service";
+import {UsageController} from "@app/modules/usage/usage.controller";
 
 @AIConfiguration({
   /**

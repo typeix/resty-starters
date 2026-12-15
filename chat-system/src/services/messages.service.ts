@@ -1,8 +1,8 @@
 import {Inject, Injectable} from "@typeix/resty";
 import {RouterError} from "@typeix/resty";
 import {DataSource, In, Repository} from "typeorm";
-import {ChatMessage} from "~/data-store/entities/chat-message.entity";
-import {ChatUser} from "~/data-store/entities/chat-user.entity";
+import {ChatMessage} from "@app/data-store/entities/chat-message.entity";
+import {ChatUser} from "@app/data-store/entities/chat-user.entity";
 
 export interface MessageView {
   id: number;

@@ -27,8 +27,8 @@
 
 import {Inject, Injectable} from "@typeix/resty";
 import {Identity, holdsGrant} from "@typeix/resty-security";
-import {ToolAuditService} from "~/modules/data-store/services/tool-audit.service";
-import {ToolContextService} from "~/modules/tools/tool-context.service";
+import {ToolAuditService} from "@app/modules/data-store/services/tool-audit.service";
+import {ToolContextService} from "@app/modules/tools/tool-context.service";
 
 /**
  * What a tool asked for, and whether it may run.

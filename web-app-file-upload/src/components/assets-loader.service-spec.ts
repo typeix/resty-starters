@@ -1,4 +1,4 @@
-import {AssetsLoaderService} from "~/components/assets-loader.service";
+import {AssetsLoaderService} from "@app/components/assets-loader.service";
 import {normalize} from "path";
 
 /**

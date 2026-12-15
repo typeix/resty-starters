@@ -2,8 +2,8 @@ import { createServer } from "http";
 import { pipeServer } from "@typeix/resty";
 import { pipeSwagger } from "@typeix/resty-swagger";
 import { CacheHub, MemoryCacheStore } from "@typeix/resty-caching";
-import { Application } from "~/application";
-import { ProductService } from "~/modules/products/product.service";
+import { Application } from "@app/application";
+import { ProductService } from "@app/modules/products/product.service";
 
 /**
  * The caching behaviour, asserted through HTTP so the decorators, the hub and the routes are all in

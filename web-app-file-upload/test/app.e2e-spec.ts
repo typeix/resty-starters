@@ -10,7 +10,7 @@
  */
 
 import {fakeHttpServer, FakeServerApi} from "@typeix/resty";
-import {Application} from "~/application";
+import {Application} from "@app/application";
 
 describe("Application (e2e)", () => {
   let app: FakeServerApi;

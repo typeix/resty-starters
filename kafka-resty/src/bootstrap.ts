@@ -3,7 +3,7 @@ import {pipeSwagger} from "@typeix/resty-swagger";
 import {pipeKafka} from "@typeix/resty-kafka";
 import {createServer} from "http";
 import {Kafka} from "kafkajs";
-import {AppModule} from "./app.module";
+import {AppModule} from "@app/app.module";
 
 /**
  * Topic the application publishes to and consumes from.

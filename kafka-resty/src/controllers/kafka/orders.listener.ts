@@ -23,7 +23,7 @@ import {
   OnKafkaError,
   Topic
 } from "@typeix/resty-kafka";
-import {OrderCreated, OrdersService} from "~/services/orders.service";
+import {OrderCreated, OrdersService} from "@app/services/orders.service";
 
 /**
  * Must match the topic `OrdersController` publishes to.

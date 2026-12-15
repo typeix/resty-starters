@@ -2,7 +2,7 @@ import {Inject, Injectable} from "@typeix/resty";
 import {RouterError} from "@typeix/resty";
 import {ScryptPasswordHasher} from "@typeix/resty-security";
 import {DataSource, Repository} from "typeorm";
-import {ChatUser} from "~/data-store/entities/chat-user.entity";
+import {ChatUser} from "@app/data-store/entities/chat-user.entity";
 
 export interface RegisterInput {
   username: string;

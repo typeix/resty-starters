@@ -1,6 +1,6 @@
 import {Injectable} from "@typeix/resty";
 import {Identity, JwtVerifier, identityOf, signJwt} from "@typeix/resty-security";
-import {JWT_AUDIENCE, JWT_ISSUER, JWT_SECRET, TOKEN_TTL} from "~/config";
+import {JWT_AUDIENCE, JWT_ISSUER, JWT_SECRET, TOKEN_TTL} from "@app/config";
 
 /**
  * Token issuing and verification, shared by the REST api and the STOMP layer.

@@ -1,7 +1,7 @@
 import {pipeServer} from "@typeix/resty";
 import {pipeGraphQL} from "@typeix/resty-graphql";
 import {pipeSwagger} from "@typeix/resty-swagger";
-import {AppModule} from "./app.module";
+import {AppModule} from "@app/app.module";
 import {createServer} from "http";
 
 /**

@@ -1,5 +1,5 @@
 import {buildGuards, guestIdentity, identityOf} from "@typeix/resty-security";
-import {securityRules} from "~/security-rules";
+import {securityRules} from "@app/security-rules";
 
 /**
  * Rules are pure, so the rule list can be tested without a server, a database or

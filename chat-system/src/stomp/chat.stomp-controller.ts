@@ -13,11 +13,11 @@ import {
   StompHub,
   StompLink
 } from "@typeix/resty-stomp";
-import {STOMP_PATH} from "~/config";
-import {ChatPolicy} from "~/services/chat-policy.service";
-import {MessagesService} from "~/services/messages.service";
-import {TokensService} from "~/services/tokens.service";
-import {UsersService} from "~/services/users.service";
+import {STOMP_PATH} from "@app/config";
+import {ChatPolicy} from "@app/services/chat-policy.service";
+import {MessagesService} from "@app/services/messages.service";
+import {TokensService} from "@app/services/tokens.service";
+import {UsersService} from "@app/services/users.service";
 
 /**
  * The chat transport.

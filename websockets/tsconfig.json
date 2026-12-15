@@ -16,7 +16,7 @@
     "outDir": "./dist",
     "incremental": true,
     "paths": {
-      "~/*": [
+      "@app/*": [
         "./src/*"
       ]
     },

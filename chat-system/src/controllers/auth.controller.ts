@@ -17,10 +17,10 @@ import {Body, Controller, GET, Inject, POST} from "@typeix/resty";
 import {RouterError} from "@typeix/resty";
 import {CurrentIdentity, Identity} from "@typeix/resty-security";
 import {ApiBearerAuth, ApiOperation, ApiResponse, ApiTags} from "@typeix/resty-swagger";
-import {UsersService} from "~/services/users.service";
-import {TokensService} from "~/services/tokens.service";
-import {ChannelsService} from "~/services/channels.service";
-import {CredentialsBody} from "~/controllers/body.types";
+import {UsersService} from "@app/services/users.service";
+import {TokensService} from "@app/services/tokens.service";
+import {ChannelsService} from "@app/services/channels.service";
+import {CredentialsBody} from "@app/controllers/body.types";
 
 @ApiTags("auth")
 @Controller({path: "/auth"})

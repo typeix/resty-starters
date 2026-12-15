@@ -1,4 +1,4 @@
-import { LateBoundStore } from "./late-bound-store";
+import { LateBoundStore } from "@app/modules/cache/late-bound-store";
 import { MemoryCacheStore } from "@typeix/resty-caching";
 
 /**

@@ -12,7 +12,7 @@
 
 import {Field, ObjectType} from "@typeix/resty-graphql";
 import {ApiProperty, ApiSchema} from "@typeix/resty-swagger";
-import {Permission} from "~/data/permission.entity";
+import {Permission} from "@app/data/permission.entity";
 
 @ObjectType()
 @ApiSchema({name: "User"})

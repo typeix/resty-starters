@@ -8,7 +8,7 @@
  */
 
 import {Module} from "@typeix/resty";
-import {FileUploadController} from "./controllers/file-upload.controller";
+import {FileUploadController} from "@app/modules/file-upload/controllers/file-upload.controller";
 
 
 /**

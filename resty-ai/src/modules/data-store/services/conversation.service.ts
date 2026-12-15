@@ -13,8 +13,8 @@
 
 import {randomUUID} from "crypto";
 import {Inject, Injectable} from "@typeix/resty";
-import {Conversation} from "~/modules/data-store/entity/conversation.entity";
-import {MongoDataSource} from "~/modules/data-store/configs/mongo-data-source.service";
+import {Conversation} from "@app/modules/data-store/entity/conversation.entity";
+import {MongoDataSource} from "@app/modules/data-store/configs/mongo-data-source.service";
 
 @Injectable()
 export class ConversationService {

@@ -11,8 +11,8 @@
  * `modules/tools/orders.tools.spec.ts`, which calls the tools directly.
  */
 
-import {startTestServer, ACCOUNTS, deltasOf, partsOf, TestServer} from "~/test/test-server";
-import {resetFakeCall, setFakeCall} from "~/test/fake-provider";
+import {startTestServer, ACCOUNTS, deltasOf, partsOf, TestServer} from "@app/test/test-server";
+import {resetFakeCall, setFakeCall} from "@app/test/fake-provider";
 
 describe("the agent over http", () => {
   let server: TestServer;

@@ -11,12 +11,12 @@
  */
 
 import {Logger, RootModule} from "@typeix/resty";
-import {UserController} from "./controllers/rest/user.controller";
-import {UserService} from "./services/user.service";
-import {PermissionService} from "~/services/permission.service";
-import {PermissionController} from "~/controllers/rest/permission.controller";
-import {UserResolver} from "~/controllers/graphql/user.resolver";
-import {PermissionResolver} from "~/controllers/graphql/permission.resolver";
+import {UserController} from "@app/controllers/rest/user.controller";
+import {UserService} from "@app/services/user.service";
+import {PermissionService} from "@app/services/permission.service";
+import {PermissionController} from "@app/controllers/rest/permission.controller";
+import {UserResolver} from "@app/controllers/graphql/user.resolver";
+import {PermissionResolver} from "@app/controllers/graphql/permission.resolver";
 
 @RootModule({
   imports: [],

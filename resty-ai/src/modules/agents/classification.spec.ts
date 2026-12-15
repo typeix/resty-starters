@@ -1,4 +1,4 @@
-import {AgentController} from "~/modules/agents/agent.controller";
+import {AgentController} from "@app/modules/agents/agent.controller";
 
 /**
  * `parseClassification` is a private member, so it is reached through an instance.

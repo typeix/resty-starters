@@ -1,7 +1,7 @@
 import {Controller, DELETE, GET, Inject, PathParam, POST} from "@typeix/resty";
 import {CurrentIdentity, Guard, GuardResult, Identity, Open} from "@typeix/resty-security";
 import {ApiBearerAuth, ApiOperation, ApiParam, ApiResponse, ApiTags} from "@typeix/resty-swagger";
-import {AuditService} from "~/services/audit.service";
+import {AuditService} from "@app/services/audit.service";
 
 interface Article {
   id: string;

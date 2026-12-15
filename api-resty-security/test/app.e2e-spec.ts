@@ -3,9 +3,9 @@ import {AddressInfo} from "net";
 import {pipeServer} from "@typeix/resty";
 import {pipeSwagger} from "@typeix/resty-swagger";
 import {signJwt} from "@typeix/resty-security";
-import {BROWSER_ORIGINS} from "~/browser-policy";
-import {Application} from "~/application";
-import {JWT_AUDIENCE, JWT_ISSUER, JWT_SECRET} from "~/identity/tokens";
+import {BROWSER_ORIGINS} from "@app/browser-policy";
+import {Application} from "@app/application";
+import {JWT_AUDIENCE, JWT_ISSUER, JWT_SECRET} from "@app/identity/tokens";
 
 interface Reply {
   status: number;

@@ -1,5 +1,5 @@
 import {Module} from "@typeix/resty";
-import {SessionController} from "~/modules/session/session.controller";
+import {SessionController} from "@app/modules/session/session.controller";
 
 /**
  * `UsersStore` and `DefaultAuthenticator` are shared providers of the root

@@ -1,7 +1,7 @@
 import {Injector} from "@typeix/resty";
 import {identityOf} from "@typeix/resty-security";
-import {AdminController} from "~/modules/admin/admin.controller";
-import {ReportsController} from "~/modules/admin/reports.controller";
+import {AdminController} from "@app/modules/admin/admin.controller";
+import {ReportsController} from "@app/modules/admin/reports.controller";
 
 const admin = identityOf({name: "admin", grants: ["ROLE_ADMIN"]});
 const bob = identityOf({name: "bob", grants: ["ROLE_AUDITOR"]});

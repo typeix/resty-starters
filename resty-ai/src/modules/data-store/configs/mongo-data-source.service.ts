@@ -27,7 +27,7 @@
 
 import {Inject, Injectable, Logger} from "@typeix/resty";
 import {DataSource, DataSourceOptions, EntityTarget, MongoEntityManager, MongoRepository} from "typeorm";
-import * as mongoConfig from "~/ormconfig.json";
+import * as mongoConfig from "@app/ormconfig.json";
 
 /**
  * How long a failed connection attempt is remembered before another is made.

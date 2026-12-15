@@ -1,7 +1,7 @@
 import {Inject, Injectable} from "@typeix/resty";
 import {RouterError} from "@typeix/resty";
 import {DataSource, In, Repository} from "typeorm";
-import {ChatChannel, ChatChannelMember} from "~/data-store/entities/chat-channel.entity";
+import {ChatChannel, ChatChannelMember} from "@app/data-store/entities/chat-channel.entity";
 
 export interface CreateChannelInput {
   /** validated at runtime, so the type stays honest about what a client may omit */

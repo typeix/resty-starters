@@ -15,9 +15,9 @@
 import {createServer} from "http";
 import {pipeServer} from "@typeix/resty";
 import {MemoryBroker, pipeKafka, KafkaHandle} from "@typeix/resty-kafka";
-import {AppModule} from "~/app.module";
-import {OrdersListenerController} from "~/controllers/kafka/orders.listener";
-import {OrdersService} from "~/services/orders.service";
+import {AppModule} from "@app/app.module";
+import {OrdersListenerController} from "@app/controllers/kafka/orders.listener";
+import {OrdersService} from "@app/services/orders.service";
 
 describe("orders round trip", () => {
   let broker: MemoryBroker;

@@ -3,12 +3,12 @@ import {guestIdentity, identityOf} from "@typeix/resty-security";
 import {
   ApiKeyController,
   FilesController
-} from "~/modules/platform/platform-files.controller";
+} from "@app/modules/platform/platform-files.controller";
 import {
   ExportController,
   SearchController,
   VersionedController
-} from "~/modules/platform/platform-versioned.controller";
+} from "@app/modules/platform/platform-versioned.controller";
 
 const ada = identityOf({name: "ada", grants: ["article:read", "file:read"]});
 

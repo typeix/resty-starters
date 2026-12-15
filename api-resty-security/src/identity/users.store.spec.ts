@@ -1,5 +1,5 @@
 import {ScryptPasswordHasher} from "@typeix/resty-security";
-import {UsersStore} from "~/identity/users.store";
+import {UsersStore} from "@app/identity/users.store";
 
 describe("UsersStore", () => {
   let store: UsersStore;

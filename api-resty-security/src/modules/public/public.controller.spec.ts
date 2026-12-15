@@ -1,7 +1,7 @@
 import {Injector} from "@typeix/resty";
 import {identityOf, guestIdentity} from "@typeix/resty-security";
-import {HealthController} from "~/modules/public/health.controller";
-import {PublicController} from "~/modules/public/public.controller";
+import {HealthController} from "@app/modules/public/health.controller";
+import {PublicController} from "@app/modules/public/public.controller";
 
 describe("HealthController", () => {
   let controller: HealthController;

@@ -4,8 +4,8 @@ import {AddressInfo} from "net";
 import {pipeServer} from "@typeix/resty";
 import {pipeStomp} from "@typeix/resty-stomp";
 import {Client} from "@stomp/stompjs";
-import {Application} from "~/application";
-import {Database} from "~/data-store/database";
+import {Application} from "@app/application";
+import {Database} from "@app/data-store/database";
 
 /**
  * Real listener on port 0, in-process STOMP router (the relay is disabled by

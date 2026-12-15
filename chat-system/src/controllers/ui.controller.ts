@@ -2,15 +2,15 @@ import {Controller, GET, Inject, POST} from "@typeix/resty";
 import {IncomingMessage, ServerResponse} from "http";
 import {ApiExcludeController} from "@typeix/resty-swagger";
 import {Identity} from "@typeix/resty-security";
-import {ChannelsService} from "~/services/channels.service";
-import {ThreadsService} from "~/services/threads.service";
-import {TokensService} from "~/services/tokens.service";
-import {UsersService} from "~/services/users.service";
-import {STOMP_PATH} from "~/config";
-import {TemplateEngineService} from "~/ui/templating-engine.service";
-import {readFormBody, field} from "~/ui/form-body";
-import {clearSessionCookie, readCookie, redirect, writeSessionCookie} from "~/ui/http-helpers";
-import {assetVersion} from "~/ui/asset-version";
+import {ChannelsService} from "@app/services/channels.service";
+import {ThreadsService} from "@app/services/threads.service";
+import {TokensService} from "@app/services/tokens.service";
+import {UsersService} from "@app/services/users.service";
+import {STOMP_PATH} from "@app/config";
+import {TemplateEngineService} from "@app/ui/templating-engine.service";
+import {readFormBody, field} from "@app/ui/form-body";
+import {clearSessionCookie, readCookie, redirect, writeSessionCookie} from "@app/ui/http-helpers";
+import {assetVersion} from "@app/ui/asset-version";
 
 interface Session {
   token: string;

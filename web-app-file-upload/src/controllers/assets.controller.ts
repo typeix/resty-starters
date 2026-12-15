@@ -9,7 +9,7 @@
  * per request, since one route serves images, css and anything else in `public`.
  */
 
-import {AssetsLoaderService} from "~/components/assets-loader.service";
+import {AssetsLoaderService} from "@app/components/assets-loader.service";
 import {
   Inject,
   Produces,

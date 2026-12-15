@@ -1,7 +1,7 @@
 import { Body, Controller, GET, IResolvedRoute, PathParam, POST, PUT, ResolvedRoute, RouterError } from "@typeix/resty";
 import { ApiOperation, ApiQuery, ApiResponse, ApiTags } from "@typeix/resty-swagger";
-import { CataloguePage, Product, ProductInput } from "~/modules/products/product";
-import { ProductService } from "~/modules/products/product.service";
+import { CataloguePage, Product, ProductInput } from "@app/modules/products/product";
+import { ProductService } from "@app/modules/products/product.service";
 
 /**
  * The rows `POST /admin/import` writes.

@@ -9,7 +9,7 @@
  */
 
 import {Module} from "@typeix/resty";
-import {AdminHomeController} from "./controllers/admin-home.controller";
+import {AdminHomeController} from "@app/modules/admin/controllers/admin-home.controller";
 
 /**
  * Application entry point

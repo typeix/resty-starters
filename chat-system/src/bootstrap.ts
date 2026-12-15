@@ -2,14 +2,14 @@ import {pipeServer} from "@typeix/resty";
 import {pipeSwagger} from "@typeix/resty-swagger";
 import {pipeStomp} from "@typeix/resty-stomp";
 import {createServer} from "http";
-import {Application} from "./application";
-import {Database} from "~/data-store/database";
+import {Application} from "@app/application";
+import {Database} from "@app/data-store/database";
 import {
   STOMP_RELAY_LOGIN,
   STOMP_RELAY_PASSCODE,
   STOMP_RELAY_URL,
   relayEnabled
-} from "~/config";
+} from "@app/config";
 
 /**
  * Bootstraps server

@@ -1,10 +1,10 @@
 import {DataSource} from "typeorm";
-import {DB} from "~/config";
-import {ChatUser} from "~/data-store/entities/chat-user.entity";
-import {ChatChannel, ChatChannelMember} from "~/data-store/entities/chat-channel.entity";
-import {ChatThread, ChatThreadMember} from "~/data-store/entities/chat-thread.entity";
-import {ChatMessage} from "~/data-store/entities/chat-message.entity";
-import {ChatSchema1733500000000} from "~/data-store/migrations/1733500000000-ChatSchema";
+import {DB} from "@app/config";
+import {ChatUser} from "@app/data-store/entities/chat-user.entity";
+import {ChatChannel, ChatChannelMember} from "@app/data-store/entities/chat-channel.entity";
+import {ChatThread, ChatThreadMember} from "@app/data-store/entities/chat-thread.entity";
+import {ChatMessage} from "@app/data-store/entities/chat-message.entity";
+import {ChatSchema1733500000000} from "@app/data-store/migrations/1733500000000-ChatSchema";
 
 export const ENTITIES = [
   ChatUser,

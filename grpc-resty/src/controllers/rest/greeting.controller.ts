@@ -17,7 +17,7 @@
 
 import {Body, Controller, GET, IResolvedRoute, Inject, POST, ResolvedRoute, RouterError} from "@typeix/resty";
 import {ApiOperation, ApiResponse, ApiProperty, ApiQuery, ApiTags} from "@typeix/resty-swagger";
-import {GreetingService} from "~/services/greeting.service";
+import {GreetingService} from "@app/services/greeting.service";
 
 /**
  * Body of `POST /greetings`.

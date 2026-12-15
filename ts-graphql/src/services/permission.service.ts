@@ -8,8 +8,8 @@
  */
 
 import {Injectable, isTruthy} from "@typeix/resty";
-import {Permission} from "~/data/permission.entity";
-import {User} from "~/data/user.entity";
+import {Permission} from "@app/data/permission.entity";
+import {User} from "@app/data/user.entity";
 
 @Injectable()
 export class PermissionService {

@@ -8,7 +8,7 @@
  */
 
 import {Injectable, isFalsy} from "@typeix/resty";
-import {User} from "~/data/user.entity";
+import {User} from "@app/data/user.entity";
 
 @Injectable()
 export class UserService {

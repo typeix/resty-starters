@@ -1,5 +1,5 @@
 import { CacheStore, RedisCacheStore } from "@typeix/resty-caching";
-import { MiniRedis } from "./mini-redis";
+import { MiniRedis } from "@app/modules/cache/mini-redis";
 
 /**
  * The Redis client and the store built on it, or `undefined` when no server answered.

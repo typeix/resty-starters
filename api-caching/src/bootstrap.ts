@@ -1,8 +1,8 @@
 import { createServer } from "http";
 import { Logger, pipeServer } from "@typeix/resty";
 import { pipeSwagger } from "@typeix/resty-swagger";
-import { Application, redisStore } from "~/application";
-import { redisClient } from "~/modules/cache/redis-store";
+import { Application, redisStore } from "@app/application";
+import { redisClient } from "@app/modules/cache/redis-store";
 
 /**
  * Boot the catalogue service.

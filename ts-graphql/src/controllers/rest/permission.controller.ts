@@ -9,8 +9,8 @@
 
 import {Controller, Inject, GET} from "@typeix/resty";
 import {ApiOperation, ApiResponse, ApiTags} from "@typeix/resty-swagger";
-import {Permission} from "~/data/permission.entity";
-import {PermissionService} from "~/services/permission.service";
+import {Permission} from "@app/data/permission.entity";
+import {PermissionService} from "@app/services/permission.service";
 
 @ApiTags("permissions")
 @Controller({

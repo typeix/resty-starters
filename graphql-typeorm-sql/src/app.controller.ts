@@ -8,7 +8,7 @@
 
 import {Controller, Inject, GET} from "@typeix/resty";
 import {ApiOperation, ApiResponse} from "@typeix/resty-swagger";
-import {AppService} from "./app.service";
+import {AppService} from "@app/app.service";
 
 @Controller({
   path: "/",

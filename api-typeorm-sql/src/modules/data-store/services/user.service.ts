@@ -10,8 +10,8 @@
  */
 
 import {Inject, Injectable} from "@typeix/resty";
-import {User} from "~/modules/data-store/entity/user.entity";
-import {PgDataSource} from "~/modules/data-store/configs/pgdatasource.config";
+import {User} from "@app/modules/data-store/entity/user.entity";
+import {PgDataSource} from "@app/modules/data-store/configs/pgdatasource.config";
 import {Repository} from "typeorm";
 
 @Injectable()

@@ -1,4 +1,4 @@
-import {AppControllerSocket} from "~/app.controller-socket";
+import {AppControllerSocket} from "@app/app.controller-socket";
 
 /**
  * A websocket controller is instantiated **per connection** in a child injector,

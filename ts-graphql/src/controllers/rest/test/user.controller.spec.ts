@@ -1,6 +1,6 @@
 import {Injector} from "@typeix/resty";
-import {UserService} from "~/services/user.service";
-import {UserController} from "~/controllers/rest/user.controller";
+import {UserService} from "@app/services/user.service";
+import {UserController} from "@app/controllers/rest/user.controller";
 
 describe("UserController", () => {
   let userController: UserController;

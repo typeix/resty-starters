@@ -1,8 +1,8 @@
 import {Controller, GET, Inject, POST} from "@typeix/resty";
 import {CurrentIdentity, DefaultAuthenticator, Identity} from "@typeix/resty-security";
 import {ApiBearerAuth, ApiOperation, ApiResponse, ApiTags} from "@typeix/resty-swagger";
-import {UsersStore} from "~/identity/users.store";
-import {issueToken} from "~/identity/tokens";
+import {UsersStore} from "@app/identity/users.store";
+import {issueToken} from "@app/identity/tokens";
 
 @ApiTags("session")
 @Controller({path: "/session"})

@@ -1,6 +1,6 @@
-import {BROWSER_ORIGINS} from "~/browser-policy";
-import {BrowserController} from "~/modules/browser/browser.controller";
-import {CSRF_TOKEN_HEADER, CsrfGuard} from "~/modules/browser/csrf.guard";
+import {BROWSER_ORIGINS} from "@app/browser-policy";
+import {BrowserController} from "@app/modules/browser/browser.controller";
+import {CSRF_TOKEN_HEADER, CsrfGuard} from "@app/modules/browser/csrf.guard";
 
 /**
  * The controller itself holds no policy — every assertion below is either "the

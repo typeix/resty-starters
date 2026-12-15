@@ -2,7 +2,7 @@ import {createServer} from "http";
 import {getRouteDefinitions, Injector, Logger, pipeServer} from "@typeix/resty";
 import {getAIRouteDefinitions, pipeAI} from "@typeix/resty-ai";
 import {SwaggerModule} from "@typeix/resty-swagger";
-import {Application} from "~/application";
+import {Application} from "@app/application";
 
 /**
  * Bootstraps the server.

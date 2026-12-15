@@ -35,9 +35,9 @@ import {
 import { ApiBody, ApiOperation, ApiResponse } from "@typeix/resty-swagger";
 import { Guard, Identity } from "@typeix/resty-security";
 import { z } from "zod";
-import { ToolContextService } from "~/modules/tools/tool-context.service";
-import { ToolPolicyService } from "~/modules/tools/tool-policy.service";
-import { UsageLedgerService } from "~/modules/data-store/services/usage-ledger.service";
+import { ToolContextService } from "@app/modules/tools/tool-context.service";
+import { ToolPolicyService } from "@app/modules/tools/tool-policy.service";
+import { UsageLedgerService } from "@app/modules/data-store/services/usage-ledger.service";
 
 /**
  * The shape `classify` is asked to produce.

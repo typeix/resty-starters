@@ -1,8 +1,8 @@
 import { Body, Controller, GET, PathParam, POST, RouterError } from "@typeix/resty";
 import { TracedRequest } from "@typeix/resty-observe";
 import { ApiOperation, ApiResponse, ApiTags } from "@typeix/resty-swagger";
-import { Order, OrderInput } from "~/modules/orders/order";
-import { OrdersService } from "~/modules/orders/orders.service";
+import { Order, OrderInput } from "@app/modules/orders/order";
+import { OrdersService } from "@app/modules/orders/orders.service";
 
 /**
  * The order routes.
@@ -64,10 +64,11 @@ export class OrdersController {
       "gateway's 50000 cent ceiling throws an `Error` and is marked `order.rejected: " +
       "payment-refused`. Both abort the request and are recorded on the annotated spans and the " +
       "server span — the trace carries the real exception, but without an `@OnError` route the " +
-      "router's error pass reports any thrown handler error as a 404 response."
+      "router's error pass reports the unknown sku as 404 and the refused payment as 500."
   })
   @ApiResponse({ status: 200, description: "the authorized order", type: Order })
-  @ApiResponse({ status: 404, description: "unknown sku, or a failed payment; the spans record which one" })
+  @ApiResponse({ status: 404, description: "unknown sku; the spans record which one" })
+  @ApiResponse({ status: 500, description: "payment gateway refused the charge; the spans record which one" })
   async place(@Body({ type: OrderInput }) input: OrderInput): Promise<Order> {
     return this.orders.place(input);
   }

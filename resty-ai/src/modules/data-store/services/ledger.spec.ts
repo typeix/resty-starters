@@ -11,12 +11,12 @@
  * depends on, and it is only visible when the write fails.
  */
 
-import {UsageLedgerService} from "~/modules/data-store/services/usage-ledger.service";
-import {ToolAuditService} from "~/modules/data-store/services/tool-audit.service";
-import {ConversationService} from "~/modules/data-store/services/conversation.service";
-import {MongoDataSource} from "~/modules/data-store/configs/mongo-data-source.service";
-import {UsageRecord} from "~/modules/data-store/entity/usage-record.entity";
-import {Conversation} from "~/modules/data-store/entity/conversation.entity";
+import {UsageLedgerService} from "@app/modules/data-store/services/usage-ledger.service";
+import {ToolAuditService} from "@app/modules/data-store/services/tool-audit.service";
+import {ConversationService} from "@app/modules/data-store/services/conversation.service";
+import {MongoDataSource} from "@app/modules/data-store/configs/mongo-data-source.service";
+import {UsageRecord} from "@app/modules/data-store/entity/usage-record.entity";
+import {Conversation} from "@app/modules/data-store/entity/conversation.entity";
 
 /**
  * The Mongo repository surface the services use.

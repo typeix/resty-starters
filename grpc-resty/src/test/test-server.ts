@@ -15,8 +15,8 @@ import {AddressInfo} from "net";
 import {resolve as resolvePath} from "path";
 import {pipeServer} from "@typeix/resty";
 import {grpcServer, pipeGrpc, PipeGrpcResult, shutdownGrpc} from "@typeix/resty-grpc";
-import {AppModule} from "~/app.module";
-import {GreetingService} from "~/services/greeting.service";
+import {AppModule} from "@app/app.module";
+import {GreetingService} from "@app/services/greeting.service";
 
 /**
  * Everything a test needs to talk to a running application.

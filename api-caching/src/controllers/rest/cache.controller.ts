@@ -2,7 +2,7 @@ import { Controller, GET, POST } from "@typeix/resty";
 import { ApiOperation, ApiResponse } from "@typeix/resty-swagger";
 import { CacheHub, CacheStats, MemoryCacheStore } from "@typeix/resty-caching";
 import { Inject } from "@typeix/di";
-import { ProductService } from "~/modules/products/product.service";
+import { ProductService } from "@app/modules/products/product.service";
 
 /**
  * The cache made visible: counters, the store's own size, and the two ways to empty it.

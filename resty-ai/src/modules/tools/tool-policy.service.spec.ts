@@ -10,11 +10,11 @@
  * investigate, so "was it written down" is part of the behaviour rather than a detail.
  */
 
-import {ToolPolicyService} from "~/modules/tools/tool-policy.service";
-import {ToolContextService} from "~/modules/tools/tool-context.service";
-import {ToolAuditService} from "~/modules/data-store/services/tool-audit.service";
+import {ToolPolicyService} from "@app/modules/tools/tool-policy.service";
+import {ToolContextService} from "@app/modules/tools/tool-context.service";
+import {ToolAuditService} from "@app/modules/data-store/services/tool-audit.service";
 import {guestIdentity} from "@typeix/resty-security";
-import {ADA, ADMIN, BOB} from "~/test/identities";
+import {ADA, ADMIN, BOB} from "@app/test/identities";
 
 /**
  * A policy wired to a stubbed audit trail and a real context.

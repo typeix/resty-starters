@@ -1,9 +1,9 @@
 import { RootModule } from "@typeix/resty";
 import { ObserveConfiguration } from "@typeix/resty-observe";
-import { OrdersController } from "~/controllers/rest/orders.controller";
-import { TracesController } from "~/controllers/rest/traces.controller";
-import { OrdersService } from "~/modules/orders/orders.service";
-import { SERVICE_NAME, SERVICE_VERSION, tracerProvider } from "~/modules/telemetry/tracing";
+import { OrdersController } from "@app/controllers/rest/orders.controller";
+import { TracesController } from "@app/controllers/rest/traces.controller";
+import { OrdersService } from "@app/modules/orders/orders.service";
+import { SERVICE_NAME, SERVICE_VERSION, tracerProvider } from "@app/modules/telemetry/tracing";
 
 /**
  * The whole telemetry wiring: one decorator on the root module.

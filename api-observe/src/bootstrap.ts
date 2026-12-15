@@ -1,8 +1,8 @@
 import { createServer } from "http";
 import { Logger, pipeServer } from "@typeix/resty";
 import { pipeSwagger } from "@typeix/resty-swagger";
-import { Application } from "~/application";
-import { SERVICE_NAME } from "~/modules/telemetry/tracing";
+import { Application } from "@app/application";
+import { SERVICE_NAME } from "@app/modules/telemetry/tracing";
 
 /**
  * Boot the order service.

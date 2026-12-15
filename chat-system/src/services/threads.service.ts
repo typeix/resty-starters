@@ -1,7 +1,7 @@
 import {Inject, Injectable} from "@typeix/resty";
 import {RouterError} from "@typeix/resty";
 import {DataSource, Repository} from "typeorm";
-import {ChatThread, ChatThreadMember} from "~/data-store/entities/chat-thread.entity";
+import {ChatThread, ChatThreadMember} from "@app/data-store/entities/chat-thread.entity";
 
 export interface CreateThreadInput {
   channelId: number;

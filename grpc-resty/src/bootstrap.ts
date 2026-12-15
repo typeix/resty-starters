@@ -2,7 +2,7 @@ import { Logger, pipeServer } from "@typeix/resty";
 import { pipeSwagger } from "@typeix/resty-swagger";
 import { grpcServer, pipeGrpc, shutdownGrpc } from "@typeix/resty-grpc";
 import { createServer } from "http";
-import { AppModule } from "./app.module";
+import { AppModule } from "@app/app.module";
 
 /**
  * Bootstraps server

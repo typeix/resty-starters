@@ -1,4 +1,4 @@
-import {InMemoryCacheService} from "~/components/in-memory-cache.service";
+import {InMemoryCacheService} from "@app/components/in-memory-cache.service";
 
 /**
  * The cache is the one provider the starter keeps in-process, so its contract is

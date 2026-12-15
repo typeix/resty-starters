@@ -11,7 +11,7 @@
  * transformation and not the SDK's plumbing.
  */
 
-import {timingMiddleware, timingMiddlewareWith, tokenCeiling} from "~/modules/agents/ai.middleware";
+import {timingMiddleware, timingMiddlewareWith, tokenCeiling} from "@app/modules/agents/ai.middleware";
 
 /**
  * `Logger.info` returns the logger, so a stub that returns nothing would not satisfy the type. The

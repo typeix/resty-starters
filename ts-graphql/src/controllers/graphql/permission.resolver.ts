@@ -9,8 +9,8 @@
 
 import {Inject, Injectable} from "@typeix/resty";
 import {Query, Resolver} from "@typeix/resty-graphql";
-import {PermissionService} from "~/services/permission.service";
-import {Permission} from "~/data/permission.entity";
+import {PermissionService} from "@app/services/permission.service";
+import {Permission} from "@app/data/permission.entity";
 
 @Injectable()
 @Resolver()

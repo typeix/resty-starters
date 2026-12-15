@@ -1,7 +1,7 @@
 import {Injector} from "@typeix/resty";
-import {UserController} from "~/modules/data-store/controllers/rest/user.controller";
-import {UserService} from "~/modules/data-store/services/user.service";
-import {User} from "~/modules/data-store/entity/user.entity";
+import {UserController} from "@app/modules/data-store/controllers/rest/user.controller";
+import {UserService} from "@app/modules/data-store/services/user.service";
+import {User} from "@app/modules/data-store/entity/user.entity";
 
 /**
  * The two POST routes differ only in transaction handling, so the tests assert

@@ -10,9 +10,9 @@
  */
 
 import {Logger, RootModule} from "@typeix/resty";
-import {AppController} from "./app.controller";
-import {AppService} from "./app.service";
-import {AppControllerSocket} from "~/app.controller-socket";
+import {AppController} from "@app/app.controller";
+import {AppService} from "@app/app.service";
+import {AppControllerSocket} from "@app/app.controller-socket";
 
 @RootModule({
   imports: [],

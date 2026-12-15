@@ -1,5 +1,5 @@
 import {fakeHttpServer, FakeServerApi} from "@typeix/resty";
-import {AppModule} from "~/app.module";
+import {AppModule} from "@app/app.module";
 
 /**
  * Boot smoke test for the root module graph.

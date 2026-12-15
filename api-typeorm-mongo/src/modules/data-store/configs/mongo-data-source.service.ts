@@ -15,7 +15,7 @@
 
 import {CreateProvider, Injectable} from "@typeix/resty";
 import {DataSource, DataSourceOptions, EntityTarget, MongoEntityManager, MongoRepository} from "typeorm";
-import * as pgConfig from "~/ormconfig.json";
+import * as pgConfig from "@app/ormconfig.json";
 
 @Injectable()
 export class MongoDataSource {

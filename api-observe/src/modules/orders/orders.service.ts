@@ -1,6 +1,6 @@
 import { Injectable, RouterError } from "@typeix/resty";
 import { TracedMethod } from "@typeix/resty-observe";
-import { Order, OrderInput } from "./order";
+import { Order, OrderInput } from "@app/modules/orders/order";
 
 /**
  * A tiny order store with a simulated payment gateway.

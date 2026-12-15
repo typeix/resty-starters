@@ -21,7 +21,7 @@ import {
   InterceptedRequest,
   RequestInterceptor
 } from "@typeix/resty";
-import {PgDataSource} from "~/modules/data-store/configs/pgdatasource.config";
+import {PgDataSource} from "@app/modules/data-store/configs/pgdatasource.config";
 import {Repository} from "typeorm";
 
 

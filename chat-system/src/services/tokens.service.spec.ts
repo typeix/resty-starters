@@ -1,5 +1,5 @@
-import {TokensService} from "~/services/tokens.service";
-import {JWT_AUDIENCE, JWT_ISSUER} from "~/config";
+import {TokensService} from "@app/services/tokens.service";
+import {JWT_AUDIENCE, JWT_ISSUER} from "@app/config";
 
 const user = {id: 42, username: "ada"};
 

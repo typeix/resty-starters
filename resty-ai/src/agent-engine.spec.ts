@@ -16,7 +16,7 @@
  * registry. See `agent-config.spec.ts` for the same constraint.
  */
 
-import {startTestServer, ACCOUNTS, TestServer} from "~/test/test-server";
+import {startTestServer, ACCOUNTS, TestServer} from "@app/test/test-server";
 
 describe("the injected engine", () => {
   let server: TestServer;

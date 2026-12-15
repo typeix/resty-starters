@@ -1,7 +1,7 @@
 import {Injector} from "@typeix/resty";
 import {IDENTITY, Identity, identityOf} from "@typeix/resty-security";
-import {ArticlesController} from "~/modules/articles/articles.controller";
-import {AuditService} from "~/services/audit.service";
+import {ArticlesController} from "@app/modules/articles/articles.controller";
+import {AuditService} from "@app/services/audit.service";
 
 const ada = identityOf({
   name: "ada",

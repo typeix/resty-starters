@@ -32,7 +32,7 @@ import {
   parseCookies,
   verifyCsrf
 } from "@typeix/resty-security";
-import {csrfPolicy} from "~/browser-policy";
+import {csrfPolicy} from "@app/browser-policy";
 
 /** Response header carrying the token, so a client can echo it without parsing the cookie. */
 export const CSRF_TOKEN_HEADER = "x-csrf-token";

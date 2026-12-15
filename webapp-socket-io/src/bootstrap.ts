@@ -1,5 +1,5 @@
 import {pipeServer} from "@typeix/resty";
-import {AppModule} from "./app.module";
+import {AppModule} from "@app/app.module";
 import {createServer} from "http";
 import {pipeWebSocket as pipeSocketIO} from "@typeix/resty-socket-io";
 import {pipeSwagger} from "@typeix/resty-swagger";

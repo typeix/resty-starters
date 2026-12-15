@@ -1,5 +1,5 @@
 import {Server} from "http";
-import {postGraphQL, startTestServer, stopTestServer} from "~/controllers/graphql/test/graphql-test-server";
+import {postGraphQL, startTestServer, stopTestServer} from "@app/controllers/graphql/test/graphql-test-server";
 
 describe("UserResolver", () => {
   let server: Server;

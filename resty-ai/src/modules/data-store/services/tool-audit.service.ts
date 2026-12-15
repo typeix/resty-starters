@@ -11,8 +11,8 @@
  */
 
 import {Inject, Injectable, Logger} from "@typeix/resty";
-import {ToolAudit} from "~/modules/data-store/entity/tool-audit.entity";
-import {MongoDataSource} from "~/modules/data-store/configs/mongo-data-source.service";
+import {ToolAudit} from "@app/modules/data-store/entity/tool-audit.entity";
+import {MongoDataSource} from "@app/modules/data-store/configs/mongo-data-source.service";
 
 @Injectable()
 export class ToolAuditService {

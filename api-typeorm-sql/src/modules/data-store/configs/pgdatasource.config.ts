@@ -18,8 +18,8 @@ import {
   EntityManager,
   DataSourceOptions, EntityTarget, Repository
 } from "typeorm";
-import * as pgConfig from "~/ormconfig.json";
-import {PgDataSourceLogger} from "~/modules/data-store/configs/pgdatasource.logger.config";
+import * as pgConfig from "@app/ormconfig.json";
+import {PgDataSourceLogger} from "@app/modules/data-store/configs/pgdatasource.logger.config";
 
 @Injectable()
 export class PgDataSource {

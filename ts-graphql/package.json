@@ -1,6 +1,6 @@
 {
   "name": "@resty-starter/ts-graphql",
-  "version": "9.8.0",
+  "version": "10.0.0",
   "description": "",
   "author": "",
   "private": true,
@@ -21,14 +21,14 @@
     "test:e2e": "jest --config ./test/jest-e2e.json"
   },
   "dependencies": {
-    "@typeix/resty": "9.8.0",
-    "@typeix/resty-graphql": "9.8.0",
-    "@typeix/resty-swagger": "9.8.0",
+    "@typeix/resty": "10.0.0",
+    "@typeix/resty-graphql": "10.0.0",
+    "@typeix/resty-swagger": "10.0.0",
     "graphql": "^16.15.0"
   },
   "devDependencies": {
-    "@typeix/cli": "9.8.0",
-    "@typeix/schematics": "9.8.0",
+    "@typeix/cli": "10.0.0",
+    "@typeix/schematics": "10.0.0",
     "@types/jest": "^30.0.0",
     "@types/node": "^26.6.11",
     "@typescript-eslint/eslint-plugin": "^8.74.0",

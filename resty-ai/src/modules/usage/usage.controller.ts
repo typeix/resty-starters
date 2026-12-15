@@ -12,10 +12,10 @@
 import {Controller, GET, Inject} from "@typeix/resty";
 import {AiModelRegistry, AiUsageTracker} from "@typeix/resty-ai";
 import {Guard, Identity, CurrentIdentity} from "@typeix/resty-security";
-import {UsageLedgerService} from "~/modules/data-store/services/usage-ledger.service";
-import {ToolAuditService} from "~/modules/data-store/services/tool-audit.service";
-import {ToolPolicyService} from "~/modules/tools/tool-policy.service";
-import {UsersStore} from "~/modules/identity/users.store";
+import {UsageLedgerService} from "@app/modules/data-store/services/usage-ledger.service";
+import {ToolAuditService} from "@app/modules/data-store/services/tool-audit.service";
+import {ToolPolicyService} from "@app/modules/tools/tool-policy.service";
+import {UsersStore} from "@app/modules/identity/users.store";
 
 @Controller({path: "/"})
 export class UsageController {

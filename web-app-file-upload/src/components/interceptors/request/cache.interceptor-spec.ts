@@ -1,5 +1,5 @@
-import {CacheInterceptor} from "~/components/interceptors/request/cache.interceptor";
-import {InMemoryCacheService} from "~/components/in-memory-cache.service";
+import {CacheInterceptor} from "@app/components/interceptors/request/cache.interceptor";
+import {InMemoryCacheService} from "@app/components/in-memory-cache.service";
 
 /**
  * The interceptor is attached per controller, so it sees the request before the

@@ -1,6 +1,6 @@
 import {Injectable} from "@typeix/resty";
 import {DataSource} from "typeorm";
-import {createDataSource} from "~/data-store/datasource";
+import {createDataSource} from "@app/data-store/datasource";
 
 /**
  * Process-wide database handle.

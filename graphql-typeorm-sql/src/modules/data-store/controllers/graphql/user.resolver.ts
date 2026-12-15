@@ -17,8 +17,8 @@
 
 import {Inject, Injectable} from "@typeix/resty";
 import {Query, Resolver} from "@typeix/resty-graphql";
-import {User} from "~/modules/data-store/entity/user.entity";
-import {UserService} from "~/modules/data-store/services/user.service";
+import {User} from "@app/modules/data-store/entity/user.entity";
+import {UserService} from "@app/modules/data-store/services/user.service";
 
 @Injectable()
 @Resolver()

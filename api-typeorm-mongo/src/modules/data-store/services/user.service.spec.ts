@@ -1,6 +1,6 @@
-import {UserService} from "~/modules/data-store/services/user.service";
-import {User} from "~/modules/data-store/entity/user.entity";
-import {MongoDataSource} from "~/modules/data-store/configs/mongo-data-source.service";
+import {UserService} from "@app/modules/data-store/services/user.service";
+import {User} from "@app/modules/data-store/entity/user.entity";
+import {MongoDataSource} from "@app/modules/data-store/configs/mongo-data-source.service";
 import {MongoRepository} from "typeorm";
 
 /**

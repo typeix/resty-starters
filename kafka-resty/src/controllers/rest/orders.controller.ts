@@ -17,7 +17,7 @@
 import {Body, Controller, GET, Inject, POST, PathParam, RouterError} from "@typeix/resty";
 import {KafkaProducer} from "@typeix/resty-kafka";
 import {ApiBody, ApiOperation, ApiParam, ApiProperty, ApiResponse, ApiTags} from "@typeix/resty-swagger";
-import {OrderCreated, OrdersService} from "~/services/orders.service";
+import {OrderCreated, OrdersService} from "@app/services/orders.service";
 
 /**
  * Topic every order event is published to.

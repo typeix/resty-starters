@@ -1,6 +1,6 @@
 import { Injectable } from "@typeix/di";
 import { Cached, CacheDrop, CacheWrite } from "@typeix/resty-caching";
-import { CataloguePage, Product } from "./product";
+import { CataloguePage, Product } from "@app/modules/products/product";
 
 /**
  * The catalogue, and the caching decisions attached to each path.

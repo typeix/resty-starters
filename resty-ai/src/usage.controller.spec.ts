@@ -9,7 +9,7 @@
  * degraded mode working, and it is what the specs assert rather than working around.
  */
 
-import {startTestServer, ACCOUNTS, TestServer} from "~/test/test-server";
+import {startTestServer, ACCOUNTS, TestServer} from "@app/test/test-server";
 
 describe("the reporting controller", () => {
   let server: TestServer;

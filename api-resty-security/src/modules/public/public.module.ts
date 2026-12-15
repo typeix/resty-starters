@@ -6,8 +6,8 @@
  */
 
 import {Module} from "@typeix/resty";
-import {HealthController} from "~/modules/public/health.controller";
-import {PublicController} from "~/modules/public/public.controller";
+import {HealthController} from "@app/modules/public/health.controller";
+import {PublicController} from "@app/modules/public/public.controller";
 
 @Module({
   path: "/",

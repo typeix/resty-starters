@@ -1,5 +1,5 @@
 import {SwaggerModule} from "@typeix/resty-swagger";
-import {Application} from "./application";
+import {Application} from "@app/application";
 
 function mediaTypeOf(operation: any, status: string): Array<string> {
   const response = operation.responses[status];

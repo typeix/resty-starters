@@ -1,5 +1,5 @@
-import {DynamicRouteRule} from "~/components/dynamic-route.rule";
-import {UrlDataStoreService} from "~/components/url-data-store.service";
+import {DynamicRouteRule} from "@app/components/dynamic-route.rule";
+import {UrlDataStoreService} from "@app/components/url-data-store.service";
 
 /**
  * The dynamic rule is asked about every request alongside the static routes, so

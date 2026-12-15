@@ -1,4 +1,4 @@
-import {PgDataSourceLogger} from "~/modules/data-store/configs/pgdatasource.logger.config";
+import {PgDataSourceLogger} from "@app/modules/data-store/configs/pgdatasource.logger.config";
 
 /**
  * TypeORM calls this interface for every query, migration and schema change, and

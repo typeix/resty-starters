@@ -1,6 +1,6 @@
 import {Injector} from "@typeix/resty";
 import {IDENTITY, IDENTITY_CONTEXT, IdentityContext, identityOf} from "@typeix/resty-security";
-import {AuditService} from "~/services/audit.service";
+import {AuditService} from "@app/services/audit.service";
 
 const ada = identityOf({name: "ada", grants: ["ROLE_EDITOR"]});
 

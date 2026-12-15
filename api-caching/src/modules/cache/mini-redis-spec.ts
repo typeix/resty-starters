@@ -1,5 +1,5 @@
 import { createServer, Server } from "net";
-import { MiniRedis } from "./mini-redis";
+import { MiniRedis } from "@app/modules/cache/mini-redis";
 import { RedisCacheStore } from "@typeix/resty-caching";
 
 /**

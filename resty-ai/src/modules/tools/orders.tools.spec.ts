@@ -11,13 +11,13 @@
  */
 
 import {Identity, guestIdentity} from "@typeix/resty-security";
-import {OrdersTools} from "~/modules/tools/orders.tools";
-import {OrdersService} from "~/modules/tools/orders.service";
-import {ToolPolicyService} from "~/modules/tools/tool-policy.service";
-import {ToolContextService} from "~/modules/tools/tool-context.service";
-import {ToolAuditService} from "~/modules/data-store/services/tool-audit.service";
-import {AdminTools, HelpTools} from "~/modules/tools/admin.tools";
-import {ADA, ADMIN, BOB, NOTHING} from "~/test/identities";
+import {OrdersTools} from "@app/modules/tools/orders.tools";
+import {OrdersService} from "@app/modules/tools/orders.service";
+import {ToolPolicyService} from "@app/modules/tools/tool-policy.service";
+import {ToolContextService} from "@app/modules/tools/tool-context.service";
+import {ToolAuditService} from "@app/modules/data-store/services/tool-audit.service";
+import {AdminTools, HelpTools} from "@app/modules/tools/admin.tools";
+import {ADA, ADMIN, BOB, NOTHING} from "@app/test/identities";
 
 /**
  * A toolset wired the way the framework wires it: the policy and the context are real, the audit trail

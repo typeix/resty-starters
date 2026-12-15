@@ -12,7 +12,7 @@
  * jest's module registry while the identical code connects fine under plain node.
  */
 
-import {MongoDataSource} from "~/modules/data-store/configs/mongo-data-source.service";
+import {MongoDataSource} from "@app/modules/data-store/configs/mongo-data-source.service";
 
 /**
  * A data source whose connection factory does what the spec says.

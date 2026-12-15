@@ -19,8 +19,8 @@ import {
   RouteConfig,
   IRouteConfig, Injector
 } from "@typeix/resty";
-import {InMemoryCacheService} from "./in-memory-cache.service";
-import {UrlDataStoreService} from "./url-data-store.service";
+import {InMemoryCacheService} from "@app/components/in-memory-cache.service";
+import {UrlDataStoreService} from "@app/components/url-data-store.service";
 
 /**
  * Dynamic route rule

@@ -1,6 +1,6 @@
 import {pipeServer} from "@typeix/resty";
 import {pipeSwagger} from "@typeix/resty-swagger";
-import {Application} from "./application";
+import {Application} from "@app/application";
 import {createServer} from "http";
 
 /**

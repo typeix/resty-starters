@@ -12,10 +12,10 @@
 
 import {Controller, Inject, GET, POST} from "@typeix/resty";
 import {ApiOperation, ApiResponse, ApiTags} from "@typeix/resty-swagger";
-import {AppService} from "./app.service";
-import {User} from "~/modules/data-store/entity/user.entity";
-import {Transactional} from "~/modules/data-store/transactional.interceptor";
-import {UserService} from "~/modules/data-store/services/user.service";
+import {AppService} from "@app/app.service";
+import {User} from "@app/modules/data-store/entity/user.entity";
+import {Transactional} from "@app/modules/data-store/transactional.interceptor";
+import {UserService} from "@app/modules/data-store/services/user.service";
 import {Repository} from "typeorm";
 
 

@@ -7,9 +7,9 @@
  */
 
 import {Module} from "@typeix/resty";
-import {AgentController} from "~/modules/agents/agent.controller";
-import {ToolsModule} from "~/modules/tools/tools.module";
-import {DataStoreModule} from "~/modules/data-store/data-store.module";
+import {AgentController} from "@app/modules/agents/agent.controller";
+import {ToolsModule} from "@app/modules/tools/tools.module";
+import {DataStoreModule} from "@app/modules/data-store/data-store.module";
 
 @Module({
   imports: [ToolsModule, DataStoreModule],

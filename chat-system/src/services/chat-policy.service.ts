@@ -1,9 +1,9 @@
 import {Inject, Injectable} from "@typeix/resty";
 import {RouterError} from "@typeix/resty";
-import {ChatChannel} from "~/data-store/entities/chat-channel.entity";
-import {ChatThread} from "~/data-store/entities/chat-thread.entity";
-import {ChannelsService} from "~/services/channels.service";
-import {ThreadsService} from "~/services/threads.service";
+import {ChatChannel} from "@app/data-store/entities/chat-channel.entity";
+import {ChatThread} from "@app/data-store/entities/chat-thread.entity";
+import {ChannelsService} from "@app/services/channels.service";
+import {ThreadsService} from "@app/services/threads.service";
 
 /**
  * One place that decides visibility, used by REST, by STOMP `@OnSubscribe` and

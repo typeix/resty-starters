@@ -25,7 +25,7 @@
     "/node_modules/(?!(ai|@ai-sdk|@workflow|zod)/)"
   ],
   "moduleNameMapper": {
-    "~/(.*)": "<rootDir>/src/$1"
+    "@app/(.*)": "<rootDir>/src/$1"
   },
   "moduleFileExtensions": [
     "ts",

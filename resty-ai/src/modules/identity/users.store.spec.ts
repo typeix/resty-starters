@@ -10,7 +10,7 @@
  * declares and what `LoginChecker` tests for.
  */
 
-import {UsersStore} from "~/modules/identity/users.store";
+import {UsersStore} from "@app/modules/identity/users.store";
 import {ScryptPasswordHasher} from "@typeix/resty-security";
 
 describe("UsersStore", () => {

@@ -18,9 +18,9 @@
 
 import {Logger, RootModule} from "@typeix/resty";
 import {KafkaConfiguration} from "@typeix/resty-kafka";
-import {OrdersListenerController} from "./controllers/kafka/orders.listener";
-import {OrdersController} from "./controllers/rest/orders.controller";
-import {OrdersService} from "~/services/orders.service";
+import {OrdersListenerController} from "@app/controllers/kafka/orders.listener";
+import {OrdersController} from "@app/controllers/rest/orders.controller";
+import {OrdersService} from "@app/services/orders.service";
 
 /**
  * Kafka transport configuration.

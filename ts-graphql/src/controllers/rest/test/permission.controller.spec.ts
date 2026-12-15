@@ -1,6 +1,6 @@
 import {Injector} from "@typeix/resty";
-import {PermissionController} from "~/controllers/rest/permission.controller";
-import {PermissionService} from "~/services/permission.service";
+import {PermissionController} from "@app/controllers/rest/permission.controller";
+import {PermissionService} from "@app/services/permission.service";
 
 describe("PermissionController", () => {
   let permissionController: PermissionController;

@@ -7,8 +7,8 @@
  */
 
 import {Module} from "@typeix/resty";
-import {MongoDataSource} from "~/modules/data-store/configs/mongo-data-source.service";
-import {UserService} from "~/modules/data-store/services/user.service";
+import {MongoDataSource} from "@app/modules/data-store/configs/mongo-data-source.service";
+import {UserService} from "@app/modules/data-store/services/user.service";
 
 
 

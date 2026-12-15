@@ -17,7 +17,7 @@
     "rootDir": "./src",
     "incremental": true,
     "paths": {
-      "~/*": [
+      "@app/*": [
         "./src/*"
       ],
       "@test/*": [

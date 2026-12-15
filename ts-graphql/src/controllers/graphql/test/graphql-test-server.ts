@@ -12,7 +12,7 @@ import {createServer, Server} from "http";
 import {AddressInfo} from "net";
 import {pipeServer} from "@typeix/resty";
 import {pipeGraphQL} from "@typeix/resty-graphql";
-import {AppModule} from "~/app.module";
+import {AppModule} from "@app/app.module";
 
 /**
  * Start the application over a real socket, graphql has to be piped after

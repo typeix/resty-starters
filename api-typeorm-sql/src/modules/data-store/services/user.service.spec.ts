@@ -1,6 +1,6 @@
-import {UserService} from "~/modules/data-store/services/user.service";
-import {User} from "~/modules/data-store/entity/user.entity";
-import {PgDataSource} from "~/modules/data-store/configs/pgdatasource.config";
+import {UserService} from "@app/modules/data-store/services/user.service";
+import {User} from "@app/modules/data-store/entity/user.entity";
+import {PgDataSource} from "@app/modules/data-store/configs/pgdatasource.config";
 import {Repository} from "typeorm";
 
 /**

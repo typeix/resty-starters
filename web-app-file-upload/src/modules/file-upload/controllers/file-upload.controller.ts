@@ -10,8 +10,8 @@
 
 import {addRequestInterceptor, Controller, GET, IResolvedRoute, POST, ResolvedRoute} from "@typeix/resty";
 import {ApiOperation, ApiResponse, ApiTags} from "@typeix/resty-swagger";
-import {Render} from "~/components/interceptors/method/render.interceptor";
-import {FileUploadInterceptor} from "./interceptors/file-upload.interceptor";
+import {Render} from "@app/components/interceptors/method/render.interceptor";
+import {FileUploadInterceptor} from "@app/modules/file-upload/controllers/interceptors/file-upload.interceptor";
 
 /**
  * @constructor

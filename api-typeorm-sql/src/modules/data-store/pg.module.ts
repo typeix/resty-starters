@@ -7,8 +7,8 @@
  */
 
 import {Module} from "@typeix/resty";
-import {PgDataSource} from "~/modules/data-store/configs/pgdatasource.config";
-import {UserService} from "~/modules/data-store/services/user.service";
+import {PgDataSource} from "@app/modules/data-store/configs/pgdatasource.config";
+import {UserService} from "@app/modules/data-store/services/user.service";
 
 
 @Module({

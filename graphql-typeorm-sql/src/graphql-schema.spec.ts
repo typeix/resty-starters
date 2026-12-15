@@ -1,5 +1,5 @@
 import {GraphQLModule} from "@typeix/resty-graphql";
-import {AppModule} from "~/app.module";
+import {AppModule} from "@app/app.module";
 
 describe("GraphQL schema", () => {
 

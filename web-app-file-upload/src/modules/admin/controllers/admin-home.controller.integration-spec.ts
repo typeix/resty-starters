@@ -1,5 +1,5 @@
 import {fakeHttpServer} from "@typeix/resty";
-import {Application} from "~/application";
+import {Application} from "@app/application";
 
 
 describe("AdminHome controller", () => {

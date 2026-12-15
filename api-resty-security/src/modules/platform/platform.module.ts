@@ -7,8 +7,8 @@
  */
 
 import {Module} from "@typeix/resty";
-import {ApiKeyController, FilesController} from "~/modules/platform/platform-files.controller";
-import {ExportController, SearchController, VersionedController} from "~/modules/platform/platform-versioned.controller";
+import {ApiKeyController, FilesController} from "@app/modules/platform/platform-files.controller";
+import {ExportController, SearchController, VersionedController} from "@app/modules/platform/platform-versioned.controller";
 
 @Module({
   path: "/",

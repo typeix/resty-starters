@@ -10,12 +10,12 @@ import {Body, Controller, GET, Inject, POST, PathParam, ResolvedRoute, IResolved
 import {RouterError} from "@typeix/resty";
 import {CurrentIdentity, Identity} from "@typeix/resty-security";
 import {ApiBearerAuth, ApiOperation, ApiParam, ApiResponse, ApiTags} from "@typeix/resty-swagger";
-import {ThreadsService} from "~/services/threads.service";
-import {MessagesService} from "~/services/messages.service";
-import {ChatPolicy} from "~/services/chat-policy.service";
-import {UsersService} from "~/services/users.service";
-import {TokensService} from "~/services/tokens.service";
-import {AddMemberBody, CreateThreadBody} from "~/controllers/body.types";
+import {ThreadsService} from "@app/services/threads.service";
+import {MessagesService} from "@app/services/messages.service";
+import {ChatPolicy} from "@app/services/chat-policy.service";
+import {UsersService} from "@app/services/users.service";
+import {TokensService} from "@app/services/tokens.service";
+import {AddMemberBody, CreateThreadBody} from "@app/controllers/body.types";
 
 @ApiTags("threads")
 @Controller({path: "/threads"})

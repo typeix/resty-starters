@@ -15,8 +15,8 @@
 
 import {Controller, GET, Inject, POST} from "@typeix/resty";
 import {ApiOperation, ApiResponse, ApiTags} from "@typeix/resty-swagger";
-import {BROWSER_ORIGINS} from "~/browser-policy";
-import {CSRF_TOKEN_HEADER, CsrfGuard} from "~/modules/browser/csrf.guard";
+import {BROWSER_ORIGINS} from "@app/browser-policy";
+import {CSRF_TOKEN_HEADER, CsrfGuard} from "@app/modules/browser/csrf.guard";
 
 @ApiTags("browser")
 @Controller({

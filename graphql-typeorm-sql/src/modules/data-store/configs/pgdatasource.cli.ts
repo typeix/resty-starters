@@ -1,5 +1,5 @@
 import {DataSource, DataSourceOptions} from "typeorm";
-import * as config from "../../../ormconfig.json";
+import * as config from "@app/ormconfig.json";
 
 /**
  * DataSource used only by the typeorm CLI (migration:run / migration:create).

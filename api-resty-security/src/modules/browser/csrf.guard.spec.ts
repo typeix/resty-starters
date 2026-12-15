@@ -1,6 +1,6 @@
 import {Injector} from "@typeix/resty";
-import {csrfPolicy} from "~/browser-policy";
-import {CsrfGuard} from "~/modules/browser/csrf.guard";
+import {csrfPolicy} from "@app/browser-policy";
+import {CsrfGuard} from "@app/modules/browser/csrf.guard";
 
 /**
  * `issue` and `assert` take the request and the response as arguments, so the

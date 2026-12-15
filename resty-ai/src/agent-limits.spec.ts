@@ -9,7 +9,7 @@
  * refused on size never reaches the model at all, so the router still owns the response.
  */
 
-import {startTestServer, ACCOUNTS, TestServer} from "~/test/test-server";
+import {startTestServer, ACCOUNTS, TestServer} from "@app/test/test-server";
 
 describe("the agent with a small payload limit", () => {
   let server: TestServer;

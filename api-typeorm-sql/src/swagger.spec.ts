@@ -1,5 +1,5 @@
 import {SwaggerModule} from "@typeix/resty-swagger";
-import {AppModule} from "./app.module";
+import {AppModule} from "@app/app.module";
 
 describe("Swagger document", () => {
 

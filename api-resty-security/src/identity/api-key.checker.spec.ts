@@ -1,4 +1,4 @@
-import {ApiKeyChecker} from "~/identity/api-key.checker";
+import {ApiKeyChecker} from "@app/identity/api-key.checker";
 
 const keys = new Map([
   ["acme:abc123", {org: "acme", grants: ["ROLE_SERVICE", "file:read", "article:read"]}],

@@ -9,8 +9,8 @@
 
 import {Controller, Inject, GET} from "@typeix/resty";
 import {ApiOperation, ApiResponse, ApiTags} from "@typeix/resty-swagger";
-import {UserService} from "~/services/user.service";
-import {User} from "~/data/user.entity";
+import {UserService} from "@app/services/user.service";
+import {User} from "@app/data/user.entity";
 
 @ApiTags("users")
 @Controller({

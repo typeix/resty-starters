@@ -169,9 +169,10 @@ Two framework facts are visible here:
   the server span is a global middleware around routing, so `http.response.status_code` is set after
   the terminal operation even when the handler threw — the error span records the exception, an
   error status and the 404 on the wire. (`rc.0` set that attribute only when the handler returned.)
-- **A thrown handler error is reported as HTTP 404 by the router's error pass.** Unless an `@OnError`
-  route handles it (the file upload starter has one), the second dispatch fails to match a route
-  and overwrites the status. The trace is where the actual failure is visible.
+- **A thrown handler error's wire status follows its type.** A `RouterError` keeps its own code
+  (the missing order is a 404), while any other thrown error becomes a 500 unless an `@OnError`
+  route handles it (the file upload starter has one). The trace is where the actual failure is
+  visible.
 
 ### A refused payment stops before the order is stored
 
@@ -179,7 +180,7 @@ Two framework facts are visible here:
 curl -s -X POST localhost:8080/orders \
   -H 'content-type: application/json' \
   -d '{"sku":"dock","quantity":5}'
-# 404 with message: payment gateway rejected the charge of 64500 cents (limit 50000)
+# 500 with message: payment gateway rejected the charge of 64500 cents (limit 50000)
 
 curl -s 'localhost:8080/admin/spans?name=orders.place'
 ```
@@ -187,8 +188,9 @@ curl -s 'localhost:8080/admin/spans?name=orders.place'
 `orders.place` has `order.rejected: "payment-refused"`, error status and the exception event; the
 nested `payments.authorize` client span has `payment.amount: 64500`, error status and the same
 exception. An unknown sku stops earlier: `orders.place` is marked `order.rejected: "unknown-sku"`
-and `payments.authorize` is never created. The server span records the same exception, though
-without an `@OnError` route the wire status is 404 for both cases.
+and `payments.authorize` is never created. The server span records the same exception; without an
+`@OnError` route the wire status is 404 for the unknown sku (`RouterError`) and 500 for the refused
+payment (plain `Error`).
 
 ### The request asking for spans is traced too
 
@@ -301,8 +303,8 @@ the document. Declaring `enum OrderStatus { OPEN = "open", PAID = "paid" }` and 
 **The exporter holds every span until reset.** That is fine for an example and for tests; a long
 running service should use a batch processor and an exporter that ships spans out of the process.
 
-**Typed statuses live on the span, not in the wire status.** A thrown handler failure is a 404 on
-the wire without an `@OnError` route, but the span says `status: "error"` with the exception — a
+**Typed statuses live on the span, not in the wire status.** A thrown non-`RouterError` is a 500
+on the wire without an `@OnError` route, but the span says `status: "error"` with the exception — a
 good reminder that the trace is the authoritative record of what went wrong.
 
 ## Tests

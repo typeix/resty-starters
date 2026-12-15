@@ -9,7 +9,7 @@
  * router already registered, including everything the imported modules prefixed.
  */
 
-import {Application} from "./application";
+import {Application} from "@app/application";
 import {pipeServer} from "@typeix/resty";
 import {pipeSwagger} from "@typeix/resty-swagger";
 import {createServer} from "http";

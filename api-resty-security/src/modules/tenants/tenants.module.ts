@@ -7,8 +7,8 @@
  */
 
 import {Module} from "@typeix/resty";
-import {TenantController} from "~/modules/tenants/tenant.controller";
-import {OrganisationController} from "~/modules/tenants/organisation.controller";
+import {TenantController} from "@app/modules/tenants/tenant.controller";
+import {OrganisationController} from "@app/modules/tenants/organisation.controller";
 
 @Module({
   path: "/",

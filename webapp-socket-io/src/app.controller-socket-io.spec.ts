@@ -1,4 +1,4 @@
-import {AppControllerSocketIO} from "~/app.controller-socket-io";
+import {AppControllerSocketIO} from "@app/app.controller-socket-io";
 
 /**
  * A socket.io controller is instantiated **per connection** in a child injector,

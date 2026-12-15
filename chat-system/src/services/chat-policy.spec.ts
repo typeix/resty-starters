@@ -1,6 +1,6 @@
-import {ChatPolicy} from "~/services/chat-policy.service";
-import {ChatChannel} from "~/data-store/entities/chat-channel.entity";
-import {ChatThread} from "~/data-store/entities/chat-thread.entity";
+import {ChatPolicy} from "@app/services/chat-policy.service";
+import {ChatChannel} from "@app/data-store/entities/chat-channel.entity";
+import {ChatThread} from "@app/data-store/entities/chat-thread.entity";
 
 /**
  * `ChatPolicy` is the single gate REST, `@OnSubscribe` and the STOMP handlers

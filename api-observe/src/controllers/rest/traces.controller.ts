@@ -1,8 +1,8 @@
 import { Controller, GET, getTelemetry, Inject, Injector, POST, QuerySchema } from "@typeix/resty";
 import { ApiOperation, ApiResponse, ApiTags } from "@typeix/resty-swagger";
-import { spanExporter, SERVICE_NAME } from "~/modules/telemetry/tracing";
-import { SpanList, toSpanView } from "~/modules/telemetry/span-view";
-import { spanQuerySchema, SpanQuery } from "~/modules/telemetry/span-query";
+import { spanExporter, SERVICE_NAME } from "@app/modules/telemetry/tracing";
+import { SpanList, toSpanView } from "@app/modules/telemetry/span-view";
+import { spanQuerySchema, SpanQuery } from "@app/modules/telemetry/span-query";
 
 /**
  * The recorded spans, made visible without an external collector.

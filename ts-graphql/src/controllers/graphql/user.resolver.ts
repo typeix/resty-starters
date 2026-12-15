@@ -13,11 +13,11 @@
 
 import {Inject, Injectable, Logger} from "@typeix/resty";
 import {Args, Parent, Query, ResolveField, Resolver} from "@typeix/resty-graphql";
-import {UserService} from "~/services/user.service";
-import {User} from "~/data/user.entity";
-import {LogOutput} from "~/controllers/graphql/logger.interceptor";
-import {PermissionService} from "~/services/permission.service";
-import {Permission} from "~/data/permission.entity";
+import {UserService} from "@app/services/user.service";
+import {User} from "@app/data/user.entity";
+import {LogOutput} from "@app/controllers/graphql/logger.interceptor";
+import {PermissionService} from "@app/services/permission.service";
+import {Permission} from "@app/data/permission.entity";
 
 @Injectable()
 @Resolver(() => User)

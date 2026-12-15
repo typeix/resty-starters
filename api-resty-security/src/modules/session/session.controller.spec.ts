@@ -1,8 +1,8 @@
 import {Injector} from "@typeix/resty";
 import {DefaultAuthenticator, identityOf} from "@typeix/resty-security";
-import {SessionController} from "~/modules/session/session.controller";
-import {UsersStore} from "~/identity/users.store";
-import {createJwtVerifier} from "~/identity/tokens";
+import {SessionController} from "@app/modules/session/session.controller";
+import {UsersStore} from "@app/identity/users.store";
+import {createJwtVerifier} from "@app/identity/tokens";
 
 const ada = identityOf({
   name: "ada",

@@ -5,7 +5,7 @@ import {
   JWT_SECRET,
   createJwtVerifier,
   issueToken
-} from "~/identity/tokens";
+} from "@app/identity/tokens";
 
 const ada = identityOf({
   name: "ada",
@@ -169,7 +169,7 @@ describe("issueToken", () => {
     try {
       let isolated: any;
       jest.isolateModules(() => {
-        isolated = require("~/identity/tokens");
+        isolated = require("@app/identity/tokens");
       });
       expect(isolated.JWT_SECRET).toEqual("key-from-the-environment");
 

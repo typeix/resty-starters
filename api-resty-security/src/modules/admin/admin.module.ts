@@ -6,8 +6,8 @@
  */
 
 import {Module} from "@typeix/resty";
-import {AdminController} from "~/modules/admin/admin.controller";
-import {ReportsController} from "~/modules/admin/reports.controller";
+import {AdminController} from "@app/modules/admin/admin.controller";
+import {ReportsController} from "@app/modules/admin/reports.controller";
 
 @Module({
   path: "/",

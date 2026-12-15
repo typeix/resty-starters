@@ -1,9 +1,9 @@
 import {Injector} from "@typeix/resty";
-import {AppController} from "./app.controller";
-import {AppService} from "./app.service";
-import {UserService} from "~/modules/data-store/services/user.service";
-import {MongoDataSource} from "~/modules/data-store/configs/mongo-data-source.service";
-import {User} from "~/modules/data-store/entity/user.entity";
+import {AppController} from "@app/app.controller";
+import {AppService} from "@app/app.service";
+import {UserService} from "@app/modules/data-store/services/user.service";
+import {MongoDataSource} from "@app/modules/data-store/configs/mongo-data-source.service";
+import {User} from "@app/modules/data-store/entity/user.entity";
 
 describe("AppController", () => {
   let appController: AppController;

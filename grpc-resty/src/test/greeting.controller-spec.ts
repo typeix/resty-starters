@@ -7,7 +7,7 @@
  */
 
 import {status} from "@grpc/grpc-js";
-import {startTestServer, TestServer} from "./test-server";
+import {startTestServer, TestServer} from "@app/test/test-server";
 
 describe("GreetingController (grpc)", () => {
   let server: TestServer;

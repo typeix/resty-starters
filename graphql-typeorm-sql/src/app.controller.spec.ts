@@ -1,7 +1,7 @@
 import {Injector} from "@typeix/resty";
-import {AppController} from "./app.controller";
-import {AppService} from "./app.service";
-import {UserService} from "~/modules/data-store/services/user.service";
+import {AppController} from "@app/app.controller";
+import {AppService} from "@app/app.service";
+import {UserService} from "@app/modules/data-store/services/user.service";
 
 describe("AppController", () => {
 

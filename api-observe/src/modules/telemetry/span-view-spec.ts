@@ -1,5 +1,5 @@
 import { SpanKind, SpanStatusCode } from "@opentelemetry/api";
-import { toSpanView } from "./span-view";
+import { toSpanView } from "@app/modules/telemetry/span-view";
 
 /**
  * A fake finished span carrying the fields `toSpanView` reads. The real shape comes from the

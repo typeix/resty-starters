@@ -1,5 +1,5 @@
 import { Module } from "@typeix/modules";
-import { ProductService } from "./product.service";
+import { ProductService } from "@app/modules/products/product.service";
 
 /**
  * The products module.

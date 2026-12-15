@@ -7,18 +7,18 @@ import {
   SecurityConfiguration
 } from "@typeix/resty-security";
 import {guestIdentity} from "@typeix/resty-security";
-import {UsersStore} from "~/identity/users.store";
-import {ApiKeyChecker} from "~/identity/api-key.checker";
-import {createJwtVerifier} from "~/identity/tokens";
-import {securityRules} from "~/security-rules";
-import {corsPolicy} from "~/browser-policy";
-import {BrowserModule} from "~/modules/browser/browser.module";
-import {PublicModule} from "~/modules/public/public.module";
-import {SessionModule} from "~/modules/session/session.module";
-import {ArticlesModule} from "~/modules/articles/articles.module";
-import {AdminModule} from "~/modules/admin/admin.module";
-import {TenantsModule} from "~/modules/tenants/tenants.module";
-import {PlatformModule} from "~/modules/platform/platform.module";
+import {UsersStore} from "@app/identity/users.store";
+import {ApiKeyChecker} from "@app/identity/api-key.checker";
+import {createJwtVerifier} from "@app/identity/tokens";
+import {securityRules} from "@app/security-rules";
+import {corsPolicy} from "@app/browser-policy";
+import {BrowserModule} from "@app/modules/browser/browser.module";
+import {PublicModule} from "@app/modules/public/public.module";
+import {SessionModule} from "@app/modules/session/session.module";
+import {ArticlesModule} from "@app/modules/articles/articles.module";
+import {AdminModule} from "@app/modules/admin/admin.module";
+import {TenantsModule} from "@app/modules/tenants/tenants.module";
+import {PlatformModule} from "@app/modules/platform/platform.module";
 
 /**
  * One rule list for the whole application, published as a global request

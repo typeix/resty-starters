@@ -11,8 +11,8 @@
  * file, `startTestServer` is called **once**.
  */
 
-import {startTestServer, ACCOUNTS, partsOf, TestServer} from "~/test/test-server";
-import {resetFakeCall, setFakeCall} from "~/test/fake-provider";
+import {startTestServer, ACCOUNTS, partsOf, TestServer} from "@app/test/test-server";
+import {resetFakeCall, setFakeCall} from "@app/test/fake-provider";
 
 describe("the agent with masking off", () => {
   let server: TestServer;

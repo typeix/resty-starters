@@ -21,15 +21,15 @@ import {
   createRouteDefinition,
   GET, Injector
 } from "@typeix/resty";
-import {AssetsLoaderService} from "./components/assets-loader.service";
-import {AssetsController} from "./controllers/assets.controller";
-import {HomeController} from "./controllers/home.controller";
-import {AdminModule} from "./modules/admin/admin.module";
-import {TemplateEngineService} from "./components/templating-engine.service";
-import {InMemoryCacheService} from "./components/in-memory-cache.service";
-import {DynamicRouteRule} from "./components/dynamic-route.rule";
-import {UrlDataStoreService} from "./components/url-data-store.service";
-import {FileUploadModule} from "./modules/file-upload/file-upload.module";
+import {AssetsLoaderService} from "@app/components/assets-loader.service";
+import {AssetsController} from "@app/controllers/assets.controller";
+import {HomeController} from "@app/controllers/home.controller";
+import {AdminModule} from "@app/modules/admin/admin.module";
+import {TemplateEngineService} from "@app/components/templating-engine.service";
+import {InMemoryCacheService} from "@app/components/in-memory-cache.service";
+import {DynamicRouteRule} from "@app/components/dynamic-route.rule";
+import {UrlDataStoreService} from "@app/components/url-data-store.service";
+import {FileUploadModule} from "@app/modules/file-upload/file-upload.module";
 
 /**
  * Application entry point

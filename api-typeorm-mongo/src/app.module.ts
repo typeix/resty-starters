@@ -7,9 +7,9 @@
  */
 
 import {Logger, RootModule} from "@typeix/resty";
-import {AppController} from "./app.controller";
-import {AppService} from "./app.service";
-import {MongoModule} from "~/modules/data-store/mongo.module";
+import {AppController} from "@app/app.controller";
+import {AppService} from "@app/app.service";
+import {MongoModule} from "@app/modules/data-store/mongo.module";
 
 @RootModule({
   imports: [MongoModule],

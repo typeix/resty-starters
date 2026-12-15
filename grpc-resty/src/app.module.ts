@@ -16,9 +16,9 @@
 
 import {Logger, RootModule} from "@typeix/resty";
 import {GrpcConfiguration} from "@typeix/resty-grpc";
-import {GreetingController as GrpcGreetingController} from "./controllers/grpc/greeting.controller";
-import {GreetingController as RestGreetingController} from "./controllers/rest/greeting.controller";
-import {GreetingService} from "~/services/greeting.service";
+import {GreetingController as GrpcGreetingController} from "@app/controllers/grpc/greeting.controller";
+import {GreetingController as RestGreetingController} from "@app/controllers/rest/greeting.controller";
+import {GreetingService} from "@app/services/greeting.service";
 
 /**
  * gRPC transport configuration.

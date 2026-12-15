@@ -16,8 +16,8 @@
  */
 
 import {Module} from "@typeix/resty";
-import {OrdersTools} from "~/modules/tools/orders.tools";
-import {AdminTools, HelpTools} from "~/modules/tools/admin.tools";
+import {OrdersTools} from "@app/modules/tools/orders.tools";
+import {AdminTools, HelpTools} from "@app/modules/tools/admin.tools";
 
 @Module({
   providers: [
