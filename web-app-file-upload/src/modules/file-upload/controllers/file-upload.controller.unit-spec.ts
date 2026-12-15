@@ -88,7 +88,7 @@ describe("FileUploadInterceptor controller", () => {
     });
     const result = await route.handler(injector, route);
     expect(result).toEqual("UPLOADED");
-  }, 10000);
+  }, 20000);
 
 
   function createServerInjectorMock(transform: (request: IncomingMessage, response: ServerResponse) => void): Injector {

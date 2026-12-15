@@ -1,6 +1,6 @@
 {
   "name": "@resty-starter/api-caching",
-  "version": "10.0.0",
+  "version": "10.2.0",
   "description": "Read-through, write-through and tag invalidation on @typeix/resty-caching, with the cache visible over REST",
   "author": "",
   "private": true,
@@ -21,13 +21,13 @@
     "test:e2e": "jest --config ./test/jest-e2e.json"
   },
   "dependencies": {
-    "@typeix/resty": "10.0.0",
-    "@typeix/resty-caching": "10.0.0",
-    "@typeix/resty-swagger": "10.0.0"
+    "@typeix/resty": "10.2.0",
+    "@typeix/resty-caching": "10.2.0",
+    "@typeix/resty-swagger": "10.2.0"
   },
   "devDependencies": {
-    "@typeix/cli": "10.0.0",
-    "@typeix/schematics": "10.0.0",
+    "@typeix/cli": "10.2.0",
+    "@typeix/schematics": "10.2.0",
     "@types/jest": "^30.0.0",
     "@types/node": "^26.6.11",
     "@typescript-eslint/eslint-plugin": "^8.74.0",

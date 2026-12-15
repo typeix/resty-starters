@@ -1,6 +1,6 @@
 {
   "name": "@resty-starter/graphql-typeorm-sql",
-  "version": "10.0.0",
+  "version": "10.2.0",
   "description": "",
   "author": "",
   "private": true,
@@ -23,9 +23,9 @@
     "test:e2e": "jest --config ./test/jest-e2e.json"
   },
   "dependencies": {
-    "@typeix/resty": "10.0.0",
-    "@typeix/resty-graphql": "10.0.0",
-    "@typeix/resty-swagger": "10.0.0",
+    "@typeix/resty": "10.2.0",
+    "@typeix/resty-graphql": "10.2.0",
+    "@typeix/resty-swagger": "10.2.0",
     "chalk": "^4.1.2",
     "cli-highlight": "^2.1.11",
     "graphql": "^16.15.0",
@@ -34,8 +34,8 @@
     "typeorm": "^1.1.4"
   },
   "devDependencies": {
-    "@typeix/cli": "10.0.0",
-    "@typeix/schematics": "10.0.0",
+    "@typeix/cli": "10.2.0",
+    "@typeix/schematics": "10.2.0",
     "@types/jest": "^30.0.0",
     "@types/node": "^26.6.11",
     "@typescript-eslint/eslint-plugin": "^8.74.0",

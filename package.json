@@ -1,6 +1,6 @@
 {
   "name": "resty-starters",
-  "version": "10.0.0",
+  "version": "10.2.0",
   "private": true,
   "description": "Resty server application starters",
   "scripts": {
