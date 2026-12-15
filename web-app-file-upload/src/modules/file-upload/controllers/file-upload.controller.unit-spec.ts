@@ -3,7 +3,7 @@ import {FileUploadController} from "@app/modules/file-upload/controllers/file-up
 import {FileUploadModule} from "@app/modules/file-upload/file-upload.module";
 import {TemplateEngineService} from "@app/components/templating-engine.service";
 import {IncomingMessage, ServerResponse} from "http";
-import {Socket} from "net";
+import {PassThrough} from "stream";
 import {createRoute} from "@typeix/resty/dist/helpers/server";
 
 describe("FileUploadInterceptor controller", () => {
@@ -77,23 +77,20 @@ describe("FileUploadInterceptor controller", () => {
       method: "POST",
       url: Router.parseURI("/", headers)
     };
-    const injector = createServerInjectorMock((request: IncomingMessage, _response: ServerResponse) => {
+    const injector = createServerInjectorMock((request: IncomingMessage & PassThrough, _response: ServerResponse) => {
       request.url = route.path;
       request.method = route.method;
       request.headers = headers;
-      setTimeout(() => {
-        request.emit("data", Buffer.from(`--${boundary}--\r\n`));
-        request.emit("end");
-      }, 100);
+      request.end(Buffer.from(`--${boundary}--\r\n`));
     });
     const result = await route.handler(injector, route);
     expect(result).toEqual("UPLOADED");
-  }, 20000);
+  });
 
 
-  function createServerInjectorMock(transform: (request: IncomingMessage, response: ServerResponse) => void): Injector {
+  function createServerInjectorMock(transform: (request: IncomingMessage & PassThrough, response: ServerResponse) => void): Injector {
     const injector = new Injector();
-    const request = new IncomingMessage(new Socket());
+    const request = new PassThrough() as IncomingMessage & PassThrough;
     const response = new ServerResponse(request);
     injector.set(IncomingMessage, request);
     injector.set(ServerResponse, response);
